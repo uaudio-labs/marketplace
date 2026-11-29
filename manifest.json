@@ -165,6 +165,10 @@
             "tag": "v2.4.1"
         },
         {
+            "github": "https://github.com/jacobbrakow/console-mixer-releases",
+            "tag": "v1.0.2"
+        },
+        {
             "github": "https://github.com/jacobsilver2/track-view",
             "tag": "v0.1.0"
         },
