@@ -209,6 +209,10 @@
             "tag": "v1.0.0"
         },
         {
+            "github": "https://github.com/midfield23/Margin",
+            "tag": "v0.1.0"
+        },
+        {
             "github": "https://github.com/midfield23/Phases",
             "tag": "v0.1.1"
         },
