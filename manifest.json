@@ -197,6 +197,10 @@
             "tag": "v0.1.0"
         },
         {
+            "github": "https://github.com/julianprindle/vinyl-stop",
+            "tag": "v1.0.0"
+        },
+        {
             "github": "https://github.com/luna-universe-community/universe-pulse-aa5e",
             "tag": "v1.0.0"
         },
