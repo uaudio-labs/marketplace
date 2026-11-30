@@ -14,20 +14,23 @@ repository's latest release.
 3. Enter a contact e-mail (the issue is public, so the address is too) and create the issue.
    LUNA fills the e-mail in when your `.lunaaddon`'s `manifest.json` gives one as `"contact"`,
    at its top level or on an Add On. You need a GitHub account. A check runs on the release and comments on
-   the issue. If something is wrong, fix it and edit the issue to check it again.
+   the issue. If something is wrong, fix it and edit the issue to check it again. To submit a
+   release other than the latest, enter its tag as **Release tag** (optional); leave it blank
+   for the latest release. The tagged release must not be a draft or pre-release and must have
+   exactly one `.lunaaddon` attached.
 4. When the check passes, a branch adding your repository is pushed for review. Universal
    Audio reviews it; once it is merged, your Add On appears in LUNA and the issue closes.
 
 The submission records the tag of the release that was checked. To list a new release of an
 Add On that is already in the marketplace, publish the release and submit the repository again:
 the check runs on the new release, and its branch updates the entry's tag (keeping its contact
-unless you give a new one). A repository whose latest release is the one already listed is
-refused. LUNA still lists each repository's latest release for now, so later releases also
+unless you give a new one). A repository whose latest release (or the release whose tag you
+enter) is the one already listed is refused. LUNA still lists each repository's latest release for now, so later releases also
 appear without submitting again.
 
 ### What is checked
 
-The contact e-mail is an e-mail address. The repository is public, its latest release is not the one already listed, and that release has at least one
+The contact e-mail is an e-mail address. The repository is public, its latest release (or the release whose tag the issue gives) is not the one already listed, and that release has at least one
 `.lunaaddon`. Each `.lunaaddon` is a zip whose shallowest `manifest.json` (outside `__MACOSX`)
 declares at least one Add On with `name`, `id`, exactly one of `html` and `url`, and `width` and
 `height` when it opens in a window (the default `target`). The `html` and `icon` files it names
@@ -50,7 +53,7 @@ refused):
 Run the same check locally:
 
 ```bash
-python3 scripts/check_add_on.py https://github.com/<owner>/<repo>
+python3 scripts/check_add_on.py https://github.com/<owner>/<repo> [--tag <tag>]
 ```
 
 ## For maintainers
@@ -59,7 +62,10 @@ python3 scripts/check_add_on.py https://github.com/<owner>/<repo>
   `{ "github": "https://github.com/<owner>/<repo>", "tag": "<release tag>" }`, plus
   `"private": true` for a repository only developers signed in to the GitHub CLI can read. A submitted entry also holds
   `"contact": "<e-mail>"`, the address from the submission issue, so maintainers know whom to
-  ask about the Add On; it is left out of `manifest.json`. `"tag"` is required: it is the tag
+  ask about the Add On; it is left out of `manifest.json`. A submission that named a release tag
+  also holds `"release": { "tag": "<tag>", "asset": "<file>.lunaaddon", "sha256": "<hex>" }`: the
+  release's one `.lunaaddon` and its GitHub digest. It is optional, and copied into
+  `manifest.json`. `"tag"` is required: it is the tag
   of the release `scripts/check_add_on.py` checked, and it is copied into `manifest.json`. One
   file per entry means submission pull requests never conflict.
 - `manifest.json` is generated: the **Build manifest** workflow rebuilds it from `add_ons/` on
