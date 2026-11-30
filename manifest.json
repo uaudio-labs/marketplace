@@ -762,11 +762,11 @@
         },
         {
             "github": "https://github.com/uaudio-labs/falling-notes",
-            "tag": "0.2.0",
+            "tag": "0.3.0",
             "files": [
                 {
                     "name": "falling-notes.lunaaddon",
-                    "sha256": "60306d7e4ed10ee43e0d90ea178268b29cc9299ab635aa3fbfdc3b6a5df22871"
+                    "sha256": "a430b9cefc746bf107e16912eb2229b3eaade5cee32248e64caa4343d14eddf4"
                 }
             ]
         },
