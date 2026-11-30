@@ -293,6 +293,10 @@
             "tag": "v1.0.0"
         },
         {
+            "github": "https://github.com/tarynov-web/media-browser",
+            "tag": "v1.0.3"
+        },
+        {
             "github": "https://github.com/tyerexua/frosty-faders",
             "tag": "v0.1.0"
         },
