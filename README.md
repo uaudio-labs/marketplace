@@ -18,10 +18,12 @@ repository's latest release.
 4. When the check passes, a branch adding your repository is pushed for review. Universal
    Audio reviews it; once it is merged, your Add On appears in LUNA and the issue closes.
 
-The submission records the tag of the release that was checked. To list a new release of an
+The submission records the tag of the release that was checked and the SHA-256 of each of its
+`.lunaaddon` files, so replacing a file in a release after it was checked is noticed. Don't
+change a listed release's files: publish a new release instead. To list a new release of an
 Add On that is already in the marketplace, publish the release and submit the repository again:
-the check runs on the new release, and its branch updates the entry's tag (keeping its contact
-unless you give a new one). A repository whose latest release is the one already listed is
+the check runs on the new release, and its branch updates the entry's tag and files (keeping
+its contact unless you give a new one). A repository whose latest release is the one already listed is
 refused. LUNA still lists each repository's latest release for now, so later releases also
 appear without submitting again.
 
@@ -56,11 +58,14 @@ python3 scripts/check_add_on.py https://github.com/<owner>/<repo>
 ## For maintainers
 
 - Each listed repository is one file, `add_ons/<owner>.<repo>.json` (lower case), holding
-  `{ "github": "https://github.com/<owner>/<repo>", "tag": "<release tag>" }`, plus
+  `{ "github": "https://github.com/<owner>/<repo>", "tag": "<release tag>", "files": [{ "name": "<file>.lunaaddon", "sha256": "<hex>" }] }`, plus
   `"private": true` for a repository only developers signed in to the GitHub CLI can read. A submitted entry also holds
   `"contact": "<e-mail>"`, the address from the submission issue, so maintainers know whom to
   ask about the Add On; it is left out of `manifest.json`. `"tag"` is required: it is the tag
-  of the release `scripts/check_add_on.py` checked, and it is copied into `manifest.json`. One
+  of the release `scripts/check_add_on.py` checked, and it is copied into `manifest.json`.
+  `"files"` is required too: every `.lunaaddon` of that release with the lower-case hex SHA-256
+  of what the check downloaded (which must match GitHub's own digest of the asset, where GitHub
+  gives one), also copied into `manifest.json`. One
   file per entry means submission pull requests never conflict.
 - `manifest.json` is generated: the **Build manifest** workflow rebuilds it from `add_ons/` on
   every push to `main` (`python3 scripts/build_manifest.py`). Don't edit it by hand.

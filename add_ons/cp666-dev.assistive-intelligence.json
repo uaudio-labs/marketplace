@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/cp666-dev/assistive-intelligence",
     "tag": "v0.2.0",
-    "contact": "268688074+cp666-dev@users.noreply.github.com"
+    "contact": "268688074+cp666-dev@users.noreply.github.com",
+    "files": [
+        {
+            "name": "UA-Assistive-Intelligence.lunaaddon",
+            "sha256": "706c91a272d565e6c6ad85dfc1e8911ce6f6294e84c8c6e3c026a2f12759b365"
+        }
+    ]
 }

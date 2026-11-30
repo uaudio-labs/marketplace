@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/fourdogslong/loop-lock",
     "tag": "v0.3.17",
-    "contact": "177276278+fourdogslong@users.noreply.github.com"
+    "contact": "177276278+fourdogslong@users.noreply.github.com",
+    "files": [
+        {
+            "name": "Loop-Lock-0.3.17.lunaaddon",
+            "sha256": "3618c2553eb75edaa08ef39a642d4d1dda6fa72eed975a036dbfa78c47dfd247"
+        }
+    ]
 }

@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/Fourdogslong/Luna-Batch-Track-Rename-Add-On",
     "tag": "v0.1.1",
-    "contact": "177276278+fourdogslong@users.noreply.github.com"
+    "contact": "177276278+fourdogslong@users.noreply.github.com",
+    "files": [
+        {
+            "name": "Batch-Track-Rename.lunaaddon",
+            "sha256": "ca8322074265b4748187393faf7d130e9706dfd0d7aa9c31c6a5411694560884"
+        }
+    ]
 }

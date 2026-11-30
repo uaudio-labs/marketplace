@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/pablortiz/MidiDigger",
     "tag": "Midi-Digger",
-    "contact": "3844662+pablortiz@users.noreply.github.com"
+    "contact": "3844662+pablortiz@users.noreply.github.com",
+    "files": [
+        {
+            "name": "MIDI-Digger.lunaaddon",
+            "sha256": "5cc3d677924d501197e2cefd253d5525819792da0f91d52129a46bde87e1bc73"
+        }
+    ]
 }

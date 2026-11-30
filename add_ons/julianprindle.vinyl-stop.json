@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/julianprindle/vinyl-stop",
-    "tag": "v1.0.0"
+    "tag": "v1.0.0",
+    "files": [
+        {
+            "name": "Vinyl-Stop.lunaaddon",
+            "sha256": "4ff4c46b1ae67c85e2ebf47a7a377473b0afbd1ca46afb99e6b757c85ed03c57"
+        }
+    ]
 }

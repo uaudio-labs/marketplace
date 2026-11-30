@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/tyerexua/frosty-faders",
-    "tag": "v0.1.0"
+    "tag": "v0.1.0",
+    "files": [
+        {
+            "name": "frosty-faders.lunaaddon",
+            "sha256": "353c180ddc1530b2d1c03bd45431d67cd7db910f1c20c851fffcfd21db5808da"
+        }
+    ]
 }

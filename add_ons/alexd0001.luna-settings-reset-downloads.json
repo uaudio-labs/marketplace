@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/alexd0001/luna-settings-reset-downloads",
-    "tag": "v0.2.1"
+    "tag": "v0.2.1",
+    "files": [
+        {
+            "name": "LUNA-Settings-Reset-0.2.1.lunaaddon",
+            "sha256": "559fac1085efedf17df7c246b0f34fc1c6e8de3bdb65b9cd6b46c0d527a90b04"
+        }
+    ]
 }

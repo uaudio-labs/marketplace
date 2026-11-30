@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/MitchStein/global-stereo-to-mono",
     "tag": "v0.3.0",
-    "contact": "mitchstein.lune.addon@gmail.com"
+    "contact": "mitchstein.lune.addon@gmail.com",
+    "files": [
+        {
+            "name": "GSM-0.3.0.lunaaddon",
+            "sha256": "043f9f3cb70587dabef45cf20ce6e50cccc43c7bd055f5a6efad958054295d18"
+        }
+    ]
 }

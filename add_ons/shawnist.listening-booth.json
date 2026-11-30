@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/shawnist/listening-booth",
     "tag": "v0.1.0",
-    "contact": "222077266+shawnist@users.noreply.github.com"
+    "contact": "222077266+shawnist@users.noreply.github.com",
+    "files": [
+        {
+            "name": "listening-booth-0.1.0.lunaaddon",
+            "sha256": "63121545e3afc9fce40cf4da00e19afd73fbca3354064ac28eb2b7eb99702dd3"
+        }
+    ]
 }

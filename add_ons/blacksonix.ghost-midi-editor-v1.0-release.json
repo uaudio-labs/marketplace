@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/blacksonix/Ghost-MIDI-Editor-v1.0-Release",
-    "tag": "v1.0.0"
+    "tag": "v1.0.0",
+    "files": [
+        {
+            "name": "Ghost-MIDI-Editor-v1.0.0.lunaaddon",
+            "sha256": "8298f5af2260200444e59bd4999ed79b29953f9d1adbd2601d9d77a464dbf946"
+        }
+    ]
 }

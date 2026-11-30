@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/fedetrillo/Modulators",
-    "tag": "V1.0.0",
-    "contact": "359465631+fedetrillo@users.noreply.github.com"
+    "tag": "V1.0.4",
+    "contact": "359465631+fedetrillo@users.noreply.github.com",
+    "files": [
+        {
+            "name": "modulators.lunaaddon",
+            "sha256": "65e4c4242630d3b683388dfe7eff226115bd7a2ced54d6e26da427e3f4703ac3"
+        }
+    ]
 }

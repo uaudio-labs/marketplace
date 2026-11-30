@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/johanze-ops/mix-snapshots",
     "tag": "v0.1.0",
-    "contact": "118311883+johanze-ops@users.noreply.github.com"
+    "contact": "118311883+johanze-ops@users.noreply.github.com",
+    "files": [
+        {
+            "name": "mix-snapshots.lunaaddon",
+            "sha256": "2d3e077f17e8036ec02c3d49f8b1de8d46bba436d9877d7121fdaeb9320afc2d"
+        }
+    ]
 }

@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/voltperoctave/glow-job-luna",
-    "tag": "v1.0.0"
+    "tag": "v1.0.0",
+    "files": [
+        {
+            "name": "Glow.Job.lunaaddon",
+            "sha256": "4ea2587dbadb000959eabd3ff208ea5ca505bb939e7e957eb7746b92e021dca9"
+        }
+    ]
 }

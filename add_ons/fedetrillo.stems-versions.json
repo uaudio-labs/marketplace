@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/fedetrillo/Stems-Versions",
-    "tag": "V1.0.0"
+    "tag": "V1.0.2",
+    "files": [
+        {
+            "name": "stemsversions.lunaaddon",
+            "sha256": "21d195d8a113bc960c069637617786f93c27e0861754bbe6837383d76ec61d24"
+        }
+    ]
 }

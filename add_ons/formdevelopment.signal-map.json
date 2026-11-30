@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/FormDevelopment/signal-map",
-    "tag": "v0.1.7"
+    "tag": "v0.1.7",
+    "files": [
+        {
+            "name": "Signal-Map-0.1.7.lunaaddon",
+            "sha256": "0146fdf8c9a515fa868757eac0d8d348c967336f57636f01f8119bc5126be2fa"
+        }
+    ]
 }

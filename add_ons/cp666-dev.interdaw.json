@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/cp666-dev/interdaw",
     "tag": "1.0.0",
-    "contact": "268688074+cp666-dev@users.noreply.github.com"
+    "contact": "268688074+cp666-dev@users.noreply.github.com",
+    "files": [
+        {
+            "name": "InterDAW.lunaaddon",
+            "sha256": "06be62a2c4b6530c40b22de2952d8d3b0db15500e56bcc9c181484ef4bc7116e"
+        }
+    ]
 }

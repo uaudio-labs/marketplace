@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/midfield23/Feeds",
-    "tag": "v0.1.0"
+    "tag": "v0.1.0",
+    "files": [
+        {
+            "name": "Feeds.lunaaddon",
+            "sha256": "c934d6cb3636265726887afbbd9e0162be39d6be2894477c31abb1cc88d8f1c8"
+        }
+    ]
 }

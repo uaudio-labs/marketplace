@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/johanze-ops/pushdesk-luna",
     "tag": "v0.1.0",
-    "contact": "118311883+johanze-ops@users.noreply.github.com"
+    "contact": "118311883+johanze-ops@users.noreply.github.com",
+    "files": [
+        {
+            "name": "pushdesk-luna.lunaaddon",
+            "sha256": "5849c833c19d88a1a6e3c0f6091f9ac008d1240631fba1f54beadf7097e47fc4"
+        }
+    ]
 }

@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/voltperoctave/percussive-maintenance-luna",
-    "tag": "v1.0.0"
+    "tag": "v1.0.0",
+    "files": [
+        {
+            "name": "Percussive.Maintenance.lunaaddon",
+            "sha256": "96e6a101aa8fdbdc47ddb40f4eb748954f7d3c5918506f84a57a46e0599af29e"
+        }
+    ]
 }

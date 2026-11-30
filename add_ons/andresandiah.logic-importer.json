@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/andresandiah/Logic-Importer",
-    "tag": "0.2.0"
+    "tag": "0.2.0",
+    "files": [
+        {
+            "name": "Logic-Importer.lunaaddon",
+            "sha256": "bdd160b26eeefa05dc30e9b5d1d6d9cc518418e1cba3590ba1a16d765caa2e07"
+        }
+    ]
 }
