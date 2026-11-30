@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/shawnist/ox-tone-recall",
     "tag": "v0.1.0",
-    "contact": "222077266+shawnist@users.noreply.github.com"
+    "contact": "222077266+shawnist@users.noreply.github.com",
+    "files": [
+        {
+            "name": "ox-tone-recall.lunaaddon",
+            "sha256": "2b8f025136046e521052f42f28dd77067df2d2afcb79d0697c4610036315f50a"
+        }
+    ]
 }

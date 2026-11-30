@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/voltperoctave/breakchopper-luna",
-    "tag": "v0.2.0-beta"
+    "tag": "v0.2.0-beta",
+    "files": [
+        {
+            "name": "BreakChopper.lunaaddon",
+            "sha256": "2cf28848c680d79bb731873cc0ca7c9c5cb916c820d7858069db330690d05481"
+        }
+    ]
 }

@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/jacobbrakow/console-mixer-releases",
-    "tag": "v1.0.2"
+    "tag": "v1.0.2",
+    "files": [
+        {
+            "name": "Console-Mixer-1.0.2.lunaaddon",
+            "sha256": "bb7376362fc3ad51e1ab915d763116ea428de712aab463fd6a435e71e9edfb83"
+        }
+    ]
 }

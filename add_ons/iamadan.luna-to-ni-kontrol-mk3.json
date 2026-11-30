@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/iamadan/LUNA-to-NI-Kontrol-Mk3",
-    "tag": "v2.4.1"
+    "tag": "v2.4.1",
+    "files": [
+        {
+            "name": "LUNA-to-NI-Kontrol-Mk3-2.4.1.lunaaddon",
+            "sha256": "b57a98a117904bc7aefefda5b5aa27c3f53f27ccc7f082f9d41e1b23f8af0a37"
+        }
+    ]
 }

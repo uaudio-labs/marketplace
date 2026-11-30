@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/luna-universe-community/universe-pulse-aa5e",
     "tag": "v1.0.0",
-    "contact": "359616959+luna-universe-community@users.noreply.github.com"
+    "contact": "359616959+luna-universe-community@users.noreply.github.com",
+    "files": [
+        {
+            "name": "pulse.lunaaddon",
+            "sha256": "4cc40e3dcd9290283d4e0bdb2b669ffc5d5b58dd0696eb5e5828b36fdad29c9b"
+        }
+    ]
 }

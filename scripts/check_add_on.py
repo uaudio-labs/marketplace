@@ -10,7 +10,10 @@ Add On needs "name" (or the older "title"), "id", exactly one of "html" and "url
 and, when it opens in a window (the default "target"), "width" and "height".
 
 Nothing in the release is run: each .lunaaddon is downloaded and its zip directory
-and manifest are read. The entry records the checked release's tag as "tag".
+and manifest are read. The entry records the checked release's tag as "tag", and the
+name and SHA-256 of each of its .lunaaddon files as "files", so LUNA can tell when a
+release's files were replaced after it was checked. Where GitHub gives an asset's own
+digest, the download must match it.
 
 The content checks then look for what a person should judge before the Add On is
 listed: profanity and slurs (rules/blocked_words.txt) in the repo's name and
@@ -41,6 +44,7 @@ GITHUB_TOKEN, when set, is sent to api.github.com only (never with a download).
 """
 
 import argparse
+import hashlib
 import json
 import os
 import posixpath
@@ -70,6 +74,8 @@ UNIVERSE_BOT_ID = 350430415          # ua-universe-marketplace[bot]
 # A release tag as git allows it in a ref name, without whitespace or control characters.
 TAG_RE = re.compile(r"^(?!.*\.\.)(?!.*@\{)(?![./-])[^\x00-\x20\x7f~^:?*\[\\]{1,255}(?<![./])(?<!\.lock)$")
 # A plain address: no spaces, quotes, brackets or markdown, and a dotted domain.
+# A lower-case hex SHA-256, as the entry's "files" record it.
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 EMAIL_RE = re.compile(r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$")
 
 # The content checks. What they find never fails a submission: it holds the submission
@@ -137,6 +143,31 @@ def is_email(text):
 
 def is_tag(text):
     return isinstance(text, str) and bool(TAG_RE.match(text))
+
+
+def is_sha256(text):
+    return isinstance(text, str) and bool(SHA256_RE.match(text))
+
+
+def files_problem(files):
+    """What is wrong with an entry's "files", or None: a non-empty list of
+    {"name": "<file>.lunaaddon", "sha256": "<64 lower-case hex digits>"}, one per file
+    name (ignoring case), with nothing else in it."""
+    if not isinstance(files, list) or not files:
+        return "\"files\" is not a list of the release's .lunaaddon files"
+    names = set()
+    for file in files:
+        if not isinstance(file, dict) or set(file) != {"name", "sha256"}:
+            return "each of \"files\" must be {\"name\": ..., \"sha256\": ...}"
+        name = file["name"]
+        if not isinstance(name, str) or not name.lower().endswith(".lunaaddon") or "/" in name or "\\" in name:
+            return f"\"files\": {name!r} is not a .lunaaddon file name"
+        if name.lower() in names:
+            return f"\"files\" lists {name} twice"
+        names.add(name.lower())
+        if not is_sha256(file["sha256"]):
+            return f"\"files\": the sha256 of {name} is not 64 lower-case hex digits"
+    return None
 
 
 def repo_from_string(text):
@@ -237,19 +268,31 @@ def api_get(path):
 
 
 def download(url, path):
-    """Downloads a public release asset, without any token. False when it is larger
-    than MAX_DOWNLOAD_BYTES."""
+    """Downloads a public release asset, without any token. Its SHA-256 (lower-case
+    hex), or None when it is larger than MAX_DOWNLOAD_BYTES."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     total = 0
+    digest = hashlib.sha256()
     with urllib.request.urlopen(request, timeout=120) as response, open(path, "wb") as out:
         while True:
             chunk = response.read(1024 * 1024)
             if not chunk:
-                return True
+                return digest.hexdigest()
             total += len(chunk)
             if total > MAX_DOWNLOAD_BYTES:
-                return False
+                return None
+            digest.update(chunk)
             out.write(chunk)
+
+
+def asset_digest_problem(asset, sha256):
+    """What is wrong when GitHub's own digest of an asset ("sha256:<hex>", given for
+    assets uploaded since mid 2025) is not the SHA-256 of what was downloaded, or None."""
+    digest = asset.get("digest")
+    if isinstance(digest, str) and digest.lower().startswith("sha256:") and digest[7:].lower() != sha256:
+        return (f"{asset['name']} did not match GitHub's SHA-256 for it (it may have been replaced while it "
+                "was being checked). Edit this issue to check it again.")
+    return None
 
 
 def find_manifest(names):
@@ -519,16 +562,24 @@ def check(text, registry=None, contact=None, contact_required=False, rights_conf
                 continue
             path = os.path.join(folder, f"{index}.zip")
             try:
-                if not download(asset["browser_download_url"], path):
+                sha256 = download(asset["browser_download_url"], path)
+                if sha256 is None:
                     problems.append(f"{file_name} is larger than {MAX_DOWNLOAD_BYTES // (1024 * 1024)} MB.")
                     continue
             except (urllib.error.URLError, OSError) as error:
                 problems.append(f"{file_name} could not be downloaded ({error}).")
                 continue
+            mismatch = asset_digest_problem(asset, sha256)
+            if mismatch:
+                problems.append(mismatch)
+                continue
             add_ons = check_file(path, file_name, problems, findings, ua_owned)
             for add_on in add_ons:
                 scan_text(add_on["name"], f"{file_name}: an Add On's name", findings, ua_owned, names=True)
-            result["files"].append({"name": file_name, "add_ons": add_ons})
+            result["files"].append({"name": file_name, "sha256": sha256, "add_ons": add_ons})
+    # What LUNA checks a download against: every .lunaaddon of the release, as checked.
+    result["entry"]["files"] = sorted(({"name": f["name"], "sha256": f["sha256"]} for f in result["files"]),
+                                      key=lambda f: f["name"].lower())
 
     result["review"] = content_review(findings)
     result["ok"] = not problems
@@ -558,7 +609,8 @@ def markdown(result):
         if not file["add_ons"]:
             continue
         lines.append("")
-        lines.append(f"`{file['name']}`:")
+        name = re.sub(r"[`\r\n]", "'", file["name"])
+        lines.append(f"`{name}` (SHA-256 `{file['sha256']}`):" if file.get("sha256") else f"`{name}`:")
         lines.append("")
         lines.append("| Name | ID | Version | Manufacturer |")
         lines.append("| --- | --- | --- | --- |")

@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/fedetrillo/V-Aling",
-    "tag": "V0.9.2"
+    "tag": "V0.9.2",
+    "files": [
+        {
+            "name": "v-align.lunaaddon",
+            "sha256": "8ce25edb764f917a0f756d7fa74549fc47e67f0e6f7862b6ee67c91903b2a1a1"
+        }
+    ]
 }

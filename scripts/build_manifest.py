@@ -2,12 +2,14 @@
 """Builds manifest.json, the list LUNA reads, from the entries in add_ons/.
 
 Each add_ons/<owner>.<repo>.json (lower case) holds one entry:
-    { "github": "https://github.com/<owner>/<repo>", "tag": "<release tag>" }
+    { "github": "https://github.com/<owner>/<repo>", "tag": "<release tag>",
+      "files": [ { "name": "<file>.lunaaddon", "sha256": "<hex>" }, ... ] }
 where "tag" is the tag of the release check_add_on.py checked when the Add On was
-submitted, with an optional "private": true for a repo only developers signed in to the
-GitHub CLI can read, and an optional "contact": the submitter's e-mail, for maintainers.
-The manifest lists them in file name order, with "github", "tag" and "private" but
-without "contact", which is for maintainers only:
+submitted and "files" names every .lunaaddon of that release with its SHA-256, with an
+optional "private": true for a repo only developers signed in to the GitHub CLI can
+read, and an optional "contact": the submitter's e-mail, for maintainers.
+The manifest lists them in file name order, with "github", "tag", "files" and "private"
+but without "contact", which is for maintainers only:
     { "add_ons": [ <entry>, ... ] }
 
 Usage:
@@ -15,8 +17,8 @@ Usage:
     build_manifest.py --check [add_ons]     # only checks the entries
 
 Exits 1, writing nothing, when an entry is not valid JSON, has fields other than
-"github", "tag", "private" and "contact", names no GitHub repo, has no valid "tag", or
-is not named after its repo.
+"github", "tag", "files", "private" and "contact", names no GitHub repo, has no valid
+"tag" or "files", or is not named after its repo.
 """
 
 import json
@@ -24,10 +26,10 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from check_add_on import is_email, is_tag, repo_from_string, slug   # noqa: E402
+from check_add_on import files_problem, is_email, is_tag, repo_from_string, slug   # noqa: E402
 
-FIELDS = {"github", "tag", "private", "contact"}
-LISTED_FIELDS = ("github", "tag", "private")   # what goes in manifest.json
+FIELDS = {"github", "tag", "files", "private", "contact"}
+LISTED_FIELDS = ("github", "tag", "files", "private")   # what goes in manifest.json
 
 
 def read_entries(folder):
@@ -60,6 +62,10 @@ def read_entries(folder):
             problems.append(f"{path}: \"tag\" is missing (the release tag the Add On was submitted with)")
         elif not is_tag(entry["tag"]):
             problems.append(f"{path}: \"tag\" is not a release tag")
+        if "files" not in entry:
+            problems.append(f"{path}: \"files\" is missing (the SHA-256 of each .lunaaddon the Add On was submitted with)")
+        elif files_problem(entry["files"]):
+            problems.append(f"{path}: {files_problem(entry['files'])}")
         if "private" in entry and not isinstance(entry["private"], bool):
             problems.append(f"{path}: \"private\" is not true or false")
         if "contact" in entry and not is_email(entry["contact"]):

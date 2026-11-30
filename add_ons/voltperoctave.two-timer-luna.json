@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/voltperoctave/two-timer-luna",
-    "tag": "v1.0.0"
+    "tag": "v1.0.0",
+    "files": [
+        {
+            "name": "two-timer-luna.lunaaddon",
+            "sha256": "4d906d1f99d5079d745b19764175cd6e1e81df741b725edd5030facf3badab9b"
+        }
+    ]
 }

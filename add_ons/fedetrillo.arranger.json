@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/fedetrillo/Arranger",
-    "tag": "V1.0.0",
-    "contact": "359465631+fedetrillo@users.noreply.github.com"
+    "tag": "V1.0.2",
+    "contact": "359465631+fedetrillo@users.noreply.github.com",
+    "files": [
+        {
+            "name": "arranger.lunaaddon",
+            "sha256": "d3c3aea02ce672ae818539b55627e106e79dec6969cacbb6ada08a0ab7b88415"
+        }
+    ]
 }

@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/midfield23/Phases",
-    "tag": "v0.1.1"
+    "tag": "v0.1.1",
+    "files": [
+        {
+            "name": "Phases-v0.1.1.lunaaddon",
+            "sha256": "126592103e5a8f1eb043144a732720bf5325f6dfbdeced2509ffbc0e5a7ddc29"
+        }
+    ]
 }

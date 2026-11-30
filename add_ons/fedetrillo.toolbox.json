@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/fedetrillo/ToolBox",
-    "tag": "V1.0.0"
+    "tag": "V1.0.0",
+    "files": [
+        {
+            "name": "toolbox.lunaaddon",
+            "sha256": "40b4f8a81cfd39d22a61d4101d3149f38c8ebfa8664bad317564f3996e2d5e28"
+        }
+    ]
 }

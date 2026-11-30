@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/cp666-dev/sdk-controller",
     "tag": "v1.0.1",
-    "contact": "268688074+cp666-dev@users.noreply.github.com"
+    "contact": "268688074+cp666-dev@users.noreply.github.com",
+    "files": [
+        {
+            "name": "SDK-Controller.lunaaddon",
+            "sha256": "528ddc78adee0b1c4d8507df96c12f9edbb19371fecee70c6251fc93310f1738"
+        }
+    ]
 }

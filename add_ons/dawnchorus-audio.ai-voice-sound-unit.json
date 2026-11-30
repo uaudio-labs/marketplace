@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/dawnchorus-audio/ai-voice-sound-unit",
-    "tag": "v0.1.0"
+    "tag": "v0.1.0",
+    "files": [
+        {
+            "name": "AI-Voice-and-Sound-Unit.lunaaddon",
+            "sha256": "01d5af715c6efd20c35c2fb124d8f47725871013eb4adced1850c20723de1faa"
+        }
+    ]
 }

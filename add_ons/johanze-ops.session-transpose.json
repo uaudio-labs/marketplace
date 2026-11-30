@@ -1,5 +1,11 @@
 {
     "github": "https://github.com/johanze-ops/session-transpose",
     "tag": "v0.1.1",
-    "contact": "118311883+johanze-ops@users.noreply.github.com"
+    "contact": "118311883+johanze-ops@users.noreply.github.com",
+    "files": [
+        {
+            "name": "session-transpose.lunaaddon",
+            "sha256": "88aaf2d5b787ae0b9599c3627ab96c5ec206a989d012e2ccde43838825fcb10d"
+        }
+    ]
 }

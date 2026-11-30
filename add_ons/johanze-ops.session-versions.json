@@ -1,4 +1,10 @@
 {
     "github": "https://github.com/johanze-ops/session-versions",
-    "tag": "v0.1.0"
+    "tag": "v0.1.0",
+    "files": [
+        {
+            "name": "session-versions.lunaaddon",
+            "sha256": "029210b10bc6bb63f1a1c653612d85d64b5a97353012598a2e4c1fdf4fd0b6e3"
+        }
+    ]
 }
