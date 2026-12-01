@@ -181,6 +181,16 @@
             ]
         },
         {
+            "github": "https://github.com/fedetrillo/Break-Shuffle",
+            "tag": "V0.3.0",
+            "files": [
+                {
+                    "name": "break-shuffle.lunaaddon",
+                    "sha256": "528ae2a3eb221dcb65e381ff6a35c2902f6abcbe7abf47f53932e956b1315d27"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/fedetrillo/compact-mixer",
             "tag": "V1.2.3",
             "files": [
