@@ -132,6 +132,163 @@ class Copyright(unittest.TestCase):
         self.assertIn("test.lunaaddon/big.js (too large)", findings["unscanned"])
 
 
+class ThirdPartyTerms(unittest.TestCase):
+    # SDK Controller 1.0.1's "Claude (your subscription)" provider, as its .lunaaddon shipped it:
+    # it signed the user in with their Claude plan through Claude Code, which Anthropic's terms
+    # don't allow a product to offer (1.0.2 took it out).
+    SUBSCRIPTION = (
+        "const claude = {\n"
+        "  label: 'Claude (your subscription)',\n"
+        "  keyHelp: 'Uses the Claude Pro or Max plan you sign in with. Nothing to pay beyond it, and no key.',\n"
+        "  login: () => call('/claude/login'),\n"
+        "};\n"
+    )
+    # The same Add On's API-key providers, which are fine.
+    API_KEYS = (
+        "const url = `${baseUrl || 'https://api.anthropic.com'}/v1/messages`;\n"
+        "headers['x-api-key'] = apiKey;\n"
+        "keyUrl: 'https://console.anthropic.com/settings/keys',\n"
+        "keyHelp: 'Paid, billed to your OpenAI account. A ChatGPT subscription does not include API use.',\n"
+        "baseUrl: 'https://api.openai.com/v1', google: 'https://generativelanguage.googleapis.com/v1beta/openai',\n"
+        "keyUrl: 'https://aistudio.google.com/apikey', // Sign in to Claude Console to make a key\n"
+    )
+    # One example of each rule in rules/third_party_terms.txt.
+    EXAMPLES = [
+        "https://claude.ai/oauth/authorize?code=true",
+        "https://console.anthropic.com/v1/oauth/token",
+        "client_id: '9d1c250a-e61b-44d9-88ed-5944d1962f5e'",
+        "if (token.startsWith('sk-ant-oat01-')) {}",
+        "'anthropic-beta': 'oauth-2025-04-20'",
+        "spawn(bin, ['auth', 'login', '--claudeai'])",
+        "fetch('https://claude.ai/api/organizations')",
+        "Use your Claude subscription",
+        "https://auth.openai.com/oauth/authorize",
+        "https://chatgpt.com/backend-api/conversation",
+        "Sign in with ChatGPT",
+        "https://cloudcode-pa.googleapis.com/v1internal:generateContent",
+        "https://gemini.google.com/_/BardChatUi/data",
+        "Works with your Google AI Pro plan",
+        "https://api.githubcopilot.com/chat/completions",
+        '"network": ["freesound.org", "cdn.freesound.org"]',
+        "exec('yt-dlp -x ' + url)",
+        "https://api.spotify.com/v1/tracks/1",
+        "https://api-v2.soundcloud.com/tracks",
+        "https://api.splice.com/samples",
+        "https://studio-api.prod.suno.com/api/generate",
+        "https://amp-api.music.apple.com/v1/catalog",
+        "const [device] = await navigator.hid.requestDevice({ filters });",
+        "The display protocol was reverse-engineered from USB captures.",
+        "Skips the iLok check: bypasses the licence check on launch",
+    ]
+
+    def test_the_claude_subscription_provider_is_held_for_review(self):
+        problems, findings = scan({"claude-subscription.js": self.SUBSCRIPTION})
+        self.assertEqual(problems, [])
+        self.assertEqual(findings["terms"], [
+            "test.lunaaddon/claude-subscription.js:2 (Offers the user's Claude plan (Anthropic allows API keys only))"])
+        reasons = c.content_review(findings)
+        self.assertEqual(len(reasons), 1)
+        self.assertIn("terms may not allow", reasons[0])
+
+    def test_api_keys_are_fine(self):
+        _, findings = scan({"providers.js": self.API_KEYS})
+        self.assertEqual(findings, {})
+
+    def test_every_rule_has_an_example_and_every_example_is_found(self):
+        for why, pattern in c.TERMS_RULES:
+            self.assertTrue(any(pattern.search(e) for e in self.EXAMPLES), f"no example for: {why} | {pattern.pattern}")
+        for example in self.EXAMPLES:
+            findings = {}
+            c.scan_text(example, "x", findings)
+            self.assertIn("terms", findings, example)
+
+    def test_a_network_host_in_the_manifest_is_found(self):
+        _, findings = scan({}, {**MANIFEST, "network": ["freesound.org"]})
+        self.assertEqual(findings["terms"], ["test.lunaaddon/manifest.json (Freesound API (free for non-commercial use only))"])
+
+    def test_one_place_per_reason_in_a_file(self):
+        findings = {}
+        c.scan_text("claude.ai/oauth\n" * 20 + "9d1c250a-e61b-44d9-88ed-5944d1962f5e\nyt-dlp\n", "main.js", findings)
+        self.assertEqual(findings["terms"], ["main.js:1 (Claude subscription sign-in (Anthropic allows API keys only))",
+                                             "main.js:22 (Downloads from YouTube (YouTube's terms forbid it))"])
+
+    def test_ua_add_ons_and_release_notes_are_checked_too(self):
+        findings = {}
+        c.scan_text("Now works with your ChatGPT Plus plan", "the release's notes", findings, ua_owned=True)
+        self.assertEqual(len(findings["terms"]), 1)
+
+    def test_what_an_add_on_says_it_does_not_do_is_ignored(self):
+        findings = {}
+        c.scan_text("You may not copy it, nor decompile, reverse-engineer it.\nNo Claude subscription needed: bring an API key.\n"
+                    "Never uses yt-dlp.", "LICENSE.txt", findings)
+        self.assertNotIn("terms", findings)
+        c.scan_text("We do not ship a keygen. The protocol was reverse engineered.", "README.md", findings)
+        self.assertEqual(findings["terms"], ["README.md (Describes reverse engineering (check the maker's terms allow it))"])
+
+    def test_passing_mentions_are_ignored(self):
+        findings = {}
+        c.scan_text("Anthropic's Claude API, OpenAI's ChatGPT, Gemini and Spotify are trademarks of their owners. "
+                    "Sign in to Claude Console for a key.", "README.md", findings)
+        self.assertNotIn("terms", findings)
+
+
+class Hardware(unittest.TestCase):
+    # PushDesk's helper (helper/Sources/Screen.swift), which drives Push 2's screen over USB.
+    # It is in the repo, not the .lunaaddon, so only the source scan sees it.
+    PUSHDESK = ("import IOUSBHost\n"
+                "let VENDOR = 0x2982, PRODUCT = 0x1967\n")
+
+    def source(self, files):
+        """GitHub's zip of a tag ({path: text}, in one "<repo>-<tag>/" folder), scanned."""
+        path = os.path.join(tempfile.mkdtemp(), "source.zip")
+        with zipfile.ZipFile(path, "w") as archive:
+            for name, data in files.items():
+                archive.writestr(f"pushdesk-luna-v1.0.0/{name}", data)
+        findings = {}
+        with zipfile.ZipFile(path) as archive:
+            c.scan_source(archive, findings)
+        return findings
+
+    def test_a_helper_that_drives_a_controller_is_found_in_the_source(self):
+        findings = self.source({"helper/Sources/Screen.swift": self.PUSHDESK,
+                                "README.md": "Use an Ableton Push 2 as a control surface in LUNA.",
+                                "node_modules/x/usb.js": "navigator.usb", "icon.png": "navigator.hid"})
+        self.assertEqual(findings["terms"], ["source/helper/Sources/Screen.swift:1 "
+                                             "(Talks to hardware directly over USB, HID, serial or Bluetooth (check its maker allows it))"])
+        self.assertEqual(findings["hardware"], ["source/helper/Sources/Screen.swift:2 (USB vendor 0x2982: Ableton: "
+                                                "publishes Push 2's MIDI and display interface (github.com/Ableton/push-interface))"])
+        reasons = c.content_review(findings)
+        self.assertEqual(len(reasons), 3)
+        self.assertIn("Ableton (source/README.md)", reasons[2])
+
+    def test_vendor_ids_in_every_spelling(self):
+        for text, vendor in (("filters: [{ vendorId: 0x17cc }]", "0x17CC: Native Instruments"),
+                             ("idVendor=6092", "0x17CC: Native Instruments"),
+                             ("VID = 0x1234", "0x1234, a maker not in rules/hardware.txt")):
+            findings = {}
+            c.scan_text(text, "x", findings)
+            self.assertIn(vendor, findings["hardware"][0], text)
+
+    def test_sysex_to_a_maker(self):
+        findings = {}
+        c.scan_text("out.send([0xF0, 0x00, 0x21, 0x09, 0x00]);\nout.send([0xF0, 0x47, 0, 1]);\nout.send([0xF0, 0x7E, 0x7F]);\n"
+                    "const perm = [240, 21, 10, 23, 190]; // a noise table, not SysEx\n", "main.js", findings)
+        self.assertEqual(findings["hardware"], ["main.js:1 (SysEx to Native Instruments: no public SysEx documentation known; check how the Add On learned it)",
+                                                "main.js:2 (SysEx to Akai Professional)"])
+
+    def test_brands_alone_are_comparisons_not_findings(self):
+        _, findings = scan({"README.md": "Works the way Pro Tools and Ableton do. Built on the Universal Audio SDK.",
+                            "main.js": "rows.splice(0, 1); splice_rows();"})
+        self.assertEqual(c.content_review(findings), [])
+        self.assertEqual(sorted(findings["brands"]), ["Ableton", "Pro Tools"])
+
+    def test_ua_add_ons_name_no_other_companies_but_are_checked(self):
+        findings = {}
+        c.scan_text("navigator.hid; // for the Ableton Push", "main.js", findings, ua_owned=True, brands=True)
+        self.assertIn("terms", findings)
+        self.assertNotIn("brands", findings)
+
+
 class Rights(unittest.TestCase):
     def test_ticked(self):
         self.assertTrue(c.ticked("- [X] I made everything in this Add On"))

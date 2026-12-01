@@ -45,6 +45,15 @@ refused):
   Add On's name, or a text file in the `.lunaaddon`;
 - another company's brand or product name (Pro Tools, SSL, 1176, …) in the repository's or an
   Add On's name, which can suggest an endorsement;
+- another company's service used in a way its terms may not allow: signing users in with their
+  Claude, ChatGPT or Gemini plan (or running their Claude Code, Codex or Gemini CLI) instead of
+  taking an API key, a service's private API, an API that is non-commercial only,
+  downloading from a streaming service, driving another company's hardware directly (over
+  USB, HID or SysEx; the comment names its maker), reverse engineering, or getting around copy
+  protection. Found in the `.lunaaddon`'s text files (its manifest's `network` hosts
+  included), the release's source code (where a helper app outside LUNA lives), the
+  repository's description and the release's name or notes. With any of these, the comment
+  also lists the other companies the Add On names, whose terms to check it against;
 - audio, video, MIDI or sample files in the `.lunaaddon`, or audio or video embedded in its
   code, which may be someone else's recordings;
 - notices marking content as confidential or not for distribution.
@@ -87,7 +96,11 @@ python3 scripts/check_add_on.py https://github.com/<owner>/<repo>
   from the branch has the label, editing the issue updates the pull request but never merges
   it, so a declined repository is always reviewed by hand; one you merged is not held again.
 - The content checks' word lists are `scripts/rules/blocked_words.txt` (profanity and slurs)
-  and `scripts/rules/trademarks.txt` (other companies' names). Change them in a pull request;
+  and `scripts/rules/trademarks.txt` (other companies' names), and
+  `scripts/rules/third_party_terms.txt` holds the third-party terms rules (a reason and a regex
+  per line; give each new rule an example in `tests/test_content_checks.py`), and
+  `scripts/rules/hardware.txt` the makers of hardware, by USB vendor and SysEx manufacturer id,
+  with what each publishes about its interface. Change them in a pull request;
   the **Build manifest** check runs `tests/` on every pull request.
 - To remove an Add On, delete its file from `add_ons/`, or use a takedown request.
 - The **Submit Take Down** workflow handles issues labelled `add-on-takedown` (opened with

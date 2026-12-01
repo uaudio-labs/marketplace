@@ -1,0 +1,54 @@
+# Uses of another company's service that its terms may not allow. A match holds a submission
+# for a maintainer's review (check_add_on.py, content_review()); it never refuses one. The
+# maintainer reads the code around each place listed and decides.
+#
+# The usual case is an AI subscription: a product may let its users connect their own API key
+# (Anthropic, OpenAI, Google), but may not sign them in with their consumer plan (Claude Pro or
+# Max, ChatGPT Plus or Pro, Gemini) or run their copy of Claude Code, Codex or Gemini CLI for
+# them. Others: an API whose terms forbid this kind of use, a service's private API, and
+# downloading audio or video a service only streams.
+#
+# One rule per line: "<what it is, and why it needs a look> | <regex>". The regex is Python's,
+# matched case-insensitively against every text file in the .lunaaddon (manifest.json and its
+# "network" hosts included), the repo's description and the release's name and notes. Keep the
+# reason short: it is shown next to each place in the issue's comment. Prefer endpoints, client
+# ids and token formats, which only that use has, to words, which a read-me may use in passing.
+# Each rule is tested in tests/test_content_checks.py (ThirdPartyTerms).
+
+# Anthropic: an Add On may take the user's Claude API key, never their Claude plan.
+Claude subscription sign-in (Anthropic allows API keys only) | claude\.ai/(?:oauth|login)
+Claude subscription sign-in (Anthropic allows API keys only) | (?:console\.anthropic\.com|platform\.claude\.com)/v1/oauth
+Claude subscription sign-in (Anthropic allows API keys only) | 9d1c250a-e61b-44d9-88ed-5944d1962f5e
+Claude subscription token (Anthropic allows API keys only) | \bsk-ant-oat\d*-
+Claude subscription token (Anthropic allows API keys only) | \boauth-2025-04-20\b|\bCLAUDE_CODE_OAUTH_TOKEN\b
+Runs the user's Claude Code on their plan (Anthropic allows API keys only) | --claudeai\b|\bclaude\s+setup-token\b|\bclaude\s+auth\s+(?:login|status)\b
+Claude's private web API (Anthropic allows API keys only) | claude\.ai/api/
+Offers the user's Claude plan (Anthropic allows API keys only) | \bClaude\s+(?:Pro|Max)\b|\bClaude\s*\(\s*your\s+(?:own\s+)?(?:subscription|plan)\s*\)|\b(?:your|their|own)\s+Claude\s+(?:Pro\s+|Max\s+|Team\s+)?(?:subscription|plan)\b|\b(?:sign|log)\s*in\s+(?:to|with)\s+(?:your\s+)?Claude(?:\.ai)?\b(?!\s+(?:API|Console|developer))
+
+# OpenAI: an API key, not ChatGPT.
+ChatGPT subscription sign-in (OpenAI allows API keys only) | auth\.openai\.com/(?:oauth|authorize)|\bapp_EMoamEEZ73f0CkXaXp7hrann\b
+ChatGPT's private web API (OpenAI allows API keys only) | (?:chatgpt\.com|chat\.openai\.com)/backend-api\b
+Offers the user's ChatGPT plan (OpenAI allows API keys only) | \bChatGPT\s+(?:Plus|Pro)\b|\b(?:your|their|own)\s+ChatGPT\s+(?:Plus\s+|Pro\s+|Team\s+)?(?:subscription|plan|account)\b|\b(?:sign|log)\s*in\s+(?:to|with)\s+(?:your\s+)?ChatGPT\b|\bcodex\s+login\b
+
+# Google: a Gemini API key, not a Google account's Gemini plan.
+Gemini sign-in through Gemini CLI (Google allows API keys only) | cloudcode-pa\.googleapis\.com|681255809395-oo8ft2oprdrnp9e3aqf6av3hmdib135j
+Gemini's private web API (Google allows API keys only) | gemini\.google\.com/_/
+Offers the user's Gemini plan (Google allows API keys only) | \b(?:your|their|own)\s+(?:Gemini|Google\s+(?:AI|One))\s+(?:Pro\s+|Ultra\s+|Advanced\s+|Premium\s+)?(?:subscription|plan)\b
+
+# GitHub: Copilot only in the editors GitHub supports.
+GitHub Copilot's private API (GitHub allows Copilot in supported editors only) | api\.githubcopilot\.com|\bcopilot_internal\b|\bIv1\.b507a08c87ecfe98\b
+
+# Media services.
+Freesound API (free for non-commercial use only) | \bfreesound\.org\b
+Downloads from YouTube (YouTube's terms forbid it) | \b(?:yt-dlp|youtube-dl|ytdl-core)\b|googlevideo\.com|youtube\.com/youtubei/
+Spotify (its developer terms restrict music-making, mixing and synced use) | (?:api|open)\.spotify\.com|spclient\.wg\.spotify\.com|\bspotify:(?:track|album|playlist):
+SoundCloud's private API (not its public API) | api-v2\.soundcloud\.com
+Splice's private API (Splice has no public API) | (?:api|graphql)\.splice\.com|splice\.com/(?:api|graphql)\b
+Suno or Udio's private API (neither has a public API) | studio-api\.(?:prod\.)?suno\.(?:ai|com)|clerk\.suno\.com|udio\.com/api/
+Apple Music's private API (Apple allows MusicKit only) | amp-api\.music\.apple\.com
+
+# Hardware, and getting around protection. A device's maker may not allow its hardware to be
+# driven except through its own software; rules/hardware.txt names the maker from the ids used.
+Talks to hardware directly over USB, HID, serial or Bluetooth (check its maker allows it) | navigator\.(?:usb|hid|serial|bluetooth)\b|\bIOUSBHost\w*|\bIOHIDManager\w*|\blibusb\b|\bnode-hid\b|\bhidapi\b|\bpyusb\b|\bCoreBluetooth\b
+Describes reverse engineering (check the maker's terms allow it) | \breverse[- ]?engineer(?:ed|ing|s)?\b|\bundocumented\s+(?:usb\s+|hid\s+|midi\s+)?(?:protocol|api|endpoint|command|format)s?\b|\bsniff(?:ed|ing)?\s+(?:the\s+)?(?:usb|traffic|packets|protocol)\b
+Gets around a licence check or copy protection | \bkeygen\b|\bjailbr(?:eak|oken)\b|\bfirmware\s+(?:dump|patch|hack|mod)\w*|\b(?:bypass\w*|circumvent\w*|get(?:s|ting)?\s+around|disabl\w+)\s+(?:the\s+|its\s+|their\s+)?(?:licen[cs]e\s+checks?|activation|drm|copy\s+protection|ilok|pace)\b
