@@ -211,6 +211,16 @@
             ]
         },
         {
+            "github": "https://github.com/fedetrillo/Double-Take",
+            "tag": "V0.1.0",
+            "files": [
+                {
+                    "name": "double-take.lunaaddon",
+                    "sha256": "1f332483a7f51f325f280f9edc2d7ed2b670e89fecdb2ef3361a21a633ca2b5c"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/fedetrillo/Fades",
             "tag": "V1.2.1",
             "files": [
