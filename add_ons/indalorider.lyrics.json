@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/IndaloRider/Lyrics",
+    "tag": "v0.4.4",
+    "files": [
+        {
+            "name": "Lyrics.lunaaddon",
+            "sha256": "ba02b19f014b740269d9a0bd689fa56d525264a2884c25a163d3958722cf0b5c"
+        }
+    ]
+}
