@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/maxfieldhulkerSAI/stable-audio-luna",
+    "tag": "v0.2.0",
+    "files": [
+        {
+            "name": "Stable.Audio.Generator.lunaaddon",
+            "sha256": "5f0a1e0b8bfc189ac01c4f07842468f30a886f0bfd4ff0abe017a8c3c059bb0d"
+        }
+    ]
+}
