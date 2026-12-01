@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/jschwartz-ua/bar-beat-counter",
+    "tag": "v0.1.1",
+    "files": [
+        {
+            "name": "Bar.Beat.Counter.lunaaddon",
+            "sha256": "f6edb79d7fa9d224ce6c0aa77fac1edfd6c63582497a8080673c8254dbbe9fc8"
+        }
+    ]
+}
