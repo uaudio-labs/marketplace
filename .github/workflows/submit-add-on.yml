@@ -10,8 +10,9 @@
 # request as a comment, not a check, so a maintainer reads it and merges by hand. A
 # submission the content checks flagged (check_add_on.py's "review": possible
 # profanity, other companies' marks, bundled recordings, confidential notices) opens as
-# a draft labelled needs-review instead, and the branch stays held while an open or declined pull request from it
-# has the label, even if a later edit of the issue comes back clean.
+# a draft labelled needs-review instead, and the branch stays held while an open or
+# declined pull request from it has the label, even if a later edit of the issue comes
+# back clean.
 # Only the publish job sees the App's key.
 #
 # The issue is untrusted input: the workflow runs only this repo's main branch, reads
