@@ -5,35 +5,37 @@
 # interface, others' terms forbid reverse engineering their devices. An id that isn't listed
 # here is reported too, as an unknown maker.
 #
-# One per line: "usb <4 hex digits> | <maker> | <note>" or "sysex <1 or 3 hex bytes> | <maker> |
-# <note>". The note says what the maker publishes, if anything; leave it empty when unknown.
+# One per line: "usb <4 hex digits> | <maker>" or "sysex <1 or 3 hex bytes> | <maker>", followed
+# by " | <note> | <link> | <checked YYYY-MM-DD>" when there is something the maker publishes to
+# point to. The note says what; the link is the maker's own page; <checked> is when someone last
+# confirmed it. Without a published source, give the maker only: the maintainer checks.
 
-usb 2982 | Ableton | publishes Push 2's MIDI and display interface (github.com/Ableton/push-interface)
-usb 17CC | Native Instruments | no public documentation known for its controllers' USB or displays
-usb 1235 | Focusrite / Novation | Novation publishes programmer's references for its controllers' MIDI
-usb 09E8 | Akai Professional |
-usb 1C75 | Arturia |
-usb 0944 | Korg |
-usb 0499 | Yamaha |
-usb 0582 | Roland |
-usb 0763 | M-Audio |
-usb 1397 | Behringer |
-usb 194F | PreSonus |
-usb 2A39 | RME |
-usb 07FD | MOTU |
-usb 0FD9 | Elgato | offers the Stream Deck SDK, not its USB protocol
-usb 05AC | Apple |
-usb 054C | Sony |
-usb 045E | Microsoft |
-usb 057E | Nintendo |
-usb 046D | Logitech |
+usb 2982 | Ableton | publishes Push 2's USB display and MIDI interface | https://github.com/Ableton/push-interface | 2026-12-01
+usb 17CC | Native Instruments
+usb 1235 | Focusrite / Novation
+usb 09E8 | Akai Professional
+usb 1C75 | Arturia
+usb 0944 | Korg
+usb 0499 | Yamaha
+usb 0582 | Roland
+usb 0763 | M-Audio
+usb 1397 | Behringer
+usb 194F | PreSonus
+usb 2A39 | RME
+usb 07FD | MOTU
+usb 0FD9 | Elgato
+usb 05AC | Apple
+usb 054C | Sony
+usb 045E | Microsoft
+usb 057E | Nintendo
+usb 046D | Logitech
 
-sysex 00 21 1D | Ableton | publishes Push's SysEx (github.com/Ableton/push-interface)
-sysex 00 20 29 | Focusrite / Novation | publishes programmer's references for its controllers
-sysex 00 21 09 | Native Instruments | no public SysEx documentation known; check how the Add On learned it
-sysex 00 20 6B | Arturia |
-sysex 00 00 66 | Mackie |
-sysex 47 | Akai Professional |
-sysex 42 | Korg |
-sysex 43 | Yamaha |
-sysex 41 | Roland |
+sysex 00 21 1D | Ableton | publishes Push's SysEx | https://github.com/Ableton/push-interface | 2026-12-01
+sysex 00 20 29 | Focusrite / Novation
+sysex 00 21 09 | Native Instruments
+sysex 00 20 6B | Arturia
+sysex 00 00 66 | Mackie
+sysex 47 | Akai Professional
+sysex 42 | Korg
+sysex 43 | Yamaha
+sysex 41 | Roland

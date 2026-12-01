@@ -139,16 +139,36 @@ def rule_pattern(file_name, endings=""):
     return re.compile(r"(?<![A-Za-z0-9])(?:" + "|".join(names) + ")" + endings + r"(?![A-Za-z0-9])", re.IGNORECASE)
 
 
-def term_rules(file_name):
-    """[(why, pattern)] for the rules in rules/<file_name>, one "<why> | <regex>" per line,
-    each matched case-insensitively."""
-    rules = []
+CHECKED_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def reading(url, checked, where):
+    """Where a rule's reading of a company's terms comes from, as the comment shows it:
+    "<https url>, checked <YYYY-MM-DD>". A rule without both is an error in the rules."""
+    url, checked = url.strip(), checked.strip()
+    if not url.startswith("https://") or not CHECKED_RE.match(checked):
+        raise ValueError(f"{where}: give the terms' https link and the date they were last checked (YYYY-MM-DD)")
+    return f"{url}, checked {checked}"
+
+
+def rule_lines(file_name):
+    """(line number, line) for each rule in rules/<file_name>."""
     with open(os.path.join(RULES, file_name), encoding="utf-8") as f:
-        for line in f:
+        for number, line in enumerate(f, 1):
             line = line.strip()
             if line and not line.startswith("#"):
-                why, regex = line.split(" | ", 1)
-                rules.append((why.strip(), re.compile(regex.strip(), re.IGNORECASE)))
+                yield f"rules/{file_name}:{number}", line
+
+
+def term_rules(file_name):
+    """[(why, pattern, reading)] for the rules in rules/<file_name>, one
+    "<why> | <regex> | <terms link> | <checked YYYY-MM-DD>" per line, each regex matched
+    case-insensitively."""
+    rules = []
+    for where, line in rule_lines(file_name):
+        why, rest = line.split(" | ", 1)
+        regex, url, checked = rest.rsplit(" | ", 2)
+        rules.append((why.strip(), re.compile(regex.strip(), re.IGNORECASE), reading(url, checked, where)))
     return rules
 
 
@@ -158,25 +178,45 @@ TERMS_RULES = term_rules("third_party_terms.txt")
 
 
 def hardware_rules(file_name):
-    """({usb vendor id: (maker, note)}, {sysex manufacturer id bytes: (maker, note)}) from
-    rules/<file_name>, one "usb <hex> | <maker> | <note>" or "sysex <hex bytes> | ..." per line."""
+    """({usb vendor id: (maker, note, reading)}, {sysex manufacturer id bytes: (maker, note,
+    reading)}) from rules/<file_name>, one "usb <hex> | <maker>" or "sysex <hex bytes> | <maker>"
+    per line, followed by " | <note> | <link> | <checked YYYY-MM-DD>" when it has a note."""
     usb, sysex = {}, {}
-    with open(os.path.join(RULES, file_name), encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if line and not line.startswith("#"):
-                key, maker, note = (part.strip() for part in (line + " |").split("|")[:3])
-                kind, value = key.split(None, 1)
-                if kind == "usb":
-                    usb[int(value, 16)] = (maker, note)
-                else:
-                    sysex[bytes.fromhex(value)] = (maker, note)
+    for where, line in rule_lines(file_name):
+        parts = [part.strip() for part in line.split(" | ")]
+        kind, value = parts[0].split(None, 1)
+        maker, note, source = parts[1], "", ""
+        if len(parts) > 2:
+            note, source = parts[2], reading(*(parts[3:5] + ["", ""])[:2], where)
+        (usb if kind == "usb" else sysex)[int(value, 16) if kind == "usb" else bytes.fromhex(value)] = (maker, note, source)
     return usb, sysex
 
 
+def network_rules(file_name):
+    """{host: (hold, note, reading)} from rules/<file_name>, one
+    "<host> | ok|hold | <note> | <terms link> | <checked YYYY-MM-DD>" per line."""
+    hosts = {}
+    for where, line in rule_lines(file_name):
+        host, status, note, url, checked = (part.strip() for part in line.split(" | "))
+        if status not in ("ok", "hold"):
+            raise ValueError(f"{where}: the status is \"ok\" or \"hold\"")
+        hosts[host.lower()] = (status == "hold", note, reading(url, checked, where))
+    return hosts
+
+
 USB_MAKERS, SYSEX_MAKERS = hardware_rules("hardware.txt")
-# A denial just before a third-party terms match, in the same sentence.
-NEGATED_RE = re.compile(r"\b(?:not|nor|never|no|without|don't|doesn't|won't|cannot|can't)\b[^.!?\n]*$", re.IGNORECASE)
+NETWORK_HOSTS = network_rules("network_hosts.txt")
+# A denial or removal that governs a third-party terms match: a few words before it in the same
+# clause, with no "just", "but" or "instead" between ("you may not copy it, nor decompile,
+# reverse-engineer it"; "**Removed:** using a Claude Pro or Max plan"), but not "No API key
+# needed, just sign in with your Claude subscription", where the "no" is about something else.
+DENIAL_RE = re.compile(r"\b(?:not|nor|never|no|without|don't|doesn't|won't|cannot|can't|no longer|"
+                       r"remov(?:e|ed|es|ing)|dropp(?:ed|ing)|took out|taken out|deprecated|retired)\b[:*]*"
+                       r"(?:,?\s+(?!(?:just|but|instead|only|simply|rather|now|then)\b)[\w'-]+){0,3},?\s*$", re.IGNORECASE)
+# In a changelog or release notes, everything under a "Removed" or "Deprecated" heading.
+HEADING_RE = re.compile(r"^#{1,6}\s+(.*)$", re.MULTILINE)
+REMOVED_HEADING_RE = re.compile(r"\b(?:remov|deprecat|dropp)", re.IGNORECASE)
+CHANGELOG_RE = re.compile(r"(?:^|/)(?:change_?log|changes|history|news|release[_ -]?notes)[^/]*$|^the release's notes$", re.IGNORECASE)
 # A USB vendor id as code names it: vendorId: 0x2982, idVendor=0x17cc, VENDOR = 0x2982, vid: 10626.
 VENDOR_ID_RE = re.compile(r"(?<![A-Za-z0-9_])(?:vendor_?id|id_?vendor|vendor|vid)\s*[:=]\s*(0x[0-9a-f]{1,4}|\d{3,5})(?![0-9a-z])",
                           re.IGNORECASE)
@@ -189,6 +229,7 @@ SYSEX_RE = re.compile(r"(?<![0-9a-z])0xF0\s*,\s*(?:(0x0{1,2})\s*,\s*(0x[0-9a-f]{
 REVIEW_REASONS = {   # finding kind: why it needs a person to look, in the order shown
     "words": "Possible profanity or slurs (the words are masked)",
     "url": "An Add On that loads its page from the web, whose content can't be checked",
+    "network": "Servers it connects to whose terms need a look, or that nobody has reviewed yet (rules/network_hosts.txt)",
     "trademark": "Another company's brand or product name, which can suggest an endorsement",
     "terms": "Another company's service or hardware, used in a way its terms may not allow",
     "hardware": "Another company's hardware, reached directly",
@@ -419,32 +460,45 @@ def scan_terms(text, where, findings, brands=False, ua_owned=False):
     each other company, for content_review() to list when anything else is found."""
     numbered = "\n" in text
     seen = set()
+    changelog = bool(CHANGELOG_RE.search(where))
 
-    def add(kind, match, detail):
+    def add(kind, match, detail, source="", name=""):
         places = findings.setdefault(kind, [])
         if detail not in seen and len(places) <= MAX_PLACES * 4:
             seen.add(detail)
             place = f"{where}:{text.count(chr(10), 0, match.start()) + 1}" if numbered else where
             places.append(f"{place} ({detail})")
+            if source:
+                findings.setdefault("readings", {})[name or detail] = source
 
-    for why, pattern in TERMS_RULES:
-        # The first use that isn't denied: a licence's "you may not ... reverse-engineer it"
-        # or a read-me's "no Claude subscription needed" says what the Add On doesn't do.
-        match = next((m for m in pattern.finditer(text) if not NEGATED_RE.search(text[max(0, m.start() - 40):m.start()])), None)
+    def denied(match):
+        """True when the text says the Add On doesn't (or no longer) does this."""
+        line_start = text.rfind("\n", 0, match.start()) + 1
+        if DENIAL_RE.search(text[max(line_start, match.start() - 80):match.start()]):
+            return True
+        if changelog:
+            headings = [h for h in HEADING_RE.finditer(text, 0, match.start())]
+            return bool(headings) and bool(REMOVED_HEADING_RE.search(headings[-1].group(1)))
+        return False
+
+    for why, pattern, source in TERMS_RULES:
+        # The first use the text doesn't deny: a licence's "you may not ... reverse-engineer
+        # it" or a changelog's "Removed: ..." says what the Add On doesn't do.
+        match = next((m for m in pattern.finditer(text) if not denied(m)), None)
         if match:
-            add("terms", match, why)
+            add("terms", match, why, source)
     for match in VENDOR_ID_RE.finditer(text):
         vendor = int(match.group(1), 0)
-        maker, note = USB_MAKERS.get(vendor, (None, ""))
-        add("hardware", match, f"USB vendor 0x{vendor:04X}: {maker}{': ' + note if note else ''}"
-            if maker else f"USB vendor 0x{vendor:04X}, a maker not in rules/hardware.txt")
+        maker, note, source = USB_MAKERS.get(vendor, (None, "", ""))
+        add("hardware", match, f"{maker}: USB vendor 0x{vendor:04X}{', ' + note if note else ''}"
+            if maker else f"USB vendor 0x{vendor:04X}, a maker not in rules/hardware.txt", source, maker)
     for match in SYSEX_RE.finditer(text):
         key = bytes(int(g, 0) for g in match.groups() if g is not None)
         if key[0] in (0x7E, 0x7F):   # a universal message, to any maker's device
             continue
-        maker, note = SYSEX_MAKERS.get(key, (None, ""))
-        add("hardware", match, f"SysEx to {maker}{': ' + note if note else ''}"
-            if maker else f"SysEx to manufacturer {key.hex(' ').upper()}, a maker not in rules/hardware.txt")
+        maker, note, source = SYSEX_MAKERS.get(key, (None, "", ""))
+        add("hardware", match, f"{maker}: SysEx{', ' + note if note else ''}"
+            if maker else f"SysEx to manufacturer {key.hex(' ').upper()}, a maker not in rules/hardware.txt", source, maker)
     if brands and not ua_owned:
         for match in TRADEMARK_RE.finditer(text):
             brand = re.sub(r"[\s_.-]+", " ", match.group())
@@ -525,9 +579,14 @@ def content_review(findings):
 
     reasons = [line(reason, findings[kind]) for kind, reason in REVIEW_REASONS.items() if findings.get(kind)]
     named = findings.get("brands")
-    if named and (findings.get("terms") or findings.get("hardware")):
+    if named and (findings.get("terms") or findings.get("hardware") or findings.get("network")):
         reasons.append(line("Other companies it names, whose terms to check against what it does with their products",
                             [f"{brand} ({where})" for brand, where in named.items()]))
+    readings = findings.get("readings")
+    if readings:
+        # Every one, so a maintainer can see how old each reading is and re-check it.
+        shown = "; ".join(f"{why}: {source}" for why, source in readings.items())
+        reasons.append("The terms readings these are based on (re-check one that is out of date): " + re.sub(r"[`\r\n]", "'", shown) + ".")
     return reasons
 
 
@@ -563,6 +622,19 @@ def check_entry(entry, defaults, manifest_path, names, where, problems, findings
             problems.append(f"{where}: \"{field}\" names {value}, which is not in the .lunaaddon.")
     if "url" in entry and findings is not None:
         findings.setdefault("url", []).append(where)
+    hosts = entry.get("network")
+    if findings is not None and isinstance(hosts, list):
+        # Every server LUNA would let the page reach. One that isn't on the reviewed list is held,
+        # so a host like claude.ai can't pass just because no rule names it yet.
+        for host in hosts:
+            if not isinstance(host, str):
+                continue
+            hold, note, source = NETWORK_HOSTS.get(host.strip().lower(), (True, "", ""))
+            if not source:
+                findings.setdefault("network", []).append(f"{where}: {host} (not on the reviewed list)")
+            elif hold:
+                findings.setdefault("network", []).append(f"{where}: {host} ({note})")
+                findings.setdefault("readings", {})[host] = source
     return {
         "id": str(entry["id"]),
         "name": str(entry[name_field]),

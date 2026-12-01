@@ -1,0 +1,24 @@
+# The servers an Add On's manifest lists in "network" (the only ones LUNA lets its page reach)
+# that a maintainer has reviewed. check_add_on.py holds a submission for review when it lists a
+# host that is "hold" here, or that isn't here at all, so a new service always gets a look,
+# including one like claude.ai that no rule in third_party_terms.txt names yet.
+#
+# One per line: "<host as the manifest writes it> | ok|hold | <note> | <terms link> | <checked>".
+# - ok: its terms allow what Add Ons do with it. Listed hosts pass without a review.
+# - hold: always review, for the reason in the note (shown in the issue's comment).
+# - <checked> is when someone last read the terms (YYYY-MM-DD); re-read at least every six months.
+#
+# "Bring your own key" isn't safe by default. Letting each user paste their own API key can still
+# break a service's terms: Freesound counts a free Add On in LUNA as commercial use and wants it
+# to ship with UA's negotiated key; Google's Gemini API is for business use, not consumers. Mark a
+# host "ok" only once its terms are read for an Add On that takes the user's own key.
+
+api.anthropic.com | ok | Each end user may authenticate with their own Anthropic API key | https://code.claude.com/docs/en/legal-and-compliance | 2026-12-01
+api.openai.com | hold | The user's own OpenAI API key: OpenAI's terms don't say whether an app may take end users' keys, and forbid transferring keys | https://openai.com/policies/services-agreement/ | 2026-12-01
+generativelanguage.googleapis.com | hold | The user's own Gemini API key: Google's terms make the Gemini API for business use, not consumers (and paid-only in the EEA) | https://aistudio.google.com/docs/terms | 2026-12-01
+freesound.org | hold | Freesound counts a free Add On in LUNA as commercial use: it needs UA's negotiated key, not the user's | https://freesound.org/help/tos_api/ | 2026-12-01
+cdn.freesound.org | hold | Freesound counts a free Add On in LUNA as commercial use: it needs UA's negotiated key, not the user's | https://freesound.org/help/tos_api/ | 2026-12-01
+claude.ai | hold | Claude's consumer app: third-party apps use an API key, not claude.ai | https://code.claude.com/docs/en/legal-and-compliance | 2026-12-01
+chatgpt.com | hold | ChatGPT's consumer app, not an OpenAI API; the supported routes are an API key or Sign in with ChatGPT | https://developers.openai.com/siwc/quickstart | 2026-12-01
+chat.openai.com | hold | ChatGPT's consumer app, not an OpenAI API; the supported routes are an API key or Sign in with ChatGPT | https://developers.openai.com/siwc/quickstart | 2026-12-01
+gemini.google.com | hold | Gemini's consumer app, not the Gemini API | https://aistudio.google.com/docs/terms | 2026-12-01

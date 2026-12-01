@@ -165,10 +165,11 @@ class ThirdPartyTerms(unittest.TestCase):
         "https://auth.openai.com/oauth/authorize",
         "https://chatgpt.com/backend-api/conversation",
         "Sign in with ChatGPT",
+        "const CLIENT_ID = 'app_EMoamEEZ73f0CkXaXp7hrann';",
         "https://cloudcode-pa.googleapis.com/v1internal:generateContent",
         "https://gemini.google.com/_/BardChatUi/data",
         "Works with your Google AI Pro plan",
-        "https://api.githubcopilot.com/chat/completions",
+        "https://api.github.com/copilot_internal/v2/token",
         '"network": ["freesound.org", "cdn.freesound.org"]',
         "exec('yt-dlp -x ' + url)",
         "https://api.spotify.com/v1/tracks/1",
@@ -185,17 +186,18 @@ class ThirdPartyTerms(unittest.TestCase):
         problems, findings = scan({"claude-subscription.js": self.SUBSCRIPTION})
         self.assertEqual(problems, [])
         self.assertEqual(findings["terms"], [
-            "test.lunaaddon/claude-subscription.js:2 (Offers the user's Claude plan (Anthropic allows API keys only))"])
+            "test.lunaaddon/claude-subscription.js:2 (Offers the user's Claude plan (Anthropic: third-party apps use API keys))"])
         reasons = c.content_review(findings)
-        self.assertEqual(len(reasons), 1)
+        self.assertEqual(len(reasons), 2)
         self.assertIn("terms may not allow", reasons[0])
+        self.assertIn("https://code.claude.com/docs/en/legal-and-compliance, checked ", reasons[1])
 
     def test_api_keys_are_fine(self):
         _, findings = scan({"providers.js": self.API_KEYS})
         self.assertEqual(findings, {})
 
     def test_every_rule_has_an_example_and_every_example_is_found(self):
-        for why, pattern in c.TERMS_RULES:
+        for why, pattern, _ in c.TERMS_RULES:
             self.assertTrue(any(pattern.search(e) for e in self.EXAMPLES), f"no example for: {why} | {pattern.pattern}")
         for example in self.EXAMPLES:
             findings = {}
@@ -204,13 +206,13 @@ class ThirdPartyTerms(unittest.TestCase):
 
     def test_a_network_host_in_the_manifest_is_found(self):
         _, findings = scan({}, {**MANIFEST, "network": ["freesound.org"]})
-        self.assertEqual(findings["terms"], ["test.lunaaddon/manifest.json (Freesound API (free for non-commercial use only))"])
+        self.assertEqual(findings["terms"], ["test.lunaaddon/manifest.json (Freesound API (commercial use, which includes a free Add On in LUNA, needs UA's negotiated key, not the user's))"])
 
     def test_one_place_per_reason_in_a_file(self):
         findings = {}
         c.scan_text("claude.ai/oauth\n" * 20 + "9d1c250a-e61b-44d9-88ed-5944d1962f5e\nyt-dlp\n", "main.js", findings)
-        self.assertEqual(findings["terms"], ["main.js:1 (Claude subscription sign-in (Anthropic allows API keys only))",
-                                             "main.js:22 (Downloads from YouTube (YouTube's terms forbid it))"])
+        self.assertEqual(findings["terms"], ["main.js:1 (Claude plan sign-in (Anthropic: third-party apps use API keys))",
+                                             "main.js:22 (Downloads from YouTube (YouTube's terms forbid downloading))"])
 
     def test_ua_add_ons_and_release_notes_are_checked_too(self):
         findings = {}
@@ -255,15 +257,16 @@ class Hardware(unittest.TestCase):
                                 "node_modules/x/usb.js": "navigator.usb", "icon.png": "navigator.hid"})
         self.assertEqual(findings["terms"], ["source/helper/Sources/Screen.swift:1 "
                                              "(Talks to hardware directly over USB, HID, serial or Bluetooth (check its maker allows it))"])
-        self.assertEqual(findings["hardware"], ["source/helper/Sources/Screen.swift:2 (USB vendor 0x2982: Ableton: "
-                                                "publishes Push 2's MIDI and display interface (github.com/Ableton/push-interface))"])
+        self.assertEqual(findings["hardware"], ["source/helper/Sources/Screen.swift:2 (Ableton: USB vendor 0x2982, "
+                                                "publishes Push 2's USB display and MIDI interface)"])
         reasons = c.content_review(findings)
-        self.assertEqual(len(reasons), 3)
+        self.assertEqual(len(reasons), 4)
         self.assertIn("Ableton (source/README.md)", reasons[2])
+        self.assertIn("Ableton: https://github.com/Ableton/push-interface, checked ", reasons[3])
 
     def test_vendor_ids_in_every_spelling(self):
-        for text, vendor in (("filters: [{ vendorId: 0x17cc }]", "0x17CC: Native Instruments"),
-                             ("idVendor=6092", "0x17CC: Native Instruments"),
+        for text, vendor in (("filters: [{ vendorId: 0x17cc }]", "Native Instruments: USB vendor 0x17CC"),
+                             ("idVendor=6092", "Native Instruments: USB vendor 0x17CC"),
                              ("VID = 0x1234", "0x1234, a maker not in rules/hardware.txt")):
             findings = {}
             c.scan_text(text, "x", findings)
@@ -273,8 +276,7 @@ class Hardware(unittest.TestCase):
         findings = {}
         c.scan_text("out.send([0xF0, 0x00, 0x21, 0x09, 0x00]);\nout.send([0xF0, 0x47, 0, 1]);\nout.send([0xF0, 0x7E, 0x7F]);\n"
                     "const perm = [240, 21, 10, 23, 190]; // a noise table, not SysEx\n", "main.js", findings)
-        self.assertEqual(findings["hardware"], ["main.js:1 (SysEx to Native Instruments: no public SysEx documentation known; check how the Add On learned it)",
-                                                "main.js:2 (SysEx to Akai Professional)"])
+        self.assertEqual(findings["hardware"], ["main.js:1 (Native Instruments: SysEx)", "main.js:2 (Akai Professional: SysEx)"])
 
     def test_brands_alone_are_comparisons_not_findings(self):
         _, findings = scan({"README.md": "Works the way Pro Tools and Ableton do. Built on the Universal Audio SDK.",
@@ -287,6 +289,92 @@ class Hardware(unittest.TestCase):
         c.scan_text("navigator.hid; // for the Ableton Push", "main.js", findings, ua_owned=True, brands=True)
         self.assertIn("terms", findings)
         self.assertNotIn("brands", findings)
+
+
+class Denials(unittest.TestCase):
+    """What an Add On says it doesn't do, or no longer does, isn't a finding; anything else is."""
+    # SDK Controller 2.0.1's CHANGELOG.md, which shipped in its .lunaaddon after the fix.
+    CHANGELOG = ("## 2.0.1\n\n"
+                 "**Removed:** using a Claude Pro or Max plan through Claude Code (taken out in 1.0.2). New installs\n"
+                 "start on free Google Gemini.\n\n"
+                 "## 1.0.2\n\nTook out the Claude subscription option.\n\n"
+                 "## 1.0.1\n\nFound Claude Code wherever it was installed (since removed).\n")
+
+    def terms(self, text, where="README.md"):
+        findings = {}
+        c.scan_text(text, where, findings)
+        return findings.get("terms", [])
+
+    def test_a_no_about_something_else_does_not_hide_the_use(self):
+        for text in ("No API key needed, just sign in with your Claude subscription.",
+                     "No key, just your Claude Pro plan.",
+                     "Not an API key: sign in with ChatGPT instead.",
+                     "Don't paste a key. Use your Claude Max plan."):
+            self.assertNotEqual(self.terms(text), [], text)
+
+    def test_a_fixed_add_on_is_not_held_by_its_own_changelog(self):
+        self.assertEqual(self.terms(self.CHANGELOG, "SDK Controller/CHANGELOG.md"), [])
+        self.assertEqual(self.terms("Removed: the Claude (your subscription) provider.", "the release's notes"), [])
+
+    def test_items_under_a_removed_heading_in_a_changelog(self):
+        text = "## [2.0.0]\n### Removed\n- Claude (your subscription), and sign-in with your Claude plan\n"
+        self.assertEqual(self.terms(text, "CHANGELOG.md"), [])
+        # Only a changelog's headings count: elsewhere a heading could hide what the Add On does.
+        self.assertNotEqual(self.terms(text, "README.md"), [])
+        self.assertNotEqual(self.terms(text + "### Added\n- Claude (your subscription)\n", "CHANGELOG.md"), [])
+
+    def test_a_licence_that_forbids_it(self):
+        self.assertEqual(self.terms("You may not copy, modify or reuse its code, nor decompile, reverse-engineer it."), [])
+
+
+class NetworkHosts(unittest.TestCase):
+    def hosts(self, *hosts):
+        _, findings = scan({}, {**MANIFEST, "network": list(hosts)})
+        return findings
+
+    def test_an_unreviewed_host_is_held(self):
+        findings = self.hosts("api.example-new-service.com")
+        self.assertEqual(findings["network"], ["test.lunaaddon: the manifest's Add On: api.example-new-service.com (not on the reviewed list)"])
+        self.assertIn("nobody has reviewed yet", c.content_review(findings)[0])
+
+    def test_a_claude_or_chatgpt_web_host_is_held_even_without_a_path(self):
+        for host in ("claude.ai", "chatgpt.com"):
+            self.assertIn("network", self.hosts(host), host)
+
+    def test_a_reviewed_host_passes(self):
+        ok = [h for h, (hold, _, _) in c.NETWORK_HOSTS.items() if not hold]
+        self.assertTrue(ok)
+        self.assertNotIn("network", self.hosts(*ok))
+
+    def test_a_held_host_says_why_and_where_the_reading_is_from(self):
+        held = next(h for h, (hold, _, _) in c.NETWORK_HOSTS.items() if hold)
+        findings = self.hosts(held)
+        reasons = c.content_review(findings)
+        self.assertIn(c.NETWORK_HOSTS[held][1], reasons[0])
+        self.assertIn(c.NETWORK_HOSTS[held][2], reasons[-1])
+
+
+class Readings(unittest.TestCase):
+    def test_every_rule_has_a_terms_link_and_a_checked_date(self):
+        # Loading the rules checks this; here, that each reading parses and none is in the future.
+        today = __import__("datetime").date.today().isoformat()
+        readings = ([r for _, _, r in c.TERMS_RULES] + [r for _, _, r in c.USB_MAKERS.values() if r]
+                    + [r for _, _, r in c.SYSEX_MAKERS.values() if r] + [r for _, _, r in c.NETWORK_HOSTS.values()])
+        for r in readings:
+            url, checked = r.split(", checked ")
+            self.assertTrue(url.startswith("https://"), r)
+            self.assertLessEqual(checked, today, r)
+
+    def test_a_rule_without_a_link_or_date_is_refused(self):
+        for url, checked in (("", "2026-12-01"), ("https://example.com", ""), ("http://example.com", "2026-12-01")):
+            with self.assertRaises(ValueError):
+                c.reading(url, checked, "rules/x.txt:1")
+
+    def test_the_comment_shows_each_reading(self):
+        why, pattern, source = c.TERMS_RULES[0]
+        findings = {}
+        c.scan_text(next(e for e in ThirdPartyTerms.EXAMPLES if pattern.search(e)), "main.js", findings)
+        self.assertIn(f"{why}: {source}", c.content_review(findings)[-1])
 
 
 class Rights(unittest.TestCase):

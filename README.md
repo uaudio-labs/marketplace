@@ -45,18 +45,42 @@ refused):
   Add On's name, or a text file in the `.lunaaddon`;
 - another company's brand or product name (Pro Tools, SSL, 1176, …) in the repository's or an
   Add On's name, which can suggest an endorsement;
-- another company's service used in a way its terms may not allow: signing users in with their
-  Claude, ChatGPT or Gemini plan (or running their Claude Code, Codex or Gemini CLI) instead of
-  taking an API key, a service's private API, an API that is non-commercial only,
-  downloading from a streaming service, driving another company's hardware directly (over
-  USB, HID or SysEx; the comment names its maker), reverse engineering, or getting around copy
-  protection. Found in the `.lunaaddon`'s text files (its manifest's `network` hosts
-  included), the release's source code (where a helper app outside LUNA lives), the
-  repository's description and the release's name or notes. With any of these, the comment
-  also lists the other companies the Add On names, whose terms to check it against;
+- another company's service or hardware used in a way its terms may not allow (see
+  [Third-party terms](#third-party-terms));
+- a server in the manifest's `network` list that hasn't been reviewed, or whose terms need a
+  look for every Add On that uses it (`scripts/rules/network_hosts.txt`);
 - audio, video, MIDI or sample files in the `.lunaaddon`, or audio or video embedded in its
   code, which may be someone else's recordings;
 - notices marking content as confidential or not for distribution.
+
+## Third-party terms
+
+An Add On must follow the terms of every service and device it uses, not only UA's. The check
+holds a submission for a maintainer when it finds:
+
+- signing users in with their consumer AI plan where that company doesn't allow it. Anthropic
+  doesn't let third-party apps offer Claude.ai login or route requests through a user's Claude
+  plan, and Google doesn't let other software use Gemini CLI's service: use an API key. OpenAI
+  (Sign in with ChatGPT) and GitHub (the Copilot SDK) do let an app use the user's plan, through
+  their official programs with the app's own client id, so those are held to confirm that's
+  how it's done;
+- a service's private or undocumented API, downloading from a streaming service, or a service
+  whose terms restrict this kind of use (Freesound, Spotify, SoundCloud, Splice, Suno, …);
+- driving another company's hardware directly (over USB, HID, serial, Bluetooth or SysEx; the
+  comment names the maker from the ids used), reverse engineering, or getting around a licence
+  check or copy protection.
+
+It looks in the `.lunaaddon`'s text files, the release's source code (where a helper app that
+runs outside LUNA lives), the repository's description and the release's name and notes. With
+any finding, the comment also lists the other companies the Add On names, and links the terms
+each reason is based on with the date someone last checked them. A use the text denies ("you
+may not reverse-engineer it") or says was removed (a changelog's "Removed:") doesn't count.
+
+**Bring your own key isn't automatically safe.** Letting each user paste their own API key is
+often the right pattern (Anthropic allows it), but not always: Freesound counts a free Add On in
+LUNA as commercial use and wants it to ship with UA's negotiated key, not each user's, and
+Google makes its Gemini API for business use, not consumers. Check the service's terms for an
+Add On that takes the user's own key before listing it.
 
 Run the same check locally:
 
@@ -97,10 +121,13 @@ python3 scripts/check_add_on.py https://github.com/<owner>/<repo>
   it, so a declined repository is always reviewed by hand; one you merged is not held again.
 - The content checks' word lists are `scripts/rules/blocked_words.txt` (profanity and slurs)
   and `scripts/rules/trademarks.txt` (other companies' names), and
-  `scripts/rules/third_party_terms.txt` holds the third-party terms rules (a reason and a regex
-  per line; give each new rule an example in `tests/test_content_checks.py`), and
-  `scripts/rules/hardware.txt` the makers of hardware, by USB vendor and SysEx manufacturer id,
-  with what each publishes about its interface. Change them in a pull request;
+  `scripts/rules/third_party_terms.txt` holds the third-party terms rules (a reason, a regex, the
+  terms' link and the date they were last checked, per line; give each new rule an example in
+  `tests/test_content_checks.py`), `scripts/rules/hardware.txt` the makers of hardware, by USB
+  vendor and SysEx manufacturer id, and `scripts/rules/network_hosts.txt` the reviewed `network`
+  servers (`ok` passes, `hold` and unlisted are reviewed). Companies change their terms: re-read
+  each linked page at least every six months, update the reason if it changed, and bump its
+  date (the issue's comment shows each date). Change them in a pull request;
   the **Build manifest** check runs `tests/` on every pull request.
 - To remove an Add On, delete its file from `add_ons/`, or use a takedown request.
 - The **Submit Take Down** workflow handles issues labelled `add-on-takedown` (opened with
