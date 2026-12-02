@@ -492,11 +492,11 @@
         },
         {
             "github": "https://github.com/johanze-ops/luna-sample-browser",
-            "tag": "v0.2.0",
+            "tag": "v0.2.5",
             "files": [
                 {
                     "name": "sample-browser.lunaaddon",
-                    "sha256": "b89e82437214a27580fc0f82bb5ad173f1d62d4e09d47e666b06785ebedf027a"
+                    "sha256": "a02a5f1b132080bd9871a02bd8796744c13989f638d04a77998ba2a620cd6859"
                 }
             ]
         },
