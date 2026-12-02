@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/tarynov-web/luna-selection-inspector",
-    "tag": "v1.0.1",
+    "tag": "v1.0.2",
     "files": [
         {
             "name": "Selection.Inspector.lunaaddon",
-            "sha256": "e08326bed135f099ef9d6bc3afa4798f50142563df983e299ba19b3d4eb1fa5e"
+            "sha256": "4f0a04d99048d6964c8353eb8e63740901a3254dcc71970e8acf5845d30449d5"
         }
     ]
 }
