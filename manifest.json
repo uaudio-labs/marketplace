@@ -111,6 +111,16 @@
             ]
         },
         {
+            "github": "https://github.com/cp666-dev/universe-wrapped",
+            "tag": "v1.0.0",
+            "files": [
+                {
+                    "name": "Universe-Wrapped.lunaaddon",
+                    "sha256": "f4fe20b454335c44d230ac94fa489dabaaaf851da754a28c3c33dc283b4edeb8"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/dawnchorus-audio/ai-voice-sound-unit",
             "tag": "v0.1.0",
             "files": [
