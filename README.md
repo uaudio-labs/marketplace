@@ -43,8 +43,8 @@ refused):
 
 - profanity or slurs in the repository's name or description, the release's name or notes, an
   Add On's name, or a text file in the `.lunaaddon`;
-- another company's brand or product name (Pro Tools, SSL, 1176, …) in the repository's or an
-  Add On's name, which can suggest an endorsement;
+- another company's brand or product name (Pro Tools, SSL, 1176, Claude, Stable Audio, …) in the
+  repository's or an Add On's name, which can suggest an endorsement;
 - another company's service or hardware used in a way its terms may not allow (see
   [Third-party terms](#third-party-terms));
 - a server in the manifest's `network` list that hasn't been reviewed, or whose terms need a
@@ -81,7 +81,10 @@ may not reverse-engineer it") or says was removed (a changelog's "Removed:") doe
 often the right pattern (Anthropic allows it), but not always. Freesound's API terms make
 commercial use a licence negotiated with UPF, one key per application, and Freesound told UA by
 email that an Add On in LUNA counts as commercial use and should ship with UA's key, not each
-user's. Google makes its Gemini API for business use, not consumers. Check the service's terms for an
+user's. Google makes its Gemini API, and Groq its services, for business use, not consumers.
+Where a service's terms don't say whether an app may take a user's own key (OpenAI's and
+Stability's don't), its host is `ok` when the Add On sends the key only to that service from the
+user's computer, with no server of the builder's in between. Check the service's terms for an
 Add On that takes the user's own key before listing it.
 
 Run the same check locally:

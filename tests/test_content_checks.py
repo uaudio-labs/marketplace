@@ -115,6 +115,20 @@ class Copyright(unittest.TestCase):
             c.scan_text(name, "name", findings, names=True)
             self.assertIn("trademark", findings, name)
 
+    def test_ai_brands_in_a_name_need_review(self):
+        # Stability's terms need written permission to use its names (review of #211).
+        for name in ("Stable Audio Generator", "stable-audio-luna", "Claude Mix Assistant", "ChatGPT Mixer",
+                     "ElevenLabs Voice Unit", "OpenAI Transcribe", "Google Gemini Chords", "Suno Importer"):
+            findings = {}
+            c.scan_text(name, "name", findings, names=True)
+            self.assertIn("trademark", findings, name)
+
+    def test_everyday_words_that_are_also_ai_brands_are_not_marks(self):
+        for name in ("Gemini Delay", "Mix Copilot", "Stable Mixer", "Mistral Wind Pad", "Llama Drums", "Grok the Groove"):
+            findings = {}
+            c.scan_text(name, "name", findings, names=True)
+            self.assertNotIn("trademark", findings, name)
+
     def test_marks_are_only_checked_in_names_and_not_for_ua(self):
         findings = {}
         c.scan_text("works like Pro Tools", "notes", findings)
@@ -189,13 +203,17 @@ class ThirdPartyTerms(unittest.TestCase):
         self.assertEqual(findings["terms"], [
             "test.lunaaddon/claude-subscription.js:2 (Offers the user's Claude plan (Anthropic: third-party apps use API keys))"])
         reasons = c.content_review(findings)
-        self.assertEqual(len(reasons), 2)
+        self.assertEqual(len(reasons), 3)
         self.assertIn("terms may not allow", reasons[0])
-        self.assertIn("https://code.claude.com/docs/en/legal-and-compliance, checked ", reasons[1])
+        self.assertIn("Other companies it names", reasons[1])
+        self.assertIn("Claude (test.lunaaddon/claude-subscription.js", reasons[1])
+        self.assertIn("https://code.claude.com/docs/en/legal-and-compliance, checked ", reasons[2])
 
     def test_api_keys_are_fine(self):
         _, findings = scan({"providers.js": self.API_KEYS})
-        self.assertEqual(findings, {})
+        self.assertNotIn("terms", findings)
+        # It names OpenAI, as context for a finding; on its own that holds nothing.
+        self.assertEqual(c.content_review(findings), [])
 
     def test_every_rule_has_an_example_and_every_example_is_found(self):
         for why, pattern, _ in c.TERMS_RULES:
@@ -361,8 +379,9 @@ class NetworkHosts(unittest.TestCase):
         manifest = {"network": ["api.elevenlabs.io", "storage.googleapis.com"],
                     "add_ons": [{k: v for k, v in MANIFEST.items()}, {**MANIFEST, "id": "com.example.other", "network": []}]}
         _, findings = scan({}, manifest)
-        self.assertEqual(findings["network"], ["test.lunaaddon: Add On 1: api.elevenlabs.io (not on the reviewed list)",
-                                               "test.lunaaddon: Add On 1: storage.googleapis.com (not on the reviewed list)"])
+        self.assertEqual([h.split(" (")[0] for h in findings["network"]],
+                         ["test.lunaaddon: Add On 1: api.elevenlabs.io", "test.lunaaddon: Add On 1: storage.googleapis.com"])
+        self.assertIn("voice cloning needs rights to the voice", findings["network"][0])
 
     def test_a_network_written_as_a_string_is_held(self):
         self.assertEqual(self.hosts_in({**MANIFEST, "network": "api.example-new-service.com"})["network"],
@@ -379,6 +398,16 @@ class NetworkHosts(unittest.TestCase):
         ok = [h for h, (hold, _, _) in c.NETWORK_HOSTS.items() if not hold]
         self.assertTrue(ok)
         self.assertNotIn("network", self.hosts(*ok))
+
+    def test_a_user_key_sent_only_to_the_service_is_ok_unless_its_terms_exclude_consumers(self):
+        # Review of #211: where terms don't address apps taking a user's key, the key going only
+        # to that service from the user's computer is "ok" (OpenAI, Stability); a service whose
+        # terms exclude consumers stays "hold" (Gemini API, Groq).
+        for host in ("api.openai.com", "api.stability.ai", "openrouter.ai", "api.anthropic.com"):
+            self.assertFalse(c.NETWORK_HOSTS[host][0], host)
+        for host in ("generativelanguage.googleapis.com", "api.groq.com", "api.elevenlabs.io",
+                     "storage.googleapis.com", "api.gumroad.com"):
+            self.assertTrue(c.NETWORK_HOSTS[host][0], host)
 
     def test_a_held_host_says_why_and_where_the_reading_is_from(self):
         held = next(h for h, (hold, _, _) in c.NETWORK_HOSTS.items() if hold)
