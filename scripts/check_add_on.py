@@ -206,16 +206,22 @@ def network_rules(file_name):
 
 USB_MAKERS, SYSEX_MAKERS = hardware_rules("hardware.txt")
 NETWORK_HOSTS = network_rules("network_hosts.txt")
-# A denial or removal that governs a third-party terms match: a few words before it in the same
-# clause, with no "just", "but" or "instead" between ("you may not copy it, nor decompile,
-# reverse-engineer it"; "**Removed:** using a Claude Pro or Max plan"), but not "No API key
-# needed, just sign in with your Claude subscription", where the "no" is about something else.
+# A denial or removal that governs a third-party terms match, so the text says what the Add On
+# doesn't (or no longer) does. Either a few words before it in the same clause, where any comma
+# ends the clause ("**Removed:** using a Claude Pro or Max plan"; but not "No API key, your
+# Claude subscription works" or "No keys, use your Claude Max plan", where the denial is about
+# something else), or a prohibition listing single verbs ("you may not copy, modify or
+# reverse-engineer it"; "nor decompile, reverse-engineer it").
 DENIAL_RE = re.compile(r"\b(?:not|nor|never|no|without|don't|doesn't|won't|cannot|can't|no longer|"
                        r"remov(?:e|ed|es|ing)|dropp(?:ed|ing)|took out|taken out|deprecated|retired)\b[:*]*"
-                       r"(?:,?\s+(?!(?:just|but|instead|only|simply|rather|now|then)\b)[\w'-]+){0,3},?\s*$", re.IGNORECASE)
-# In a changelog or release notes, everything under a "Removed" or "Deprecated" heading.
-HEADING_RE = re.compile(r"^#{1,6}\s+(.*)$", re.MULTILINE)
-REMOVED_HEADING_RE = re.compile(r"\b(?:remov|deprecat|dropp)", re.IGNORECASE)
+                       r"(?:\s+(?!(?:just|but|instead|only|simply|rather|now|then)\b)[\w'-]+){0,3}\s*$", re.IGNORECASE)
+PROHIBITED_LIST_RE = re.compile(r"\b(?:not|nor|never|cannot|can't)\s+(?:[\w'-]+,\s+)*(?:[\w'-]+,?\s+(?:or|and)\s+)?$",
+                                re.IGNORECASE)
+# In a changelog or release notes, the list directly under a heading that is only "Removed" or
+# "Deprecated" (Keep a Changelog's sections). A heading that merely has the word in it ("Removed
+# the API key step", "Fixed dropped notes") doesn't count, nor does text after the list.
+REMOVED_HEADING_RE = re.compile(r"^#{1,6}\s+\W*(?:removed|removals|deprecated|deprecations)\W*$", re.IGNORECASE)
+LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s")
 CHANGELOG_RE = re.compile(r"(?:^|/)(?:change_?log|changes|history|news|release[_ -]?notes)[^/]*$|^the release's notes$", re.IGNORECASE)
 # A USB vendor id as code names it: vendorId: 0x2982, idVendor=0x17cc, VENDOR = 0x2982, vid: 10626.
 VENDOR_ID_RE = re.compile(r"(?<![A-Za-z0-9_])(?:vendor_?id|id_?vendor|vendor|vid)\s*[:=]\s*(0x[0-9a-f]{1,4}|\d{3,5})(?![0-9a-z])",
@@ -474,11 +480,21 @@ def scan_terms(text, where, findings, brands=False, ua_owned=False):
     def denied(match):
         """True when the text says the Add On doesn't (or no longer) does this."""
         line_start = text.rfind("\n", 0, match.start()) + 1
-        if DENIAL_RE.search(text[max(line_start, match.start() - 80):match.start()]):
+        before = text[max(line_start, match.start() - 80):match.start()]
+        if DENIAL_RE.search(before) or PROHIBITED_LIST_RE.search(before):
             return True
-        if changelog:
-            headings = [h for h in HEADING_RE.finditer(text, 0, match.start())]
-            return bool(headings) and bool(REMOVED_HEADING_RE.search(headings[-1].group(1)))
+        return changelog and in_removed_list(line_start)
+
+    def in_removed_list(line_start):
+        """True when the line starting here is in the list (items and their indented lines,
+        blank lines between) directly under a Removed or Deprecated heading."""
+        lines = text[:text.find("\n", line_start) % (len(text) + 1)].split("\n")
+        if not (LIST_ITEM_RE.match(lines[-1]) or lines[-1][:1].isspace()):
+            return False
+        for line in reversed(lines[:-1]):
+            if not line.strip() or LIST_ITEM_RE.match(line) or line[:1].isspace():
+                continue
+            return bool(REMOVED_HEADING_RE.match(line))
         return False
 
     for why, pattern, source in TERMS_RULES:
@@ -622,7 +638,11 @@ def check_entry(entry, defaults, manifest_path, names, where, problems, findings
             problems.append(f"{where}: \"{field}\" names {value}, which is not in the .lunaaddon.")
     if "url" in entry and findings is not None:
         findings.setdefault("url", []).append(where)
-    hosts = entry.get("network")
+    # In the add_ons shape a top-level "network" is the default for each entry without its own
+    # (an entry's own, even [], wins). LUNA's type is a list of hosts; a single string is held too.
+    hosts = entry["network"] if "network" in entry else defaults.get("network")
+    if isinstance(hosts, str):
+        hosts = [hosts]
     if findings is not None and isinstance(hosts, list):
         # Every server LUNA would let the page reach. One that isn't on the reviewed list is held,
         # so a host like claude.ai can't pass just because no rule names it yet.
@@ -680,6 +700,8 @@ def check_file(path, file_name, problems, findings=None, ua_owned=False):
             problems.append(f"{file_name}: \"add_ons\" in its manifest.json is not a list of Add Ons.")
             return []
         defaults = {"manufacturer": manifest.get("manufacturer", "")} if isinstance(manifest.get("manufacturer"), str) else {}
+        if "network" in manifest:
+            defaults["network"] = manifest["network"]
         for index, entry in enumerate(entries):
             summary = check_entry(entry, defaults, manifest_path, names, f"{file_name}: Add On {index + 1}", problems, findings)
             if summary:

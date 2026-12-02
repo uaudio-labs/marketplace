@@ -65,7 +65,8 @@ holds a submission for a maintainer when it finds:
   their official programs with the app's own client id, so those are held to confirm that's
   how it's done;
 - a service's private or undocumented API, downloading from a streaming service, or a service
-  whose terms restrict this kind of use (Freesound, Spotify, SoundCloud, Splice, Suno, …);
+  whose terms restrict this kind of use (Freesound, Spotify, SoundCloud, Splice, Suno, …), or
+  content under a non-commercial licence (CC BY-NC), which can't be used in a commercial setting;
 - driving another company's hardware directly (over USB, HID, serial, Bluetooth or SysEx; the
   comment names the maker from the ids used), reverse engineering, or getting around a licence
   check or copy protection.
@@ -77,9 +78,10 @@ each reason is based on with the date someone last checked them. A use the text 
 may not reverse-engineer it") or says was removed (a changelog's "Removed:") doesn't count.
 
 **Bring your own key isn't automatically safe.** Letting each user paste their own API key is
-often the right pattern (Anthropic allows it), but not always: Freesound counts a free Add On in
-LUNA as commercial use and wants it to ship with UA's negotiated key, not each user's, and
-Google makes its Gemini API for business use, not consumers. Check the service's terms for an
+often the right pattern (Anthropic allows it), but not always. Freesound's API terms make
+commercial use a licence negotiated with UPF, one key per application, and Freesound told UA by
+email that an Add On in LUNA counts as commercial use and should ship with UA's key, not each
+user's. Google makes its Gemini API for business use, not consumers. Check the service's terms for an
 Add On that takes the user's own key before listing it.
 
 Run the same check locally:
@@ -129,6 +131,12 @@ python3 scripts/check_add_on.py https://github.com/<owner>/<repo>
   each linked page at least every six months, update the reason if it changed, and bump its
   date (the issue's comment shows each date). Change them in a pull request;
   the **Build manifest** check runs `tests/` on every pull request.
+- The **Audit latest releases** workflow runs every Monday (or by hand from the Actions tab):
+  `scripts/audit_latest.py` runs the submission checks on the latest release of every listed
+  repository, since LUNA lists the latest release whether or not it was checked, and rules added
+  since a listing never ran on it. It changes nothing; it keeps one issue labelled
+  `latest-release-audit` up to date with the repositories that wouldn't pass as they are, and
+  closes it when they all do. Follow up on each one: ask the builder to resubmit, or take it down.
 - To remove an Add On, delete its file from `add_ons/`, or use a takedown request.
 - The **Submit Take Down** workflow handles issues labelled `add-on-takedown` (opened with
   [the takedown form](../../issues/new?template=submit-take-down.yml)): it runs

@@ -42,7 +42,8 @@ Offers the user's Gemini plan (Google: third-party software may not use it) | \b
 Gemini's web app, not the Gemini API (Google: apps use a Gemini API key) | gemini\.google\.com/_/ | https://aistudio.google.com/docs/terms | 2026-12-01
 
 # Media services.
-Freesound API (commercial use, which includes a free Add On in LUNA, needs UA's negotiated key, not the user's) | \bfreesound\.org\b | https://freesound.org/help/tos_api/ | 2026-12-01
+Freesound API (commercial use needs a licence from UPF, Freesound's operator, with one key per application) | \bfreesound\.org\b | https://freesound.org/help/tos_api/ | 2026-12-02
+Non-commercial (CC BY-NC) content, which can't be used in a commercial setting | \bCC[\s-]*BY[\s-]*NC\b|\bAttribution[\s-]*Non[\s-]*Commercial\b|creativecommons\.org/licenses/by-nc | https://creativecommons.org/licenses/by-nc/4.0/ | 2026-12-02
 Downloads from YouTube (YouTube's terms forbid downloading) | \b(?:yt-dlp|youtube-dl|ytdl-core)\b|googlevideo\.com|youtube\.com/youtubei/ | https://www.youtube.com/t/terms | 2026-12-01
 Spotify (its developer policy forbids mixing Spotify content or syncing it to visuals) | (?:api|open)\.spotify\.com|spclient\.wg\.spotify\.com|\bspotify:(?:track|album|playlist): | https://developer.spotify.com/policy | 2026-12-01
 SoundCloud's undocumented api-v2 (its API terms forbid scraping and saving files) | api-v2\.soundcloud\.com | https://developers.soundcloud.com/docs/api/terms-of-use | 2026-12-01

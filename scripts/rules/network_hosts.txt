@@ -9,15 +9,16 @@
 # - <checked> is when someone last read the terms (YYYY-MM-DD); re-read at least every six months.
 #
 # "Bring your own key" isn't safe by default. Letting each user paste their own API key can still
-# break a service's terms: Freesound counts a free Add On in LUNA as commercial use and wants it
-# to ship with UA's negotiated key; Google's Gemini API is for business use, not consumers. Mark a
+# break a service's terms: Freesound's API needs a commercial licence for an Add On in LUNA, and
+# Freesound told UA by email it wants UA's key, not each user's; Google's Gemini API is for
+# business use, not consumers. Mark a
 # host "ok" only once its terms are read for an Add On that takes the user's own key.
 
 api.anthropic.com | ok | Each end user may authenticate with their own Anthropic API key | https://code.claude.com/docs/en/legal-and-compliance | 2026-12-01
 api.openai.com | hold | The user's own OpenAI API key: OpenAI's terms don't say whether an app may take end users' keys, and forbid transferring keys | https://openai.com/policies/services-agreement/ | 2026-12-01
 generativelanguage.googleapis.com | hold | The user's own Gemini API key: Google's terms make the Gemini API for business use, not consumers (and paid-only in the EEA) | https://aistudio.google.com/docs/terms | 2026-12-01
-freesound.org | hold | Freesound counts a free Add On in LUNA as commercial use: it needs UA's negotiated key, not the user's | https://freesound.org/help/tos_api/ | 2026-12-01
-cdn.freesound.org | hold | Freesound counts a free Add On in LUNA as commercial use: it needs UA's negotiated key, not the user's | https://freesound.org/help/tos_api/ | 2026-12-01
+freesound.org | hold | Commercial use of Freesound's API needs a licence from UPF, with one key per application | https://freesound.org/help/tos_api/ | 2026-12-02
+cdn.freesound.org | hold | Commercial use of Freesound's API needs a licence from UPF, with one key per application | https://freesound.org/help/tos_api/ | 2026-12-02
 claude.ai | hold | Claude's consumer app: third-party apps use an API key, not claude.ai | https://code.claude.com/docs/en/legal-and-compliance | 2026-12-01
 chatgpt.com | hold | ChatGPT's consumer app, not an OpenAI API; the supported routes are an API key or Sign in with ChatGPT | https://developers.openai.com/siwc/quickstart | 2026-12-01
 chat.openai.com | hold | ChatGPT's consumer app, not an OpenAI API; the supported routes are an API key or Sign in with ChatGPT | https://developers.openai.com/siwc/quickstart | 2026-12-01

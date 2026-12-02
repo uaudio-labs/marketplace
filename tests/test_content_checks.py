@@ -172,6 +172,7 @@ class ThirdPartyTerms(unittest.TestCase):
         "https://api.github.com/copilot_internal/v2/token",
         '"network": ["freesound.org", "cdn.freesound.org"]',
         "exec('yt-dlp -x ' + url)",
+        "Filter by licence: CC0, CC BY, CC BY-NC",
         "https://api.spotify.com/v1/tracks/1",
         "https://api-v2.soundcloud.com/tracks",
         "https://api.splice.com/samples",
@@ -206,7 +207,7 @@ class ThirdPartyTerms(unittest.TestCase):
 
     def test_a_network_host_in_the_manifest_is_found(self):
         _, findings = scan({}, {**MANIFEST, "network": ["freesound.org"]})
-        self.assertEqual(findings["terms"], ["test.lunaaddon/manifest.json (Freesound API (commercial use, which includes a free Add On in LUNA, needs UA's negotiated key, not the user's))"])
+        self.assertEqual(findings["terms"], ["test.lunaaddon/manifest.json (Freesound API (commercial use needs a licence from UPF, Freesound's operator, with one key per application))"])
 
     def test_one_place_per_reason_in_a_file(self):
         findings = {}
@@ -306,10 +307,17 @@ class Denials(unittest.TestCase):
         return findings.get("terms", [])
 
     def test_a_no_about_something_else_does_not_hide_the_use(self):
+        # A comma ends the clause a denial governs, so these are all held (from review of #211).
         for text in ("No API key needed, just sign in with your Claude subscription.",
                      "No key, just your Claude Pro plan.",
                      "Not an API key: sign in with ChatGPT instead.",
-                     "Don't paste a key. Use your Claude Max plan."):
+                     "Don't paste a key. Use your Claude Max plan.",
+                     "No keys, use your Claude Max plan",
+                     "No API key, your Claude subscription works",
+                     "No setup, sign in with your Claude subscription",
+                     "Without an API key, your ChatGPT Plus plan covers it",
+                     "Dropped API keys, use your Claude Pro plan",
+                     "Removed key entry, sign in with ChatGPT"):
             self.assertNotEqual(self.terms(text), [], text)
 
     def test_a_fixed_add_on_is_not_held_by_its_own_changelog(self):
@@ -323,8 +331,18 @@ class Denials(unittest.TestCase):
         self.assertNotEqual(self.terms(text, "README.md"), [])
         self.assertNotEqual(self.terms(text + "### Added\n- Claude (your subscription)\n", "CHANGELOG.md"), [])
 
+    def test_only_the_list_under_an_exact_removed_heading_counts(self):
+        # From review of #211: each of these, as release notes, still offers the plan.
+        for text in ("## Removed the API key step\n- Sign in with your Claude subscription instead\n",
+                     "### Fixed dropped notes\n- Also: sign in with your Claude Pro plan to chat\n",
+                     "## Removed\n- old onboarding\n\nNew: sign in with your Claude subscription.\n"):
+            self.assertNotEqual(self.terms(text, "the release's notes"), [], text)
+        text = "## Deprecated\n\n- Claude (your subscription),\n  which used your Claude Pro plan\n- old onboarding\n"
+        self.assertEqual(self.terms(text, "the release's notes"), [])
+
     def test_a_licence_that_forbids_it(self):
         self.assertEqual(self.terms("You may not copy, modify or reuse its code, nor decompile, reverse-engineer it."), [])
+        self.assertEqual(self.terms("You may not copy, modify or reverse engineer it."), [])
 
 
 class NetworkHosts(unittest.TestCase):
@@ -336,6 +354,22 @@ class NetworkHosts(unittest.TestCase):
         findings = self.hosts("api.example-new-service.com")
         self.assertEqual(findings["network"], ["test.lunaaddon: the manifest's Add On: api.example-new-service.com (not on the reviewed list)"])
         self.assertIn("nobody has reviewed yet", c.content_review(findings)[0])
+
+    def test_a_top_level_network_is_every_entry_s_default(self):
+        # From review of #211: dawnchorus-audio/ai-voice-sound-unit's shape. LUNA applies a
+        # top-level "network" to each entry without its own; an entry's own (even []) wins.
+        manifest = {"network": ["api.elevenlabs.io", "storage.googleapis.com"],
+                    "add_ons": [{k: v for k, v in MANIFEST.items()}, {**MANIFEST, "id": "com.example.other", "network": []}]}
+        _, findings = scan({}, manifest)
+        self.assertEqual(findings["network"], ["test.lunaaddon: Add On 1: api.elevenlabs.io (not on the reviewed list)",
+                                               "test.lunaaddon: Add On 1: storage.googleapis.com (not on the reviewed list)"])
+
+    def test_a_network_written_as_a_string_is_held(self):
+        self.assertEqual(self.hosts_in({**MANIFEST, "network": "api.example-new-service.com"})["network"],
+                         ["test.lunaaddon: the manifest's Add On: api.example-new-service.com (not on the reviewed list)"])
+
+    def hosts_in(self, manifest):
+        return scan({}, manifest)[1]
 
     def test_a_claude_or_chatgpt_web_host_is_held_even_without_a_path(self):
         for host in ("claude.ai", "chatgpt.com"):
