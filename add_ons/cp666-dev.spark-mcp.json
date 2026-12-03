@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/cp666-dev/spark-mcp",
-    "tag": "v1.0.1",
+    "tag": "v1.0.2",
     "files": [
         {
             "name": "Spark-MCP.lunaaddon",
-            "sha256": "a409dda5a25cb456b630901679e2a9b7f7e9e96ab77193fcb65d46cf1e0ffac8"
+            "sha256": "9ba391dfd5d1d0260f96eb7a650b49de45b52f4344de4143e19ba4b43707d2d8"
         }
     ]
 }
