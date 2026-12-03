@@ -92,11 +92,11 @@
         },
         {
             "github": "https://github.com/cp666-dev/sdk-controller",
-            "tag": "v1.0.1",
+            "tag": "v2.0.1",
             "files": [
                 {
                     "name": "SDK-Controller.lunaaddon",
-                    "sha256": "528ddc78adee0b1c4d8507df96c12f9edbb19371fecee70c6251fc93310f1738"
+                    "sha256": "a165a68a51edb93f09286a41f641caacfc328529c8877c4a552cccaa3355a31b"
                 }
             ]
         },
