@@ -1,11 +1,11 @@
 {
     "github": "https://github.com/uaudio-labs/falling-notes",
-    "tag": "0.3.0",
+    "tag": "0.4.0",
     "contact": "dtissier@uaudio.com",
     "files": [
         {
             "name": "falling-notes.lunaaddon",
-            "sha256": "a430b9cefc746bf107e16912eb2229b3eaade5cee32248e64caa4343d14eddf4"
+            "sha256": "b5c4079c890652e90b32e448f8d81d109e70d75e7f80e14a4b6658dcbe399592"
         }
     ]
 }
