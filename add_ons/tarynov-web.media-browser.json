@@ -1,10 +1,11 @@
 {
     "github": "https://github.com/tarynov-web/media-browser",
-    "tag": "v1.0.3",
+    "tag": "v1.0.4",
+    "contact": "232642186+tarynov-web@users.noreply.github.com",
     "files": [
         {
             "name": "Media.Browser.lunaaddon",
-            "sha256": "ca0e11fbc4de2e30bd29204eb2e958b9dc361d34fd372dfb462a6ff482b0a516"
+            "sha256": "f264b29caa39111881f879b26c9c39cd2ddaa90c58f2f90885df56bd0f2f272d"
         }
     ]
 }
