@@ -1,0 +1,66 @@
+# Checks every listed repo again, every week (scripts/audit_latest.py): its listed release is
+# still there, unchanged (each file's recorded SHA-256) and passes checks added since it was
+# listed; and its latest release, which LUNA lists whether or not anyone reviewed it.
+#
+# It changes nothing in the registry. It keeps one issue labelled latest-release-audit up to
+# date with what needs a maintainer (a listing gone or replaced, a newer release that wouldn't
+# pass or was never reviewed), and closes it when there's nothing left.
+#
+# Nothing in a release is run: the checker downloads and parses each one, as for a
+# submission.
+name: Audit latest releases
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays, 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: audit-latest-releases
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check every listed repo's listed and latest releases
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I scripts/audit_latest.py --registry add_ons \
+              --markdown "$RUNNER_TEMP/report.md" --json "$RUNNER_TEMP/report.json"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Update the audit issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REPORT: ${{ runner.temp }}/report.md
+          FOUND: ${{ runner.temp }}/report.json
+        run: |
+          set -euo pipefail
+          gh label create latest-release-audit --force --color FBCA04 \
+              --description "Listed repos whose latest release would not pass the checks"
+          issue="$(gh issue list --label latest-release-audit --state open --json number --jq '.[0].number // empty')"
+          count="$(jq length "$FOUND")"
+          if [[ "$count" == "0" ]]; then
+              if [[ -n "$issue" ]]; then
+                  gh issue edit "$issue" --body-file "$REPORT"
+                  gh issue close "$issue" --comment "Every listed repository's latest release passes now."
+              fi
+              exit 0
+          fi
+          title="Latest releases that would not pass the checks ($count)"
+          if [[ -n "$issue" ]]; then
+              gh issue edit "$issue" --title "$title" --body-file "$REPORT"
+          else
+              gh issue create --title "$title" --label latest-release-audit --body-file "$REPORT"
+          fi

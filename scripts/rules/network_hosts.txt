@@ -1,0 +1,42 @@
+# The servers an Add On's manifest lists in "network" (the only ones LUNA lets its page reach)
+# that a maintainer has reviewed. check_add_on.py holds a submission for review when it lists a
+# host that is "hold" here, or that isn't here at all, so a new service always gets a look,
+# including one like claude.ai that no rule in third_party_terms.txt names yet.
+#
+# One per line: "<host as the manifest writes it> | ok|hold | <note> | <terms link> | <checked>".
+# - ok: its terms allow what Add Ons do with it. Listed hosts pass without a review.
+# - hold: always review, for the reason in the note (shown in the issue's comment).
+# - <checked> is when someone last read the terms (YYYY-MM-DD); re-read at least every six months.
+#
+# "Bring your own key" isn't safe by default. Letting each user paste their own API key can still
+# break a service's terms: Freesound's API needs a commercial licence for an Add On in LUNA, and
+# Freesound told UA by email it wants UA's key, not each user's; Google's Gemini API and Groq are
+# for business use, not consumers. Mark a host "ok" only once its terms are read for an Add On
+# that takes the user's own key.
+#
+# Where a service's terms don't say whether an app may take a user's own key (OpenAI's and
+# Stability's don't), it is "ok" when the Add On sends the key only to that service from the
+# user's computer, with no server of the builder's in between: the key stays the user's, and
+# nothing is transferred to anyone else. The maintainer still checks that, for an Add On that
+# also lists a server of its own. A service whose terms exclude consumers is "hold".
+#
+# This list only covers the page: LUNA lets an Add On's page reach no server but these. A helper
+# app outside LUNA isn't limited by it, so "only to that service" can't be seen from the manifest
+# there; the source scan's rules still run on it, and the maintainer checks what it sends where.
+# A key written into the code isn't the user's at all: third_party_terms.txt holds those.
+
+api.anthropic.com | ok | Each end user may authenticate with their own Anthropic API key | https://code.claude.com/docs/en/legal-and-compliance | 2026-12-01
+api.openai.com | ok | The user's own OpenAI key, sent only to OpenAI: its terms don't address apps taking a user's key, and forbid transferring keys, which this isn't | https://openai.com/policies/services-agreement/ | 2026-12-02
+generativelanguage.googleapis.com | hold | The user's own Gemini API key: Google's terms make the Gemini API for business use, not consumers (and paid-only in the EEA) | https://aistudio.google.com/docs/terms | 2026-12-01
+freesound.org | hold | Commercial use of Freesound's API needs a licence from UPF, with one key per application | https://freesound.org/help/tos_api/ | 2026-12-02
+cdn.freesound.org | hold | Commercial use of Freesound's API needs a licence from UPF, with one key per application | https://freesound.org/help/tos_api/ | 2026-12-02
+claude.ai | hold | Claude's consumer app: third-party apps use an API key, not claude.ai | https://code.claude.com/docs/en/legal-and-compliance | 2026-12-01
+chatgpt.com | hold | ChatGPT's consumer app, not an OpenAI API; the supported routes are an API key or Sign in with ChatGPT | https://developers.openai.com/siwc/quickstart | 2026-12-01
+chat.openai.com | hold | ChatGPT's consumer app, not an OpenAI API; the supported routes are an API key or Sign in with ChatGPT | https://developers.openai.com/siwc/quickstart | 2026-12-01
+gemini.google.com | hold | Gemini's consumer app, not the Gemini API | https://aistudio.google.com/docs/terms | 2026-12-01
+api.groq.com | hold | The user's own Groq key: Groq's services agreement says its cloud and model services are not for consumer use | https://console.groq.com/docs/legal/services-agreement | 2026-12-02
+openrouter.ai | ok | Each user may connect their own OpenRouter key to an app (OpenRouter documents this), and its terms cover individuals; each model's own terms still apply to the user | https://openrouter.ai/terms | 2026-12-03
+api.elevenlabs.io | hold | The user's own ElevenLabs key: free-plan output is non-commercial and needs attribution when published, and voice cloning needs rights to the voice | https://elevenlabs.io/terms-of-use | 2026-12-02
+storage.googleapis.com | hold | A generic file host that serves any public Google Cloud bucket: check whose files the Add On fetches | https://docs.cloud.google.com/storage/docs/access-public-data | 2026-12-02
+api.stability.ai | ok | The user's own Stability key, sent only to Stability: its terms cover individuals and the user owns the output, but they don't address apps that take a user's key | https://stability.ai/terms-of-service | 2026-12-02
+api.gumroad.com | hold | Licence check for a paid Add On: Gumroad documents this use, and listing paid Add Ons needs a maintainer's call | https://gumroad.com/help/article/76-license-keys | 2026-12-02

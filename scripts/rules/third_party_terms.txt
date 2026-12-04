@@ -1,0 +1,63 @@
+# Uses of another company's service or hardware that its terms may not allow. A match holds a
+# submission for a maintainer's review (check_add_on.py, content_review()); it never refuses one.
+# The maintainer reads the code around each place listed and the terms linked, and decides.
+#
+# One rule per line: "<what it is, and why it needs a look> | <regex> | <terms link> | <checked>".
+# - The regex is Python's, matched case-insensitively against every text file in the .lunaaddon
+#   (manifest.json included), the release's source, the repo's description and the release's
+#   name and notes. A use the text denies or says was removed doesn't count (DENIAL_RE).
+# - The link is the company's own page the reason is based on; <checked> is the date (YYYY-MM-DD)
+#   someone last read it and confirmed the reason. The issue's comment shows both, so a
+#   maintainer can see how old a reading is. Companies change these terms (OpenAI and GitHub both
+#   added official subscription sign-in in 2026): re-read each page at least every six months,
+#   update the reason if it changed, and bump the date. A rule without both won't load.
+# - Keep the reason short: it is shown next to each place. Prefer endpoints, client ids and token
+#   formats, which only that use has, to words, which a read-me may use in passing.
+# - Each rule needs an example in tests/test_content_checks.py (ThirdPartyTerms.EXAMPLES).
+# Rules that aren't one company's reading link to the marketplace's own guidance in README.md.
+
+# Anthropic: third-party apps use API keys. Anthropic "does not permit third-party developers to
+# offer Claude.ai login into their own applications, or to route requests through Free, Pro, Max,
+# or Ultra plan credentials on behalf of their users".
+Claude plan sign-in (Anthropic: third-party apps use API keys) | claude\.ai/(?:oauth|login)|(?:console\.anthropic\.com|platform\.claude\.com)/v1/oauth|9d1c250a-e61b-44d9-88ed-5944d1962f5e | https://code.claude.com/docs/en/legal-and-compliance | 2026-12-01
+Claude plan token (Anthropic: third-party apps use API keys) | \bsk-ant-oat\d*-|\boauth-2025-04-20\b|\bCLAUDE_CODE_OAUTH_TOKEN\b | https://code.claude.com/docs/en/legal-and-compliance | 2026-12-01
+Runs the user's Claude Code for them (Anthropic: apps may not route requests through a user's plan) | --claudeai\b|\bclaude\s+setup-token\b|\bclaude\s+auth\s+(?:login|status)\b | https://code.claude.com/docs/en/legal-and-compliance | 2026-12-01
+Claude's private web API (Anthropic: automated access needs an API key) | claude\.ai/api/ | https://www.anthropic.com/legal/consumer-terms | 2026-12-01
+Offers the user's Claude plan (Anthropic: third-party apps use API keys) | \bClaude\s+(?:Pro|Max|Ultra)\b|\bClaude\s*\(\s*your\s+(?:own\s+)?(?:subscription|plan)\s*\)|\b(?:your|their|own)\s+Claude\s+(?:Pro\s+|Max\s+|Ultra\s+|Team\s+)?(?:subscription|plan)\b|\b(?:sign|log)\s*in\s+(?:to|with)\s+(?:your\s+)?Claude(?:\.ai)?\b(?!\s+(?:API|Console|developer)) | https://code.claude.com/docs/en/legal-and-compliance | 2026-12-01
+
+# OpenAI: "Sign in with ChatGPT" lets an approved app use the user's plan, with that app's own
+# client id (a limited trial for commercial apps). Anything else uses an API key.
+Sign in with ChatGPT (allowed only for an app OpenAI approved, with its own client id) | auth\.openai\.com/(?:oauth|authorize)|\b(?:sign|log)\s*in\s+(?:to|with)\s+(?:your\s+)?ChatGPT\b|\bChatGPT\s+(?:Plus|Pro)\b|\b(?:your|their|own)\s+ChatGPT\s+(?:Plus\s+|Pro\s+|Team\s+)?(?:subscription|plan|account)\b | https://developers.openai.com/siwc/request-client-id | 2026-12-01
+Reuses the Codex CLI's sign-in (OpenAI: each app needs its own approved client id) | \bapp_EMoamEEZ73f0CkXaXp7hrann\b|\bcodex\s+login\b | https://developers.openai.com/siwc/request-client-id | 2026-12-01
+ChatGPT's private web API (not an OpenAI API; the supported routes are an API key or Sign in with ChatGPT) | (?:chatgpt\.com|chat\.openai\.com)/backend-api\b | https://developers.openai.com/siwc/quickstart | 2026-12-01
+
+# GitHub: the Copilot SDK lets an app sign users in with its own OAuth app and bills their Copilot
+# subscription. Copilot's undocumented endpoints and other apps' client ids aren't that.
+Copilot outside the Copilot SDK (GitHub: use the SDK with the app's own OAuth app) | \bcopilot_internal\b|\bIv1\.b507a08c87ecfe98\b | https://docs.github.com/en/copilot/how-tos/copilot-sdk/set-up-copilot-sdk/github-oauth | 2026-12-01
+
+# Google: "Directly accessing the services powering Gemini CLI ... using third-party software ...
+# is a violation". Apps use a Gemini API key, which Google's terms make for business use only.
+Gemini CLI's service from another app (Google forbids it; use a Gemini API key) | cloudcode-pa\.googleapis\.com|681255809395-oo8ft2oprdrnp9e3aqf6av3hmdib135j | https://geminicli.com/docs/resources/tos-privacy | 2026-12-01
+Offers the user's Gemini plan (Google: third-party software may not use it) | \b(?:your|their|own)\s+(?:Gemini|Google\s+(?:AI|One))\s+(?:Pro\s+|Ultra\s+|Advanced\s+|Premium\s+)?(?:subscription|plan)\b | https://geminicli.com/docs/resources/tos-privacy | 2026-12-01
+Gemini's web app, not the Gemini API (Google: apps use a Gemini API key) | gemini\.google\.com/_/ | https://aistudio.google.com/docs/terms | 2026-12-01
+
+# A key that isn't the user's. The rule for user keys (rules/network_hosts.txt) assumes the key
+# is the user's own; a builder's key in the code goes to every user, which OpenAI's key safety
+# guidance says never to do in a client-side app. The comment names the file, never the key.
+A live API key in the code (keys must be the user's; never ship one in a client-side app) | \bsk-(?:proj-|svcacct-|admin-|ant-api\d\d-|or-v1-)?(?=[\w-]*\d)[A-Za-z0-9_-]{32,}|\bAIza[0-9A-Za-z_-]{35}\b|\bgsk_[A-Za-z0-9]{40,}|\bhf_[A-Za-z0-9]{30,}|\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_]{40,}|\bBearer\s+(?=[\w.~+/-]*\d)[A-Za-z0-9._~+/-]{30,} | https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety | 2026-12-04
+
+# Media services.
+Freesound API (commercial use needs a licence from UPF, Freesound's operator, with one key per application) | \bfreesound\.org\b | https://freesound.org/help/tos_api/ | 2026-12-02
+Non-commercial (CC BY-NC) content, which can't be used in a commercial setting | \bCC[\s-]*BY[\s-]*NC\b|\bAttribution[\s-]*Non[\s-]*Commercial\b|creativecommons\.org/licenses/by-nc | https://creativecommons.org/licenses/by-nc/4.0/ | 2026-12-02
+Downloads from YouTube (YouTube's terms forbid downloading) | \b(?:yt-dlp|youtube-dl|ytdl-core)\b|googlevideo\.com|youtube\.com/youtubei/ | https://www.youtube.com/t/terms | 2026-12-01
+Spotify (its developer policy forbids mixing Spotify content or syncing it to visuals) | (?:api|open)\.spotify\.com|spclient\.wg\.spotify\.com|\bspotify:(?:track|album|playlist): | https://developer.spotify.com/policy | 2026-12-01
+SoundCloud's undocumented api-v2 (its API terms forbid scraping and saving files) | api-v2\.soundcloud\.com | https://developers.soundcloud.com/docs/api/terms-of-use | 2026-12-01
+Splice (no public API; its terms forbid scraping and automated downloads) | (?:api|graphql)\.splice\.com|splice\.com/(?:api|graphql)\b | https://splice.com/terms | 2026-12-01
+Suno or Udio (no public API; Suno's terms forbid scraping and unintended access) | studio-api\.(?:prod\.)?suno\.(?:ai|com)|clerk\.suno\.com|udio\.com/api/ | https://suno.com/terms | 2026-12-01
+Apple Music's web player API (Apple's route is the Apple Music API with the app's own token) | amp-api\.music\.apple\.com | https://developer.apple.com/documentation/applemusicapi/generating-developer-tokens | 2026-12-01
+
+# Hardware, and getting around protection: not one company's reading, so these link to the
+# marketplace's guidance. rules/hardware.txt names the device's maker from the ids used.
+Talks to hardware directly over USB, HID, serial or Bluetooth (check its maker allows it) | navigator\.(?:usb|hid|serial|bluetooth)\b|\bIOUSBHost\w*|\bIOHIDManager\w*|\blibusb\b|\bnode-hid\b|\bhidapi\b|\bpyusb\b|\bCoreBluetooth\b | https://github.com/uaudio-labs/marketplace#third-party-terms | 2026-12-01
+Describes reverse engineering (check the maker's terms allow it) | \breverse[- ]?engineer(?:ed|ing|s)?\b|\bundocumented\s+(?:usb\s+|hid\s+|midi\s+)?(?:protocol|api|endpoint|command|format)s?\b|\bsniff(?:ed|ing)?\s+(?:the\s+)?(?:usb|traffic|packets|protocol)\b | https://github.com/uaudio-labs/marketplace#third-party-terms | 2026-12-01
+Gets around a licence check or copy protection | \bkeygen\b|\bjailbr(?:eak|oken)\b|\bfirmware\s+(?:dump|patch|hack|mod)\w*|\b(?:bypass\w*|circumvent\w*|get(?:s|ting)?\s+around|disabl\w+)\s+(?:the\s+|its\s+|their\s+)?(?:licen[cs]e\s+checks?|activation|drm|copy\s+protection|ilok|pace)\b | https://github.com/uaudio-labs/marketplace#third-party-terms | 2026-12-01

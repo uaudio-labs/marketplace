@@ -19,8 +19,16 @@ The content checks then look for what a person should judge before the Add On is
 listed: profanity and slurs (rules/blocked_words.txt) in the repo's name and
 description, the release's name and notes, the Add Ons' names and the .lunaaddon's text
 files; other companies' brands (rules/trademarks.txt) in the repo's and Add Ons'
-names; audio, video, MIDI and sample files, bundled or embedded; and notices marking
-content confidential or not for distribution. Their findings ("review") never fail a
+names; uses of another company's service that its terms may not allow
+(rules/third_party_terms.txt: signing users in with their Claude, ChatGPT or Gemini plan
+instead of taking an API key, private APIs, downloading from streaming services, driving
+another company's hardware directly (rules/hardware.txt names its maker), reverse
+engineering, getting around copy protection) in the .lunaaddon's text files, the release's
+source (where a helper app lives) and the repo's description and the release's name and
+notes, listing alongside them the other companies the Add On names, whose terms the
+maintainer checks; audio,
+video, MIDI and sample files, bundled or embedded; and notices marking content
+confidential or not for distribution. Their findings ("review") never fail a
 submission; the workflow holds it for a maintainer instead of merging it. A form issue
 must also tick the "Rights" box, confirming the builder may share everything in it.
 
@@ -52,6 +60,7 @@ import re
 import sys
 import tempfile
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 
@@ -84,6 +93,7 @@ EMAIL_RE = re.compile(r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0
 RIGHTS_FIELD = "Rights"              # the label of the form's rights checkboxes
 RULES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rules")
 UA_OWNERS = {"uaudio-labs", "uaudio"}   # Universal Audio's accounts, which may use its marks
+UA_MARK_RE = re.compile(r"^(?:Universal Audio|UAD|Apollo)\b", re.IGNORECASE)   # its own, in rules/trademarks.txt
 TEXT_EXTENSIONS = {".html", ".htm", ".js", ".mjs", ".cjs", ".ts", ".jsx", ".tsx", ".vue", ".css", ".json",
                    ".map", ".webmanifest", ".md", ".txt", ".svg", ".xml", ""}
 MEDIA_EXTENSIONS = {
@@ -92,6 +102,12 @@ MEDIA_EXTENSIONS = {
     ".mp4", ".m4v", ".mov", ".webm", ".avi", ".mkv",          # video
     ".mid", ".midi",                                          # MIDI
     ".sf2", ".sfz", ".nki", ".nkx", ".exs", ".rex", ".rx2",   # sample instruments
+}
+# The release's source is scanned only for the third-party terms and hardware rules, which
+# also cover what a helper app does outside LUNA.
+SOURCE_EXTENSIONS = TEXT_EXTENSIONS | {
+    ".swift", ".m", ".mm", ".c", ".cc", ".cpp", ".h", ".hpp", ".py", ".rs", ".go", ".java", ".kt",
+    ".cs", ".rb", ".sh", ".command", ".ps1", ".toml", ".yml", ".yaml", ".plist", ".entitlements",
 }
 MAX_SCAN_BYTES = 8 * 1024 * 1024     # per text file
 MAX_SCAN_TOTAL = 64 * 1024 * 1024    # per .lunaaddon
@@ -123,13 +139,119 @@ def rule_pattern(file_name, endings=""):
     return re.compile(r"(?<![A-Za-z0-9])(?:" + "|".join(names) + ")" + endings + r"(?![A-Za-z0-9])", re.IGNORECASE)
 
 
+CHECKED_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def reading(url, checked, where):
+    """Where a rule's reading of a company's terms comes from, as the comment shows it:
+    "<https url>, checked <YYYY-MM-DD>". A rule without both is an error in the rules."""
+    url, checked = url.strip(), checked.strip()
+    if not url.startswith("https://") or not CHECKED_RE.match(checked):
+        raise ValueError(f"{where}: give the terms' https link and the date they were last checked (YYYY-MM-DD)")
+    return f"{url}, checked {checked}"
+
+
+def rule_lines(file_name):
+    """(line number, line) for each rule in rules/<file_name>."""
+    with open(os.path.join(RULES, file_name), encoding="utf-8") as f:
+        for number, line in enumerate(f, 1):
+            line = line.strip()
+            if line and not line.startswith("#"):
+                yield f"rules/{file_name}:{number}", line
+
+
+def term_rules(file_name):
+    """[(why, pattern, reading)] for the rules in rules/<file_name>, one
+    "<why> | <regex> | <terms link> | <checked YYYY-MM-DD>" per line, each regex matched
+    case-insensitively."""
+    rules = []
+    for where, line in rule_lines(file_name):
+        why, rest = line.split(" | ", 1)
+        regex, url, checked = rest.rsplit(" | ", 2)
+        rules.append((why.strip(), re.compile(regex.strip(), re.IGNORECASE), reading(url, checked, where)))
+    return rules
+
+
 PROFANITY_RE = rule_pattern("blocked_words.txt", r"(?:s|es|ed|er|ers|ing|in)?")
 TRADEMARK_RE = rule_pattern("trademarks.txt", r"s?")
+TERMS_RULES = term_rules("third_party_terms.txt")
+
+
+def hardware_rules(file_name):
+    """({usb vendor id: (maker, note, reading)}, {sysex manufacturer id bytes: (maker, note,
+    reading)}) from rules/<file_name>, one "usb <hex> | <maker>" or "sysex <hex bytes> | <maker>"
+    per line, followed by " | <note> | <link> | <checked YYYY-MM-DD>" when it has a note."""
+    usb, sysex = {}, {}
+    for where, line in rule_lines(file_name):
+        parts = [part.strip() for part in line.split(" | ")]
+        kind, value = parts[0].split(None, 1)
+        maker, note, source = parts[1], "", ""
+        if len(parts) > 2:
+            note, source = parts[2], reading(*(parts[3:5] + ["", ""])[:2], where)
+        (usb if kind == "usb" else sysex)[int(value, 16) if kind == "usb" else bytes.fromhex(value)] = (maker, note, source)
+    return usb, sysex
+
+
+def network_rules(file_name):
+    """{host: (hold, note, reading)} from rules/<file_name>, one
+    "<host> | ok|hold | <note> | <terms link> | <checked YYYY-MM-DD>" per line."""
+    hosts = {}
+    for where, line in rule_lines(file_name):
+        host, status, note, url, checked = (part.strip() for part in line.split(" | "))
+        if status not in ("ok", "hold"):
+            raise ValueError(f"{where}: the status is \"ok\" or \"hold\"")
+        hosts[host.lower()] = (status == "hold", note, reading(url, checked, where))
+    return hosts
+
+
+USB_MAKERS, SYSEX_MAKERS = hardware_rules("hardware.txt")
+NETWORK_HOSTS = network_rules("network_hosts.txt")
+# A denial or removal that governs a third-party terms match, so the text says what the Add On
+# doesn't (or no longer) does. Either the denial comes straight before the match, with only
+# little words between ("**Removed:** using a Claude Pro or Max plan", "doesn't use your Claude
+# plan"; but not "No keys with your Claude Max plan" or "No API key, your Claude subscription
+# works", where it denies something else), or it is a prohibition listing single verbs ("you
+# may not copy, modify or reverse-engineer it"; "nor decompile, reverse-engineer it").
+DENIAL_RE = re.compile(r"\b(?:not|nor|never|no|without|don't|doesn't|won't|cannot|can't|no longer|"
+                       r"remov(?:e|ed|es|ing)|dropp(?:ed|ing)|took out|taken out|deprecated|retired)\b[:*]*"
+                       r"(?:\s+(?:a|an|the|any|anymore|longer|more|need|needs|needed|require|requires|required|"
+                       r"use|uses|using|used|support|supports|supported|offer|offers|offered|ship|ships|include|"
+                       r"includes|ask|asks|asking|for|your|their|its|own|to|be|is|are|was|were|has|have|had|do|"
+                       r"does|did|it|this|that)\b){0,4}\s*$", re.IGNORECASE)
+PROHIBITED_LIST_RE = re.compile(r"\b(?:not|nor|cannot|can't)\s+(?:[\w'-]+,\s+)*(?:[\w'-]+,?\s+(?:or|and)\s+)?$",
+                                re.IGNORECASE)
+# In a changelog or release notes, the list directly under a heading that is only "Removed" or
+# "Deprecated" (Keep a Changelog's sections). A heading that merely has the word in it ("Removed
+# the API key step", "Fixed dropped notes") doesn't count, nor does text after the list.
+REMOVED_HEADING_RE = re.compile(r"^#{1,6}\s+\W*(?:removed|removals|deprecated|deprecations)\W*$", re.IGNORECASE)
+LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s")
+SENTENCE_END_RE = re.compile(r"[.!?](?:\s|$)")
+# A credit for a tool used to build the Add On ("Built with Claude Code", "Co-Authored-By:
+# Claude"), before a company's name on the same line: not a use of that company's product.
+CREDIT_RE = re.compile(r"\b(?:built|made|written|created|generated|developed|coded|assisted)\s+(?:with|using|by|in)\b|"
+                       r"co-authored-by", re.IGNORECASE)
+# The LUNA Builder SDK's bundle, which every Add On ships and which names other companies itself.
+SDK_BUNDLE = "luna.global.js"
+# A word's camel-case parts, so a mark glued into a name is found: ClaudeMix, LunaGPT,
+# OpenAIChords, ProToolsSync.
+CAMEL_RE = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|\d+")
+CHANGELOG_RE = re.compile(r"(?:^|/)(?:change_?log|changes|history|news|release[_ -]?notes)[^/]*$|^the release's notes$", re.IGNORECASE)
+# A USB vendor id as code names it: vendorId: 0x2982, idVendor=0x17cc, VENDOR = 0x2982, vid: 10626.
+VENDOR_ID_RE = re.compile(r"(?<![A-Za-z0-9_])(?:vendor_?id|id_?vendor|vendor|vid)\s*[:=]\s*(0x[0-9a-f]{1,4}|\d{3,5})(?![0-9a-z])",
+                          re.IGNORECASE)
+# The start of a SysEx message in a byte list written in hex, as SysEx is: 0xF0, 0x47 or
+# 0xF0, 0x00, 0x21, 0x1D (a three-byte id starts with 0x00). Decimal lists (240, 0, 33) are
+# left out: number tables are full of them.
+SYSEX_RE = re.compile(r"(?<![0-9a-z])0xF0\s*,\s*(?:(0x0{1,2})\s*,\s*(0x[0-9a-f]{1,2})\s*,\s*(0x[0-9a-f]{1,2})|(0x[1-7][0-9a-f]))(?![0-9a-z])",
+                      re.IGNORECASE)
 
 REVIEW_REASONS = {   # finding kind: why it needs a person to look, in the order shown
     "words": "Possible profanity or slurs (the words are masked)",
     "url": "An Add On that loads its page from the web, whose content can't be checked",
+    "network": "Servers it connects to whose terms need a look, or that nobody has reviewed yet (rules/network_hosts.txt)",
     "trademark": "Another company's brand or product name, which can suggest an endorsement",
+    "terms": "Another company's service or hardware, used in a way its terms may not allow",
+    "hardware": "Another company's hardware, reached directly",
     "media_file": "Audio, video, MIDI or sample files, which may be someone else's recordings",
     "media_uri": "Audio or video embedded in a text file",
     "notice": "A notice marking content as confidential or not for distribution",
@@ -320,10 +442,10 @@ def mask(word):
     return word[0] + "*" * (len(word) - 1)
 
 
-def scan_text(text, where, findings, ua_owned=False, names=False):
+def scan_text(text, where, findings, ua_owned=False, names=False, brands=False):
     """Records in findings (kind -> places) what in text needs a maintainer's review.
     where names the text; a file's places get line numbers. names: text is a name, so
-    other companies' marks count too."""
+    other companies' marks count too. brands: see scan_terms()."""
     numbered = "\n" in text
 
     def add(kind, match, detail=""):
@@ -346,6 +468,102 @@ def scan_text(text, where, findings, ua_owned=False, names=False):
     if names and not ua_owned:
         for match in TRADEMARK_RE.finditer(text):
             add("trademark", match, match.group())
+        for match, mark in glued_marks(text):
+            add("trademark", match, mark)
+    scan_terms(text, where, findings, brands, ua_owned)
+
+
+def glued_marks(text):
+    """[(match, mark)] for other companies' marks written into one word with others, which
+    TRADEMARK_RE's whole-word match misses: ClaudeMix, LunaGPT, OpenAIChords, ProToolsSync. The
+    longest mark wins (ChatGPTMixer is ChatGPT, not GPT too)."""
+    found = []
+    for word in re.finditer(r"[A-Za-z0-9]+", text):
+        parts = CAMEL_RE.findall(word.group())
+        taken = set()
+        for length in range(min(len(parts), 4), 0, -1):
+            for i in range(len(parts) - length + 1):
+                joined = "".join(parts[i:i + length])
+                if joined == word.group() or taken & set(range(i, i + length)):
+                    continue
+                if TRADEMARK_RE.fullmatch(joined):
+                    taken |= set(range(i, i + length))
+                    found.append((word, joined))
+    return found
+
+
+def scan_terms(text, where, findings, brands=False, ua_owned=False):
+    """Records in findings what in text may break another company's terms: the third-party
+    terms rules, and the hardware it reaches directly. Every company's terms apply to UA's own
+    Add Ons too. One place per reason, so one endpoint repeated through a file doesn't crowd
+    out the rest. brands: also note (in findings["brands"], a dict) where text first names
+    each other company, for content_review() to list when anything else is found."""
+    numbered = "\n" in text
+    seen = set()
+    changelog = bool(CHANGELOG_RE.search(where))
+
+    def add(kind, match, detail, source="", name=""):
+        places = findings.setdefault(kind, [])
+        if detail not in seen and len(places) <= MAX_PLACES * 4:
+            seen.add(detail)
+            place = f"{where}:{text.count(chr(10), 0, match.start()) + 1}" if numbered else where
+            places.append(f"{place} ({detail})")
+            if source:
+                findings.setdefault("readings", {})[name or detail] = source
+
+    def denied(match):
+        """True when the text says the Add On doesn't (or no longer) does this."""
+        line_start = text.rfind("\n", 0, match.start()) + 1
+        before = text[max(line_start, match.start() - 80):match.start()]
+        if DENIAL_RE.search(before) or PROHIBITED_LIST_RE.search(before):
+            return True
+        return changelog and in_removed_list(line_start, match.start())
+
+    def in_removed_list(line_start, at):
+        """True when the line starting here is in the list (items and their indented lines,
+        blank lines between) directly under a Removed or Deprecated heading, and the match is
+        in its first sentence: "- The API key box. Sign in with your Claude plan now." names
+        what replaced the removed thing, which the Add On does."""
+        if SENTENCE_END_RE.search(text, line_start, at):
+            return False
+        lines = text[:text.find("\n", line_start) % (len(text) + 1)].split("\n")
+        if not (LIST_ITEM_RE.match(lines[-1]) or lines[-1][:1].isspace()):
+            return False
+        for line in reversed(lines[:-1]):
+            if not line.strip() or LIST_ITEM_RE.match(line) or line[:1].isspace():
+                continue
+            return bool(REMOVED_HEADING_RE.match(line))
+        return False
+
+    for why, pattern, source in TERMS_RULES:
+        # The first use the text doesn't deny: a licence's "you may not ... reverse-engineer
+        # it" or a changelog's "Removed: ..." says what the Add On doesn't do.
+        match = next((m for m in pattern.finditer(text) if not denied(m)), None)
+        if match:
+            add("terms", match, why, source)
+    for match in VENDOR_ID_RE.finditer(text):
+        vendor = int(match.group(1), 0)
+        maker, note, source = USB_MAKERS.get(vendor, (None, "", ""))
+        add("hardware", match, f"{maker}: USB vendor 0x{vendor:04X}{', ' + note if note else ''}"
+            if maker else f"USB vendor 0x{vendor:04X}, a maker not in rules/hardware.txt", source, maker)
+    for match in SYSEX_RE.finditer(text):
+        key = bytes(int(g, 0) for g in match.groups() if g is not None)
+        if key[0] in (0x7E, 0x7F):   # a universal message, to any maker's device
+            continue
+        maker, note, source = SYSEX_MAKERS.get(key, (None, "", ""))
+        add("hardware", match, f"{maker}: SysEx{', ' + note if note else ''}"
+            if maker else f"SysEx to manufacturer {key.hex(' ').upper()}, a maker not in rules/hardware.txt", source, maker)
+    if brands and not ua_owned and posixpath.basename(where) != SDK_BUNDLE:
+        for match in TRADEMARK_RE.finditer(text):
+            brand = re.sub(r"[\s_.-]+", " ", match.group())
+            # Written as a name, not code: "Splice", but not .splice( or splice_rows.
+            if brand[0].islower() or text[match.start() - 1:match.start()] in (".", "_") or text[match.end():match.end() + 1] in ("(", "_"):
+                continue
+            if CREDIT_RE.search(text, text.rfind("\n", 0, match.start()) + 1, match.start()):
+                continue
+            named = findings.get("brands", {})
+            if not UA_MARK_RE.match(brand) and brand.lower() not in (b.lower() for b in named):
+                findings.setdefault("brands", named)[brand] = f"{where}:{text.count(chr(10), 0, match.start()) + 1}" if numbered else where
 
 
 def scan_archive(archive, file_name, findings, ua_owned=False):
@@ -376,19 +594,55 @@ def scan_archive(archive, file_name, findings, ua_owned=False):
             findings.setdefault("unscanned", []).append(f"{where} (too large)")
             continue
         budget -= len(data)
-        scan_text(data.decode("utf-8", errors="replace"), where, findings, ua_owned)
+        scan_text(data.decode("utf-8", errors="replace"), where, findings, ua_owned, brands=True)
+
+
+def scan_source(archive, findings, ua_owned=False):
+    """Scans the release's source (GitHub's zip of its tag) for the third-party terms and
+    hardware rules only: a helper app that runs outside LUNA is in the source, not the
+    .lunaaddon. Nothing in it is run."""
+    budget = MAX_SCAN_TOTAL
+    for info in archive.infolist():
+        # GitHub's zip puts everything in one "<repo>-<tag>/" folder.
+        name = info.filename.split("/", 1)[1] if "/" in info.filename else info.filename
+        if info.is_dir() or not name or re.search(r"(?:^|/)(?:node_modules|\.git|__MACOSX)/", name):
+            continue
+        if posixpath.splitext(name)[1].lower() not in SOURCE_EXTENSIONS:
+            continue
+        where = f"source/{name}"
+        if info.file_size > MAX_SCAN_BYTES or info.file_size > budget:
+            findings.setdefault("unscanned", []).append(f"{where} (too large)")
+            continue
+        try:
+            with archive.open(info) as member:
+                data = member.read(MAX_SCAN_BYTES + 1)
+        except Exception:   # any damage or unsupported compression: hold it, never crash
+            findings.setdefault("unscanned", []).append(f"{where} (unreadable)")
+            continue
+        budget -= len(data)
+        text = BASE64_RUN_RE.sub(lambda m: " " * len(m.group()), data.decode("utf-8", errors="replace"))
+        scan_terms(text, where, findings, brands=True, ua_owned=ua_owned)
 
 
 def content_review(findings):
-    """Why a submission needs a maintainer's review, one line per kind of finding."""
-    reasons = []
-    for kind, reason in REVIEW_REASONS.items():
-        places = findings.get(kind)
-        if not places:
-            continue
+    """Why a submission needs a maintainer's review, one line per kind of finding. The
+    other companies the Add On names are listed only with a third-party terms or hardware
+    finding, as whose terms to check; on their own they are comparisons, not a problem."""
+    def line(reason, places):
         shown = ", ".join("`" + re.sub(r"[`\r\n]", "'", p) + "`" for p in places[:MAX_PLACES])
         more = "" if len(places) <= MAX_PLACES else " and more" if len(places) > MAX_PLACES * 4 else f" and {len(places) - MAX_PLACES} more"
-        reasons.append(f"{reason}: {shown}{more}.")
+        return f"{reason}: {shown}{more}."
+
+    reasons = [line(reason, findings[kind]) for kind, reason in REVIEW_REASONS.items() if findings.get(kind)]
+    named = findings.get("brands")
+    if named and (findings.get("terms") or findings.get("hardware") or findings.get("network")):
+        reasons.append(line("Other companies it names, whose terms to check against what it does with their products",
+                            [f"{brand} ({where})" for brand, where in named.items()]))
+    readings = findings.get("readings")
+    if readings:
+        # Every one, so a maintainer can see how old each reading is and re-check it.
+        shown = "; ".join(f"{why}: {source}" for why, source in readings.items())
+        reasons.append("The terms readings these are based on (re-check one that is out of date): " + re.sub(r"[`\r\n]", "'", shown) + ".")
     return reasons
 
 
@@ -424,6 +678,25 @@ def check_entry(entry, defaults, manifest_path, names, where, problems, findings
             problems.append(f"{where}: \"{field}\" names {value}, which is not in the .lunaaddon.")
     if "url" in entry and findings is not None:
         findings.setdefault("url", []).append(where)
+    # In the add_ons shape a top-level "network" is the default for each entry without its own
+    # (an entry's own, even [], wins). LUNA's type is a list of hosts; a single string is held too.
+    hosts = entry["network"] if "network" in entry else defaults.get("network")
+    if isinstance(hosts, str):
+        hosts = [hosts]
+    if findings is not None and isinstance(hosts, list):
+        # Every server LUNA would let the page reach. One that isn't on the reviewed list is held,
+        # so a host like claude.ai can't pass just because no rule names it yet.
+        for host in hosts:
+            if not isinstance(host, str):
+                # LUNA drops an entry it can't read (ua-builder refuses it), so nothing gets through.
+                findings.setdefault("network", []).append(f"{where}: {json.dumps(host)[:60]} (not a host name: LUNA ignores it)")
+                continue
+            hold, note, source = NETWORK_HOSTS.get(host.strip().lower(), (True, "", ""))
+            if not source:
+                findings.setdefault("network", []).append(f"{where}: {host} (not on the reviewed list)")
+            elif hold:
+                findings.setdefault("network", []).append(f"{where}: {host} ({note})")
+                findings.setdefault("readings", {})[host] = source
     return {
         "id": str(entry["id"]),
         "name": str(entry[name_field]),
@@ -469,6 +742,8 @@ def check_file(path, file_name, problems, findings=None, ua_owned=False):
             problems.append(f"{file_name}: \"add_ons\" in its manifest.json is not a list of Add Ons.")
             return []
         defaults = {"manufacturer": manifest.get("manufacturer", "")} if isinstance(manifest.get("manufacturer"), str) else {}
+        if "network" in manifest:
+            defaults["network"] = manifest["network"]
         for index, entry in enumerate(entries):
             summary = check_entry(entry, defaults, manifest_path, names, f"{file_name}: Add On {index + 1}", problems, findings)
             if summary:
@@ -483,7 +758,7 @@ def check_file(path, file_name, problems, findings=None, ua_owned=False):
     return add_ons
 
 
-def check(text, registry=None, contact=None, contact_required=False, rights_confirmed=True):
+def check(text, registry=None, contact=None, contact_required=False, rights_confirmed=True, tag=None):
     """The result for a submitted repo URL: ok, problems, review (what a maintainer must
     look at before it is listed), and what the workflow needs."""
     result = {"ok": False, "input": text or "", "problems": [], "review": [], "files": []}
@@ -532,7 +807,14 @@ def check(text, registry=None, contact=None, contact_required=False, rights_conf
     if info.get("archived"):
         problems.append("The repository is archived.")
 
-    status, release = api_get(f"/repos/{owner}/{repo}/releases/latest")
+    # tag: check that release instead of the latest (audit_latest.py checks the listed one).
+    if tag is not None:
+        status, release = api_get(f"/repos/{owner}/{repo}/releases/tags/{urllib.parse.quote(tag, safe='')}")
+    else:
+        status, release = api_get(f"/repos/{owner}/{repo}/releases/latest")
+    if tag is not None and (status != 200 or not release):
+        problems.append(f"The release {tag} is gone.")
+        return result
     if status != 200 or not release:
         problems.append("The repository has no published release. Publish a release (not a draft or pre-release) with a .lunaaddon attached.")
         return result
@@ -577,11 +859,24 @@ def check(text, registry=None, contact=None, contact_required=False, rights_conf
             for add_on in add_ons:
                 scan_text(add_on["name"], f"{file_name}: an Add On's name", findings, ua_owned, names=True)
             result["files"].append({"name": file_name, "sha256": sha256, "add_ons": add_ons})
+        # The release's source, for what a helper app outside the .lunaaddon does.
+        path = os.path.join(folder, "source.zip")
+        source = f"the release's source ({result['tag']})"
+        try:
+            if download(f"https://github.com/{owner}/{repo}/archive/refs/tags/{urllib.parse.quote(result['tag'], safe='/')}.zip",
+                        path) is None:
+                findings.setdefault("unscanned", []).append(f"{source} (larger than {MAX_DOWNLOAD_BYTES // (1024 * 1024)} MB)")
+            else:
+                with zipfile.ZipFile(path) as archive:
+                    scan_source(archive, findings, ua_owned)
+        except (urllib.error.URLError, OSError, zipfile.BadZipFile) as error:
+            findings.setdefault("unscanned", []).append(f"{source} (could not be downloaded: {error})")
     # What LUNA checks a download against: every .lunaaddon of the release, as checked.
     result["entry"]["files"] = sorted(({"name": f["name"], "sha256": f["sha256"]} for f in result["files"]),
                                       key=lambda f: f["name"].lower())
 
     result["review"] = content_review(findings)
+    result["findings"] = findings
     result["ok"] = not problems
     return result
 

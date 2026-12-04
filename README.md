@@ -43,11 +43,55 @@ refused):
 
 - profanity or slurs in the repository's name or description, the release's name or notes, an
   Add On's name, or a text file in the `.lunaaddon`;
-- another company's brand or product name (Pro Tools, SSL, 1176, …) in the repository's or an
-  Add On's name, which can suggest an endorsement;
+- another company's brand or product name (Pro Tools, SSL, 1176, Claude, Stable Audio, …) in the
+  repository's or an Add On's name, which can suggest an endorsement, including one glued into a
+  word (`ClaudeMix`, `LunaGPT`);
+- another company's service or hardware used in a way its terms may not allow (see
+  [Third-party terms](#third-party-terms));
+- a server in the manifest's `network` list that hasn't been reviewed, or whose terms need a
+  look for every Add On that uses it (`scripts/rules/network_hosts.txt`);
 - audio, video, MIDI or sample files in the `.lunaaddon`, or audio or video embedded in its
   code, which may be someone else's recordings;
 - notices marking content as confidential or not for distribution.
+
+## Third-party terms
+
+An Add On must follow the terms of every service and device it uses, not only UA's. The check
+holds a submission for a maintainer when it finds:
+
+- signing users in with their consumer AI plan where that company doesn't allow it. Anthropic
+  doesn't let third-party apps offer Claude.ai login or route requests through a user's Claude
+  plan, and Google doesn't let other software use Gemini CLI's service: use an API key. OpenAI
+  (Sign in with ChatGPT) and GitHub (the Copilot SDK) do let an app use the user's plan, through
+  their official programs with the app's own client id, so those are held to confirm that's
+  how it's done;
+- a service's private or undocumented API, downloading from a streaming service, or a service
+  whose terms restrict this kind of use (Freesound, Spotify, SoundCloud, Splice, Suno, …), or
+  content under a non-commercial licence (CC BY-NC), which can't be used in a commercial setting;
+- an API key written into the code. A key must be the user's own: a builder's key ships to every
+  user, which OpenAI's key safety guidance says never to do in a client-side app. The comment
+  names the file, never the key;
+- driving another company's hardware directly (over USB, HID, serial, Bluetooth or SysEx; the
+  comment names the maker from the ids used), reverse engineering, or getting around a licence
+  check or copy protection.
+
+It looks in the `.lunaaddon`'s text files, the release's source code (where a helper app that
+runs outside LUNA lives), the repository's description and the release's name and notes. With
+any finding, the comment also lists the other companies the Add On names, and links the terms
+each reason is based on with the date someone last checked them. A use the text denies ("you
+may not reverse-engineer it") or says was removed (a changelog's "Removed:") doesn't count.
+
+**Bring your own key isn't automatically safe.** Letting each user paste their own API key is
+often the right pattern (Anthropic allows it), but not always. Freesound's API terms make
+commercial use a licence negotiated with UPF, one key per application, and Freesound told UA by
+email that an Add On in LUNA counts as commercial use and should ship with UA's key, not each
+user's. Google makes its Gemini API, and Groq its services, for business use, not consumers.
+Where a service's terms don't say whether an app may take a user's own key (OpenAI's and
+Stability's don't), its host is `ok` when the Add On sends the key only to that service from the
+user's computer, with no server of the builder's in between. LUNA only lets an Add On's page
+reach the servers in its manifest, so that can be seen there; a helper app outside LUNA isn't
+limited that way, so a maintainer checks what it sends where. Check the service's terms for an
+Add On that takes the user's own key before listing it.
 
 Run the same check locally:
 
@@ -87,8 +131,24 @@ python3 scripts/check_add_on.py https://github.com/<owner>/<repo>
   from the branch has the label, editing the issue updates the pull request but never merges
   it, so a declined repository is always reviewed by hand; one you merged is not held again.
 - The content checks' word lists are `scripts/rules/blocked_words.txt` (profanity and slurs)
-  and `scripts/rules/trademarks.txt` (other companies' names). Change them in a pull request;
+  and `scripts/rules/trademarks.txt` (other companies' names), and
+  `scripts/rules/third_party_terms.txt` holds the third-party terms rules (a reason, a regex, the
+  terms' link and the date they were last checked, per line; give each new rule an example in
+  `tests/test_content_checks.py`), `scripts/rules/hardware.txt` the makers of hardware, by USB
+  vendor and SysEx manufacturer id, and `scripts/rules/network_hosts.txt` the reviewed `network`
+  servers (`ok` passes, `hold` and unlisted are reviewed). Companies change their terms: re-read
+  each linked page at least every six months, update the reason if it changed, and bump its
+  date (the issue's comment shows each date). Change them in a pull request;
   the **Build manifest** check runs `tests/` on every pull request.
+- The **Audit latest releases** workflow runs every Monday (or by hand from the Actions tab):
+  `scripts/audit_latest.py` checks every listed repository again. First its listed release: it
+  must still exist with every listed file matching its recorded SHA-256, and pass the
+  third-party terms, hardware and network checks added since it was listed (findings a
+  maintainer approved when listing it aren't repeated). Then its latest release, since LUNA lists
+  the latest release whether or not anyone reviewed it: one that wouldn't pass, and one that
+  passes but was never reviewed, are both reported. It changes nothing; it keeps one issue
+  labelled `latest-release-audit` up to date, broken listings first, and closes it when there's
+  nothing left. Follow up on each one: ask the builder to resubmit, or take it down.
 - To remove an Add On, delete its file from `add_ons/`, or use a takedown request.
 - The **Submit Take Down** workflow handles issues labelled `add-on-takedown` (opened with
   [the takedown form](../../issues/new?template=submit-take-down.yml)): it runs

@@ -71,3 +71,30 @@ Ampeg
 Spotify
 Splice
 Dolby
+
+# AI companies and products. A name like "Stable Audio Generator" can suggest an endorsement,
+# and some of these companies' terms need written permission to use their names (Stability's
+# do). Bare words that are also everyday names are left out ("Gemini", "Copilot", "Mistral",
+# "Grok", "Llama"): the full brand is listed instead.
+Anthropic
+Claude
+OpenAI
+ChatGPT
+GPT
+Google Gemini
+GitHub Copilot
+Microsoft Copilot
+Stability AI
+Stable Audio
+Stable Diffusion
+ElevenLabs
+Eleven Labs
+Midjourney
+Suno
+Udio
+Groq
+OpenRouter
+DeepSeek
+Mistral AI
+Hugging Face
+xAI
