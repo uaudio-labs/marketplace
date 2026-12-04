@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/rmcgaughey-prog/luna-track-show-hide",
-    "tag": "v0.4.1",
+    "tag": "v0.5.3",
     "files": [
         {
-            "name": "Track-Show-Hide-0.4.1.lunaaddon",
-            "sha256": "81b57435ea50f7bab378c1f8d9d2b73bb0258e17860edf13d7611bbdc96f724e"
+            "name": "Track-Show-Hide-0.5.3.lunaaddon",
+            "sha256": "4fca49c3df400a17897c97ac52ec9ee0b366a9bd6a088b7ec30f59cda5f1f831"
         }
     ]
 }
