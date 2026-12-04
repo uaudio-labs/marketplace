@@ -123,6 +123,19 @@ class Copyright(unittest.TestCase):
             c.scan_text(name, "name", findings, names=True)
             self.assertIn("trademark", findings, name)
 
+    def test_marks_glued_into_a_name_need_review(self):
+        # Third review of #211: camel case is split before matching; the longest mark wins.
+        for name, mark in (("ClaudeMix", "Claude"), ("LunaClaude", "Claude"), ("ChatGPTMixer", "ChatGPT"), ("LunaGPT", "GPT"),
+                           ("OpenAIChords", "OpenAI"), ("SunoSync", "Suno"), ("ElevenLabsTTS", "ElevenLabs"),
+                           ("StableAudioGen", "StableAudio"), ("ProToolsSync", "ProTools"), ("GPT Mixer", "GPT")):
+            findings = {}
+            c.scan_text(name, "name", findings, names=True)
+            self.assertEqual(findings.get("trademark"), [f"name ({mark})"], name)
+        for name in ("PushDesk", "MixPilot", "SoundLab", "StudioLo"):
+            findings = {}
+            c.scan_text(name, "name", findings, names=True)
+            self.assertNotIn("trademark", findings, name)
+
     def test_everyday_words_that_are_also_ai_brands_are_not_marks(self):
         for name in ("Gemini Delay", "Mix Copilot", "Stable Mixer", "Mistral Wind Pad", "Llama Drums", "Grok the Groove"):
             findings = {}
@@ -187,6 +200,7 @@ class ThirdPartyTerms(unittest.TestCase):
         '"network": ["freesound.org", "cdn.freesound.org"]',
         "exec('yt-dlp -x ' + url)",
         "Filter by licence: CC0, CC BY, CC BY-NC",
+        "const KEY = 'sk-proj-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcd';",
         "https://api.spotify.com/v1/tracks/1",
         "https://api-v2.soundcloud.com/tracks",
         "https://api.splice.com/samples",
@@ -208,6 +222,21 @@ class ThirdPartyTerms(unittest.TestCase):
         self.assertIn("Other companies it names", reasons[1])
         self.assertIn("Claude (test.lunaaddon/claude-subscription.js", reasons[1])
         self.assertIn("https://code.claude.com/docs/en/legal-and-compliance, checked ", reasons[2])
+
+    def test_a_key_in_the_code_is_held_and_never_shown(self):
+        # Third review: a builder's own key passes the user-key rule, so any key-shaped string is held.
+        keys = ["sk-proj-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcd", "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789",
+                "AIza" + "SyA1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q", "gsk_AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcdEFGH",
+                "sk-or-v1-0123456789abcdef0123456789abcdef0123", "Bearer abcDEF0123456789ghiJKL0123456789xyz"]
+        for key in keys:
+            findings = {}
+            c.scan_text(f"const auth = '{key}';", "main.js", findings)
+            self.assertEqual(len(findings.get("terms", [])), 1, key)
+            self.assertNotIn(key, " ".join(c.content_review(findings)))
+        for placeholder in ("sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "`Bearer ${apiKey}`", "key.startsWith('sk-')"):
+            findings = {}
+            c.scan_text(placeholder, "main.js", findings)
+            self.assertNotIn("terms", findings, placeholder)
 
     def test_api_keys_are_fine(self):
         _, findings = scan({"providers.js": self.API_KEYS})
@@ -297,6 +326,15 @@ class Hardware(unittest.TestCase):
                     "const perm = [240, 21, 10, 23, 190]; // a noise table, not SysEx\n", "main.js", findings)
         self.assertEqual(findings["hardware"], ["main.js:1 (Native Instruments: SysEx)", "main.js:2 (Akai Professional: SysEx)"])
 
+    def test_the_sdk_bundle_and_tool_credits_name_no_one(self):
+        # Third review: 79 of 91 listings "named" Yamaha only through the SDK's bundle, and many
+        # named Claude only in "Built with Claude Code".
+        _, findings = scan({"vendor/luna.global.js": "// Yamaha, Neve and Pro Tools presets",
+                            "README.md": "Built with Claude Code.\nCo-Authored-By: Claude <noreply@anthropic.com>\n"})
+        self.assertNotIn("brands", findings)
+        _, findings = scan({"README.md": "Sends your mix to OpenAI for a second opinion."})
+        self.assertEqual(list(findings["brands"]), ["OpenAI"])
+
     def test_brands_alone_are_comparisons_not_findings(self):
         _, findings = scan({"README.md": "Works the way Pro Tools and Ableton do. Built on the Universal Audio SDK.",
                             "main.js": "rows.splice(0, 1); splice_rows();"})
@@ -335,7 +373,11 @@ class Denials(unittest.TestCase):
                      "No setup, sign in with your Claude subscription",
                      "Without an API key, your ChatGPT Plus plan covers it",
                      "Dropped API keys, use your Claude Pro plan",
-                     "Removed key entry, sign in with ChatGPT"):
+                     "Removed key entry, sign in with ChatGPT",
+                     # Third review: a denial counts only with little words between it and the use.
+                     "No keys with your Claude Max plan",
+                     "Without an API key your ChatGPT Plus plan covers it",
+                     "Never fear, your Claude Pro plan works"):
             self.assertNotEqual(self.terms(text), [], text)
 
     def test_a_fixed_add_on_is_not_held_by_its_own_changelog(self):
@@ -353,7 +395,9 @@ class Denials(unittest.TestCase):
         # From review of #211: each of these, as release notes, still offers the plan.
         for text in ("## Removed the API key step\n- Sign in with your Claude subscription instead\n",
                      "### Fixed dropped notes\n- Also: sign in with your Claude Pro plan to chat\n",
-                     "## Removed\n- old onboarding\n\nNew: sign in with your Claude subscription.\n"):
+                     "## Removed\n- old onboarding\n\nNew: sign in with your Claude subscription.\n",
+                     # Third review: an item that names what replaced the removed thing.
+                     "## Removed\n- The API key box. Sign in with your Claude subscription now.\n"):
             self.assertNotEqual(self.terms(text, "the release's notes"), [], text)
         text = "## Deprecated\n\n- Claude (your subscription),\n  which used your Claude Pro plan\n- old onboarding\n"
         self.assertEqual(self.terms(text, "the release's notes"), [])
@@ -361,6 +405,7 @@ class Denials(unittest.TestCase):
     def test_a_licence_that_forbids_it(self):
         self.assertEqual(self.terms("You may not copy, modify or reuse its code, nor decompile, reverse-engineer it."), [])
         self.assertEqual(self.terms("You may not copy, modify or reverse engineer it."), [])
+        self.assertEqual(self.terms("Doesn't use your Claude Pro plan. We do not ship a keygen."), [])
 
 
 class NetworkHosts(unittest.TestCase):
@@ -382,6 +427,10 @@ class NetworkHosts(unittest.TestCase):
         self.assertEqual([h.split(" (")[0] for h in findings["network"]],
                          ["test.lunaaddon: Add On 1: api.elevenlabs.io", "test.lunaaddon: Add On 1: storage.googleapis.com"])
         self.assertIn("voice cloning needs rights to the voice", findings["network"][0])
+
+    def test_a_network_entry_that_is_not_a_host_name_is_reported(self):
+        findings = self.hosts_in({**MANIFEST, "network": [{"host": "api.groq.com"}]})
+        self.assertEqual(findings["network"], ['test.lunaaddon: the manifest\'s Add On: {"host": "api.groq.com"} (not a host name: LUNA ignores it)'])
 
     def test_a_network_written_as_a_string_is_held(self):
         self.assertEqual(self.hosts_in({**MANIFEST, "network": "api.example-new-service.com"})["network"],

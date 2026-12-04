@@ -80,6 +80,7 @@ Anthropic
 Claude
 OpenAI
 ChatGPT
+GPT
 Google Gemini
 GitHub Copilot
 Microsoft Copilot

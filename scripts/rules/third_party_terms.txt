@@ -41,6 +41,11 @@ Gemini CLI's service from another app (Google forbids it; use a Gemini API key) 
 Offers the user's Gemini plan (Google: third-party software may not use it) | \b(?:your|their|own)\s+(?:Gemini|Google\s+(?:AI|One))\s+(?:Pro\s+|Ultra\s+|Advanced\s+|Premium\s+)?(?:subscription|plan)\b | https://geminicli.com/docs/resources/tos-privacy | 2026-12-01
 Gemini's web app, not the Gemini API (Google: apps use a Gemini API key) | gemini\.google\.com/_/ | https://aistudio.google.com/docs/terms | 2026-12-01
 
+# A key that isn't the user's. The rule for user keys (rules/network_hosts.txt) assumes the key
+# is the user's own; a builder's key in the code goes to every user, which OpenAI's key safety
+# guidance says never to do in a client-side app. The comment names the file, never the key.
+A live API key in the code (keys must be the user's; never ship one in a client-side app) | \bsk-(?:proj-|svcacct-|admin-|ant-api\d\d-|or-v1-)?(?=[\w-]*\d)[A-Za-z0-9_-]{32,}|\bAIza[0-9A-Za-z_-]{35}\b|\bgsk_[A-Za-z0-9]{40,}|\bhf_[A-Za-z0-9]{30,}|\bgh[pousr]_[A-Za-z0-9]{30,}|\bgithub_pat_[A-Za-z0-9_]{40,}|\bBearer\s+(?=[\w.~+/-]*\d)[A-Za-z0-9._~+/-]{30,} | https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety | 2026-12-04
+
 # Media services.
 Freesound API (commercial use needs a licence from UPF, Freesound's operator, with one key per application) | \bfreesound\.org\b | https://freesound.org/help/tos_api/ | 2026-12-02
 Non-commercial (CC BY-NC) content, which can't be used in a commercial setting | \bCC[\s-]*BY[\s-]*NC\b|\bAttribution[\s-]*Non[\s-]*Commercial\b|creativecommons\.org/licenses/by-nc | https://creativecommons.org/licenses/by-nc/4.0/ | 2026-12-02

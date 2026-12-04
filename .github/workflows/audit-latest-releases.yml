@@ -1,11 +1,10 @@
-# Runs the submission checks again, every week, on the latest release of every listed repo
-# (scripts/audit_latest.py). LUNA lists each repository's latest release, so a release
-# published after an Add On was checked reaches users unchecked, and rules added since
-# (new third-party terms, a new network host) never ran on a listed release.
+# Checks every listed repo again, every week (scripts/audit_latest.py): its listed release is
+# still there, unchanged (each file's recorded SHA-256) and passes checks added since it was
+# listed; and its latest release, which LUNA lists whether or not anyone reviewed it.
 #
 # It changes nothing in the registry. It keeps one issue labelled latest-release-audit up to
-# date with the repos that would not pass as they are, for a maintainer to follow up (ask the
-# builder to resubmit, or take the Add On down), and closes it when everything passes.
+# date with what needs a maintainer (a listing gone or replaced, a newer release that wouldn't
+# pass or was never reviewed), and closes it when there's nothing left.
 #
 # Nothing in a release is run: the checker downloads and parses each one, as for a
 # submission.
@@ -32,7 +31,7 @@ jobs:
         with:
           ref: main
 
-      - name: Check every listed repo's latest release
+      - name: Check every listed repo's listed and latest releases
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |

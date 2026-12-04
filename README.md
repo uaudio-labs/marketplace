@@ -44,7 +44,8 @@ refused):
 - profanity or slurs in the repository's name or description, the release's name or notes, an
   Add On's name, or a text file in the `.lunaaddon`;
 - another company's brand or product name (Pro Tools, SSL, 1176, Claude, Stable Audio, …) in the
-  repository's or an Add On's name, which can suggest an endorsement;
+  repository's or an Add On's name, which can suggest an endorsement, including one glued into a
+  word (`ClaudeMix`, `LunaGPT`);
 - another company's service or hardware used in a way its terms may not allow (see
   [Third-party terms](#third-party-terms));
 - a server in the manifest's `network` list that hasn't been reviewed, or whose terms need a
@@ -67,6 +68,9 @@ holds a submission for a maintainer when it finds:
 - a service's private or undocumented API, downloading from a streaming service, or a service
   whose terms restrict this kind of use (Freesound, Spotify, SoundCloud, Splice, Suno, …), or
   content under a non-commercial licence (CC BY-NC), which can't be used in a commercial setting;
+- an API key written into the code. A key must be the user's own: a builder's key ships to every
+  user, which OpenAI's key safety guidance says never to do in a client-side app. The comment
+  names the file, never the key;
 - driving another company's hardware directly (over USB, HID, serial, Bluetooth or SysEx; the
   comment names the maker from the ids used), reverse engineering, or getting around a licence
   check or copy protection.
@@ -84,7 +88,9 @@ email that an Add On in LUNA counts as commercial use and should ship with UA's 
 user's. Google makes its Gemini API, and Groq its services, for business use, not consumers.
 Where a service's terms don't say whether an app may take a user's own key (OpenAI's and
 Stability's don't), its host is `ok` when the Add On sends the key only to that service from the
-user's computer, with no server of the builder's in between. Check the service's terms for an
+user's computer, with no server of the builder's in between. LUNA only lets an Add On's page
+reach the servers in its manifest, so that can be seen there; a helper app outside LUNA isn't
+limited that way, so a maintainer checks what it sends where. Check the service's terms for an
 Add On that takes the user's own key before listing it.
 
 Run the same check locally:
@@ -135,11 +141,14 @@ python3 scripts/check_add_on.py https://github.com/<owner>/<repo>
   date (the issue's comment shows each date). Change them in a pull request;
   the **Build manifest** check runs `tests/` on every pull request.
 - The **Audit latest releases** workflow runs every Monday (or by hand from the Actions tab):
-  `scripts/audit_latest.py` runs the submission checks on the latest release of every listed
-  repository, since LUNA lists the latest release whether or not it was checked, and rules added
-  since a listing never ran on it. It changes nothing; it keeps one issue labelled
-  `latest-release-audit` up to date with the repositories that wouldn't pass as they are, and
-  closes it when they all do. Follow up on each one: ask the builder to resubmit, or take it down.
+  `scripts/audit_latest.py` checks every listed repository again. First its listed release: it
+  must still exist with every listed file matching its recorded SHA-256, and pass the
+  third-party terms, hardware and network checks added since it was listed (findings a
+  maintainer approved when listing it aren't repeated). Then its latest release, since LUNA lists
+  the latest release whether or not anyone reviewed it: one that wouldn't pass, and one that
+  passes but was never reviewed, are both reported. It changes nothing; it keeps one issue
+  labelled `latest-release-audit` up to date, broken listings first, and closes it when there's
+  nothing left. Follow up on each one: ask the builder to resubmit, or take it down.
 - To remove an Add On, delete its file from `add_ons/`, or use a takedown request.
 - The **Submit Take Down** workflow handles issues labelled `add-on-takedown` (opened with
   [the takedown form](../../issues/new?template=submit-take-down.yml)): it runs

@@ -207,21 +207,34 @@ def network_rules(file_name):
 USB_MAKERS, SYSEX_MAKERS = hardware_rules("hardware.txt")
 NETWORK_HOSTS = network_rules("network_hosts.txt")
 # A denial or removal that governs a third-party terms match, so the text says what the Add On
-# doesn't (or no longer) does. Either a few words before it in the same clause, where any comma
-# ends the clause ("**Removed:** using a Claude Pro or Max plan"; but not "No API key, your
-# Claude subscription works" or "No keys, use your Claude Max plan", where the denial is about
-# something else), or a prohibition listing single verbs ("you may not copy, modify or
-# reverse-engineer it"; "nor decompile, reverse-engineer it").
+# doesn't (or no longer) does. Either the denial comes straight before the match, with only
+# little words between ("**Removed:** using a Claude Pro or Max plan", "doesn't use your Claude
+# plan"; but not "No keys with your Claude Max plan" or "No API key, your Claude subscription
+# works", where it denies something else), or it is a prohibition listing single verbs ("you
+# may not copy, modify or reverse-engineer it"; "nor decompile, reverse-engineer it").
 DENIAL_RE = re.compile(r"\b(?:not|nor|never|no|without|don't|doesn't|won't|cannot|can't|no longer|"
                        r"remov(?:e|ed|es|ing)|dropp(?:ed|ing)|took out|taken out|deprecated|retired)\b[:*]*"
-                       r"(?:\s+(?!(?:just|but|instead|only|simply|rather|now|then)\b)[\w'-]+){0,3}\s*$", re.IGNORECASE)
-PROHIBITED_LIST_RE = re.compile(r"\b(?:not|nor|never|cannot|can't)\s+(?:[\w'-]+,\s+)*(?:[\w'-]+,?\s+(?:or|and)\s+)?$",
+                       r"(?:\s+(?:a|an|the|any|anymore|longer|more|need|needs|needed|require|requires|required|"
+                       r"use|uses|using|used|support|supports|supported|offer|offers|offered|ship|ships|include|"
+                       r"includes|ask|asks|asking|for|your|their|its|own|to|be|is|are|was|were|has|have|had|do|"
+                       r"does|did|it|this|that)\b){0,4}\s*$", re.IGNORECASE)
+PROHIBITED_LIST_RE = re.compile(r"\b(?:not|nor|cannot|can't)\s+(?:[\w'-]+,\s+)*(?:[\w'-]+,?\s+(?:or|and)\s+)?$",
                                 re.IGNORECASE)
 # In a changelog or release notes, the list directly under a heading that is only "Removed" or
 # "Deprecated" (Keep a Changelog's sections). A heading that merely has the word in it ("Removed
 # the API key step", "Fixed dropped notes") doesn't count, nor does text after the list.
 REMOVED_HEADING_RE = re.compile(r"^#{1,6}\s+\W*(?:removed|removals|deprecated|deprecations)\W*$", re.IGNORECASE)
 LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s")
+SENTENCE_END_RE = re.compile(r"[.!?](?:\s|$)")
+# A credit for a tool used to build the Add On ("Built with Claude Code", "Co-Authored-By:
+# Claude"), before a company's name on the same line: not a use of that company's product.
+CREDIT_RE = re.compile(r"\b(?:built|made|written|created|generated|developed|coded|assisted)\s+(?:with|using|by|in)\b|"
+                       r"co-authored-by", re.IGNORECASE)
+# The LUNA Builder SDK's bundle, which every Add On ships and which names other companies itself.
+SDK_BUNDLE = "luna.global.js"
+# A word's camel-case parts, so a mark glued into a name is found: ClaudeMix, LunaGPT,
+# OpenAIChords, ProToolsSync.
+CAMEL_RE = re.compile(r"[A-Z]+(?=[A-Z][a-z])|[A-Z]?[a-z]+|[A-Z]+|\d+")
 CHANGELOG_RE = re.compile(r"(?:^|/)(?:change_?log|changes|history|news|release[_ -]?notes)[^/]*$|^the release's notes$", re.IGNORECASE)
 # A USB vendor id as code names it: vendorId: 0x2982, idVendor=0x17cc, VENDOR = 0x2982, vid: 10626.
 VENDOR_ID_RE = re.compile(r"(?<![A-Za-z0-9_])(?:vendor_?id|id_?vendor|vendor|vid)\s*[:=]\s*(0x[0-9a-f]{1,4}|\d{3,5})(?![0-9a-z])",
@@ -455,7 +468,28 @@ def scan_text(text, where, findings, ua_owned=False, names=False, brands=False):
     if names and not ua_owned:
         for match in TRADEMARK_RE.finditer(text):
             add("trademark", match, match.group())
+        for match, mark in glued_marks(text):
+            add("trademark", match, mark)
     scan_terms(text, where, findings, brands, ua_owned)
+
+
+def glued_marks(text):
+    """[(match, mark)] for other companies' marks written into one word with others, which
+    TRADEMARK_RE's whole-word match misses: ClaudeMix, LunaGPT, OpenAIChords, ProToolsSync. The
+    longest mark wins (ChatGPTMixer is ChatGPT, not GPT too)."""
+    found = []
+    for word in re.finditer(r"[A-Za-z0-9]+", text):
+        parts = CAMEL_RE.findall(word.group())
+        taken = set()
+        for length in range(min(len(parts), 4), 0, -1):
+            for i in range(len(parts) - length + 1):
+                joined = "".join(parts[i:i + length])
+                if joined == word.group() or taken & set(range(i, i + length)):
+                    continue
+                if TRADEMARK_RE.fullmatch(joined):
+                    taken |= set(range(i, i + length))
+                    found.append((word, joined))
+    return found
 
 
 def scan_terms(text, where, findings, brands=False, ua_owned=False):
@@ -483,11 +517,15 @@ def scan_terms(text, where, findings, brands=False, ua_owned=False):
         before = text[max(line_start, match.start() - 80):match.start()]
         if DENIAL_RE.search(before) or PROHIBITED_LIST_RE.search(before):
             return True
-        return changelog and in_removed_list(line_start)
+        return changelog and in_removed_list(line_start, match.start())
 
-    def in_removed_list(line_start):
+    def in_removed_list(line_start, at):
         """True when the line starting here is in the list (items and their indented lines,
-        blank lines between) directly under a Removed or Deprecated heading."""
+        blank lines between) directly under a Removed or Deprecated heading, and the match is
+        in its first sentence: "- The API key box. Sign in with your Claude plan now." names
+        what replaced the removed thing, which the Add On does."""
+        if SENTENCE_END_RE.search(text, line_start, at):
+            return False
         lines = text[:text.find("\n", line_start) % (len(text) + 1)].split("\n")
         if not (LIST_ITEM_RE.match(lines[-1]) or lines[-1][:1].isspace()):
             return False
@@ -515,11 +553,13 @@ def scan_terms(text, where, findings, brands=False, ua_owned=False):
         maker, note, source = SYSEX_MAKERS.get(key, (None, "", ""))
         add("hardware", match, f"{maker}: SysEx{', ' + note if note else ''}"
             if maker else f"SysEx to manufacturer {key.hex(' ').upper()}, a maker not in rules/hardware.txt", source, maker)
-    if brands and not ua_owned:
+    if brands and not ua_owned and posixpath.basename(where) != SDK_BUNDLE:
         for match in TRADEMARK_RE.finditer(text):
             brand = re.sub(r"[\s_.-]+", " ", match.group())
             # Written as a name, not code: "Splice", but not .splice( or splice_rows.
             if brand[0].islower() or text[match.start() - 1:match.start()] in (".", "_") or text[match.end():match.end() + 1] in ("(", "_"):
+                continue
+            if CREDIT_RE.search(text, text.rfind("\n", 0, match.start()) + 1, match.start()):
                 continue
             named = findings.get("brands", {})
             if not UA_MARK_RE.match(brand) and brand.lower() not in (b.lower() for b in named):
@@ -648,6 +688,8 @@ def check_entry(entry, defaults, manifest_path, names, where, problems, findings
         # so a host like claude.ai can't pass just because no rule names it yet.
         for host in hosts:
             if not isinstance(host, str):
+                # LUNA drops an entry it can't read (ua-builder refuses it), so nothing gets through.
+                findings.setdefault("network", []).append(f"{where}: {json.dumps(host)[:60]} (not a host name: LUNA ignores it)")
                 continue
             hold, note, source = NETWORK_HOSTS.get(host.strip().lower(), (True, "", ""))
             if not source:
@@ -716,7 +758,7 @@ def check_file(path, file_name, problems, findings=None, ua_owned=False):
     return add_ons
 
 
-def check(text, registry=None, contact=None, contact_required=False, rights_confirmed=True):
+def check(text, registry=None, contact=None, contact_required=False, rights_confirmed=True, tag=None):
     """The result for a submitted repo URL: ok, problems, review (what a maintainer must
     look at before it is listed), and what the workflow needs."""
     result = {"ok": False, "input": text or "", "problems": [], "review": [], "files": []}
@@ -765,7 +807,14 @@ def check(text, registry=None, contact=None, contact_required=False, rights_conf
     if info.get("archived"):
         problems.append("The repository is archived.")
 
-    status, release = api_get(f"/repos/{owner}/{repo}/releases/latest")
+    # tag: check that release instead of the latest (audit_latest.py checks the listed one).
+    if tag is not None:
+        status, release = api_get(f"/repos/{owner}/{repo}/releases/tags/{urllib.parse.quote(tag, safe='')}")
+    else:
+        status, release = api_get(f"/repos/{owner}/{repo}/releases/latest")
+    if tag is not None and (status != 200 or not release):
+        problems.append(f"The release {tag} is gone.")
+        return result
     if status != 200 or not release:
         problems.append("The repository has no published release. Publish a release (not a draft or pre-release) with a .lunaaddon attached.")
         return result
@@ -827,6 +876,7 @@ def check(text, registry=None, contact=None, contact_required=False, rights_conf
                                       key=lambda f: f["name"].lower())
 
     result["review"] = content_review(findings)
+    result["findings"] = findings
     result["ok"] = not problems
     return result
 
