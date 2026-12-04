@@ -662,11 +662,11 @@
         },
         {
             "github": "https://github.com/neiliussattinius/swipe-comping",
-            "tag": "v0.2.4",
+            "tag": "v0.2.5",
             "files": [
                 {
-                    "name": "Swipe-Comping-0.2.4.lunaaddon",
-                    "sha256": "7e962f7e8828bad094c0575661d873c104a9838f3ee1bffc0fdebd314c356a5a"
+                    "name": "Swipe-Comping-0.2.5.lunaaddon",
+                    "sha256": "629c4d63c8d0771d24b53c2bde3107bfdf2b43d8c52ad2503d4945ab53ed8f3c"
                 }
             ]
         },
