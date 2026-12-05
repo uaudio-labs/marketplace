@@ -732,11 +732,11 @@
         },
         {
             "github": "https://github.com/rmcgaughey-prog/DrumConform-LUNA",
-            "tag": "v0.5.1",
+            "tag": "v0.6.0",
             "files": [
                 {
-                    "name": "DrumConform-0.5.1.lunaaddon",
-                    "sha256": "1242b42deff59faa57bfc9f8f7dce4b3af29428d2d89e0fa9d33c46e74c1325b"
+                    "name": "DrumConform-0.6.0.lunaaddon",
+                    "sha256": "0d659feafed4ded9c08884d30411a0d95e9b31a0e9170f384752374f595c08cf"
                 }
             ]
         },
