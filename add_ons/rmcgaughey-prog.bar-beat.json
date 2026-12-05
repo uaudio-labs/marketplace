@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/rmcgaughey-prog/bar-beat",
-    "tag": "v0.2.4",
+    "tag": "v0.3.0",
     "files": [
         {
-            "name": "Bar-Beat-public-0.2.4.lunaaddon",
-            "sha256": "fe99d23cdc5cda199ee53e89305b7f7feacaabc5fb10399a6836d83924030e20"
+            "name": "Bar-Beat-0.3.0.lunaaddon",
+            "sha256": "15e991588e334a19abae3cdec7fc66cecc6f463c4b7a50ba02fedd17a8a9440a"
         }
     ]
 }
