@@ -371,6 +371,16 @@
             ]
         },
         {
+            "github": "https://github.com/fourdogslong/advanced-solo",
+            "tag": "v0.6.22",
+            "files": [
+                {
+                    "name": "Advanced-Solo-0.6.22.lunaaddon",
+                    "sha256": "b869e9445a9bae29bdd3afb7ddfd24475d060c3c8bb63c3662d39070506fbe3d"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/fourdogslong/loop-lock",
             "tag": "v0.3.17",
             "files": [
