@@ -412,11 +412,11 @@
         },
         {
             "github": "https://github.com/FrankiePCastle/music-video-maker-luna",
-            "tag": "v0.2.27",
+            "tag": "v0.2.28",
             "files": [
                 {
-                    "name": "Music-Video-Maker-0.2.27.lunaaddon",
-                    "sha256": "b04bc67e94dc05560367355d2a72c74f7ed04e3975987c985267505dc1195eac"
+                    "name": "Music-Video-Maker-0.2.28.lunaaddon",
+                    "sha256": "f7468bb9ab3f96b66d30235b8fbb5873323d33bd98cfeba89a64a838967b071d"
                 }
             ]
         },
