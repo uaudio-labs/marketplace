@@ -421,6 +421,16 @@
             ]
         },
         {
+            "github": "https://github.com/frednebel/Multitrack-Creator",
+            "tag": "v1.0.0",
+            "files": [
+                {
+                    "name": "Multitrack-Creator.5.lunaaddon",
+                    "sha256": "e223fe782c6e691ec5feea4214f58c21225668a327af8326d6e7f820a947dcbd"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/fwilson-glitch/my-add-on",
             "tag": "v0.1.0",
             "files": [
