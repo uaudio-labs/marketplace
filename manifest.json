@@ -232,11 +232,11 @@
         },
         {
             "github": "https://github.com/fedetrillo/Fades",
-            "tag": "V1.2.1",
+            "tag": "V1.3.0",
             "files": [
                 {
-                    "name": "fades.lunaaddon",
-                    "sha256": "31f8bb3cd62532fcfaa1e5530cae0c219370148ef64a71eef1c20c52dbf56fa1"
+                    "name": "batchfades.lunaaddon",
+                    "sha256": "f8c79fb901ca18aa6c02080384b9dd3e87baf18fdd162beff1351c2f8607ae1f"
                 }
             ]
         },
