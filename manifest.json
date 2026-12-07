@@ -332,11 +332,11 @@
         },
         {
             "github": "https://github.com/fedetrillo/V-Aling",
-            "tag": "V0.9.2",
+            "tag": "V0.11.0",
             "files": [
                 {
                     "name": "v-align.lunaaddon",
-                    "sha256": "8ce25edb764f917a0f756d7fa74549fc47e67f0e6f7862b6ee67c91903b2a1a1"
+                    "sha256": "73c7d12a33cff93488f0527631d4eab55e0d5de9e5c98016ce7bce79b90a6a20"
                 }
             ]
         },
