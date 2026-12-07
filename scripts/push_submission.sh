@@ -66,7 +66,7 @@ git commit -m "$subject" -m "$closes"
 git push --force origin "$branch"
 
 body="$(printf '%s\n\n%s\n\n%s\n' "$summary" "$closes" "$comment")"
-# For the publish job, which opens the pull request as the org's GitHub App.
+# For the publish job, which opens and merges the pull request as the org's GitHub App.
 if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
     {
         echo "branch=$branch"
