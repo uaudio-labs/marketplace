@@ -1,11 +1,11 @@
 {
     "github": "https://github.com/fedetrillo/LunaSuite",
-    "tag": "V1.1.2",
+    "tag": "V1.2.0",
     "contact": "359465631+fedetrillo@users.noreply.github.com",
     "files": [
         {
             "name": "lunasuite.lunaaddon",
-            "sha256": "302bd6581f6be242d0d8f27b74d4ee419c6a63bd871f3aa1c23c371b5c9354a6"
+            "sha256": "aaf75f44f2c6d2645e21fdc14951f549c4350bdc6ee8ebd9d1f7a133b78ac9c9"
         }
     ]
 }
