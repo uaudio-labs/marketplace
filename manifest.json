@@ -272,11 +272,11 @@
         },
         {
             "github": "https://github.com/fedetrillo/MIDI-Transform",
-            "tag": "V1.1.2",
+            "tag": "V1.2.0",
             "files": [
                 {
                     "name": "miditransform.lunaaddon",
-                    "sha256": "2e02011bb26a5c0cadd3b86ed0a141c61844ddb5ea0be1c5bd650fc6951d6f0f"
+                    "sha256": "642c6a60fd5a370c30ca7b79e58eba9330eb80d28afb3f649bdcb989498409b9"
                 }
             ]
         },
