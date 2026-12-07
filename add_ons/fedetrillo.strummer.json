@@ -1,11 +1,11 @@
 {
     "github": "https://github.com/fedetrillo/Strummer",
-    "tag": "V1.0.2",
+    "tag": "V1.1.0",
     "contact": "359465631+fedetrillo@users.noreply.github.com",
     "files": [
         {
             "name": "strummer.lunaaddon",
-            "sha256": "52ddefbaea291a0c2b0307035ca38e8e30b968c3746d1e0eddfee474a450db12"
+            "sha256": "b05fc80925878d628596ee78330532f61d2a66b809f46889ad102c45630d405b"
         }
     ]
 }
