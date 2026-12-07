@@ -2,11 +2,11 @@
     "add_ons": [
         {
             "github": "https://github.com/alexd0001/luna-settings-reset-downloads",
-            "tag": "v0.2.1",
+            "tag": "v0.3.0-listing.1",
             "files": [
                 {
-                    "name": "LUNA-Settings-Reset-0.2.1.lunaaddon",
-                    "sha256": "559fac1085efedf17df7c246b0f34fc1c6e8de3bdb65b9cd6b46c0d527a90b04"
+                    "name": "LUNA-Settings-Reset-0.3.0.lunaaddon",
+                    "sha256": "bb17d40ca3e63a8715d2aa3cca8c74793ff32bdf7a030ce3b3fd21fadee17312"
                 }
             ]
         },
