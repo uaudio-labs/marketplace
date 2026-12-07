@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/cottorecord-eng/session-cleaner-pro",
+    "tag": "v1.0.0",
+    "files": [
+        {
+            "name": "session-cleaner-pro.lunaaddon",
+            "sha256": "4f2935ed1f759f6e58ba3637be02ab0bd4cee99a0066bcd5bad15d0dee9803d7"
+        }
+    ]
+}
