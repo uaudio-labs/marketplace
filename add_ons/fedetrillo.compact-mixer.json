@@ -1,11 +1,11 @@
 {
     "github": "https://github.com/fedetrillo/compact-mixer",
-    "tag": "V1.2.3",
+    "tag": "V1.5.1",
     "contact": "359465631+fedetrillo@users.noreply.github.com",
     "files": [
         {
             "name": "compact-mixer.lunaaddon",
-            "sha256": "b72530703745d389d62f493a768ea852b747f1209490aaac66afd27ba1e8f24a"
+            "sha256": "e98012a30de3de1cbde029d38f54e4666cd288182648bfb71ab19bbdbaefad2c"
         }
     ]
 }
