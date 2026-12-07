@@ -12,11 +12,11 @@
         },
         {
             "github": "https://github.com/alexd0001/song-batch-downloads",
-            "tag": "v0.6.4",
+            "tag": "v0.12.0-listing.1",
             "files": [
                 {
-                    "name": "Song-Batch-0.6.4.lunaaddon",
-                    "sha256": "2cd1e1ce202207d291e8c7d26b8030ccebaf1b1b1c7f64ba5ca6f29c26763060"
+                    "name": "Song-Batch-0.12.0.lunaaddon",
+                    "sha256": "113d2e91ec6ccdc06fc266ae147c1c66116b3f56fe68e0a6918e3bd802a15c40"
                 }
             ]
         },
@@ -282,11 +282,11 @@
         },
         {
             "github": "https://github.com/fedetrillo/Modulators",
-            "tag": "V1.0.4",
+            "tag": "V1.1.0",
             "files": [
                 {
                     "name": "modulators.lunaaddon",
-                    "sha256": "65e4c4242630d3b683388dfe7eff226115bd7a2ced54d6e26da427e3f4703ac3"
+                    "sha256": "36efb56a098c86345b4a30bb25f85f4c467402b3f046b983295b89e23949aede"
                 }
             ]
         },
@@ -302,21 +302,21 @@
         },
         {
             "github": "https://github.com/fedetrillo/Step-Dice",
-            "tag": "V1.0.2",
+            "tag": "V1.1.0",
             "files": [
                 {
-                    "name": "stepdice.lunaaddon",
-                    "sha256": "9949b529757fbfdd2d53f379d43ff3fcca6f98876c2236699464022bae9ea546"
+                    "name": "stepseq.lunaaddon",
+                    "sha256": "10b06661d1cf5051f4acb2954d5b90ac45bc66f276df53754eeb6d273bb01d57"
                 }
             ]
         },
         {
             "github": "https://github.com/fedetrillo/Strummer",
-            "tag": "V1.0.2",
+            "tag": "V1.1.0",
             "files": [
                 {
                     "name": "strummer.lunaaddon",
-                    "sha256": "52ddefbaea291a0c2b0307035ca38e8e30b968c3746d1e0eddfee474a450db12"
+                    "sha256": "b05fc80925878d628596ee78330532f61d2a66b809f46889ad102c45630d405b"
                 }
             ]
         },
@@ -342,11 +342,11 @@
         },
         {
             "github": "https://github.com/fedetrillo/VariSpeed",
-            "tag": "V1.0.2",
+            "tag": "V1.1.0",
             "files": [
                 {
                     "name": "varispeed.lunaaddon",
-                    "sha256": "bdcae55cdd22f0c0ddc5d2fab603b6f7042ed65f928dc9c4cc0415fde7b97195"
+                    "sha256": "6b964ca793378c7a82227ce07aaa12af12b668bbebe5137b1e6c1d3572c3912c"
                 }
             ]
         },
