@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/fedetrillo/Cue-Mixes",
-    "tag": "V1.0.2",
+    "tag": "V1.2.0",
     "files": [
         {
             "name": "cuemixes.lunaaddon",
-            "sha256": "3e0812777570cafb296e6779995c33b6ae68b49b9d651a0a4902b8154dd06268"
+            "sha256": "cf9fe5af89450fabbed5c5e90f2d943bc055bebe9cdc3411bfcc67d1f9ed13c5"
         }
     ]
 }
