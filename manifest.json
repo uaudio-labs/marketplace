@@ -971,6 +971,16 @@
             ]
         },
         {
+            "github": "https://github.com/voltperoctave/automatey-luna",
+            "tag": "v0.1.1",
+            "files": [
+                {
+                    "name": "Automatey.lunaaddon",
+                    "sha256": "f4d587f38aadafcf433b5656a4404a58d4a31df1e060beadc744b73210f6cfef"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/voltperoctave/breakchopper-luna",
             "tag": "v0.2.0-beta",
             "files": [
