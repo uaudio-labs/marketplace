@@ -322,11 +322,11 @@
         },
         {
             "github": "https://github.com/fedetrillo/ToolBox",
-            "tag": "V1.0.0",
+            "tag": "V1.1.0",
             "files": [
                 {
                     "name": "toolbox.lunaaddon",
-                    "sha256": "40b4f8a81cfd39d22a61d4101d3149f38c8ebfa8664bad317564f3996e2d5e28"
+                    "sha256": "d2cdd955226e73c664678e741c8eb0ce79acb57789fecce30e4a521df7afcdb2"
                 }
             ]
         },
