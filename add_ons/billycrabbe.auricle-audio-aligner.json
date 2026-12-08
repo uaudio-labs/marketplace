@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/billycrabbe/auricle-audio-aligner",
-    "tag": "v1.0.1",
+    "tag": "v1.0.2",
     "files": [
         {
             "name": "auricle-audio-aligner.lunaaddon",
-            "sha256": "8f1038f9aa1724183c77238c75b8f0603354dd63259428e045b4554a471da13f"
+            "sha256": "28ef9b0de4834bdd4c7418ce09ac318abb61a41c0cfc52c9d586c3f84ea509f1"
         }
     ]
 }
