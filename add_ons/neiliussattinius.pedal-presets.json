@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/neiliussattinius/pedal-presets",
+    "tag": "v0.1.19",
+    "files": [
+        {
+            "name": "Pedal-Presets-0.1.19.lunaaddon",
+            "sha256": "a8ba970cba7ca256f74e1ec8ee1430a3f5ca8dba70304818cc299de890124bb1"
+        }
+    ]
+}

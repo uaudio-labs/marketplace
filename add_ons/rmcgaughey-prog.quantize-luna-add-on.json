@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/rmcgaughey-prog/Quantize-LUNA-Add-On",
-    "tag": "v0.4.2",
+    "tag": "v0.5.1",
     "files": [
         {
-            "name": "Quantize-LUNA-0.4.2.lunaaddon",
-            "sha256": "099b7e6416edcc49db1ec9c6da41f9e6cc3b39e8979471f7fb8af981e1b412b7"
+            "name": "Quantize-LUNA-0.5.1.lunaaddon",
+            "sha256": "b0209ecf4ed2911561eb709d86003d3df5765d26abfa513477b6b8b81aa86713"
         }
     ]
 }

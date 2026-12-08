@@ -2,21 +2,21 @@
     "add_ons": [
         {
             "github": "https://github.com/alexd0001/luna-settings-reset-downloads",
-            "tag": "v0.2.1",
+            "tag": "v0.3.0-listing.1",
             "files": [
                 {
-                    "name": "LUNA-Settings-Reset-0.2.1.lunaaddon",
-                    "sha256": "559fac1085efedf17df7c246b0f34fc1c6e8de3bdb65b9cd6b46c0d527a90b04"
+                    "name": "LUNA-Settings-Reset-0.3.0.lunaaddon",
+                    "sha256": "bb17d40ca3e63a8715d2aa3cca8c74793ff32bdf7a030ce3b3fd21fadee17312"
                 }
             ]
         },
         {
             "github": "https://github.com/alexd0001/song-batch-downloads",
-            "tag": "v0.6.4",
+            "tag": "v0.12.0-listing.1",
             "files": [
                 {
-                    "name": "Song-Batch-0.6.4.lunaaddon",
-                    "sha256": "2cd1e1ce202207d291e8c7d26b8030ccebaf1b1b1c7f64ba5ca6f29c26763060"
+                    "name": "Song-Batch-0.12.0.lunaaddon",
+                    "sha256": "113d2e91ec6ccdc06fc266ae147c1c66116b3f56fe68e0a6918e3bd802a15c40"
                 }
             ]
         },
@@ -61,12 +61,32 @@
             ]
         },
         {
+            "github": "https://github.com/billycrabbe/auricle-audio-aligner",
+            "tag": "v1.0.2",
+            "files": [
+                {
+                    "name": "auricle-audio-aligner.lunaaddon",
+                    "sha256": "28ef9b0de4834bdd4c7418ce09ac318abb61a41c0cfc52c9d586c3f84ea509f1"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/blacksonix/Ghost-MIDI-Editor-v1.0-Release",
             "tag": "v1.0.0",
             "files": [
                 {
                     "name": "Ghost-MIDI-Editor-v1.0.0.lunaaddon",
                     "sha256": "8298f5af2260200444e59bd4999ed79b29953f9d1adbd2601d9d77a464dbf946"
+                }
+            ]
+        },
+        {
+            "github": "https://github.com/cottorecord-eng/session-cleaner-pro",
+            "tag": "v1.0.0",
+            "files": [
+                {
+                    "name": "session-cleaner-pro.lunaaddon",
+                    "sha256": "4f2935ed1f759f6e58ba3637be02ab0bd4cee99a0066bcd5bad15d0dee9803d7"
                 }
             ]
         },
@@ -182,11 +202,11 @@
         },
         {
             "github": "https://github.com/fedetrillo/Arranger",
-            "tag": "V1.0.2",
+            "tag": "V1.2.0",
             "files": [
                 {
                     "name": "arranger.lunaaddon",
-                    "sha256": "d3c3aea02ce672ae818539b55627e106e79dec6969cacbb6ada08a0ab7b88415"
+                    "sha256": "dea1e442699a6365ce0f2e9af9a5a84b6bee87f4b9bc7fd0caf1836ba2194e2b"
                 }
             ]
         },
@@ -202,21 +222,21 @@
         },
         {
             "github": "https://github.com/fedetrillo/compact-mixer",
-            "tag": "V1.2.3",
+            "tag": "V1.5.1",
             "files": [
                 {
                     "name": "compact-mixer.lunaaddon",
-                    "sha256": "b72530703745d389d62f493a768ea852b747f1209490aaac66afd27ba1e8f24a"
+                    "sha256": "e98012a30de3de1cbde029d38f54e4666cd288182648bfb71ab19bbdbaefad2c"
                 }
             ]
         },
         {
             "github": "https://github.com/fedetrillo/Cue-Mixes",
-            "tag": "V1.0.2",
+            "tag": "V1.2.0",
             "files": [
                 {
                     "name": "cuemixes.lunaaddon",
-                    "sha256": "3e0812777570cafb296e6779995c33b6ae68b49b9d651a0a4902b8154dd06268"
+                    "sha256": "cf9fe5af89450fabbed5c5e90f2d943bc055bebe9cdc3411bfcc67d1f9ed13c5"
                 }
             ]
         },
@@ -232,131 +252,141 @@
         },
         {
             "github": "https://github.com/fedetrillo/Fades",
-            "tag": "V1.2.1",
+            "tag": "V1.3.0",
             "files": [
                 {
-                    "name": "fades.lunaaddon",
-                    "sha256": "31f8bb3cd62532fcfaa1e5530cae0c219370148ef64a71eef1c20c52dbf56fa1"
+                    "name": "batchfades.lunaaddon",
+                    "sha256": "f8c79fb901ca18aa6c02080384b9dd3e87baf18fdd162beff1351c2f8607ae1f"
                 }
             ]
         },
         {
             "github": "https://github.com/fedetrillo/LunaSuite",
-            "tag": "V1.1.2",
+            "tag": "V1.2.0",
             "files": [
                 {
                     "name": "lunasuite.lunaaddon",
-                    "sha256": "302bd6581f6be242d0d8f27b74d4ee419c6a63bd871f3aa1c23c371b5c9354a6"
+                    "sha256": "aaf75f44f2c6d2645e21fdc14951f549c4350bdc6ee8ebd9d1f7a133b78ac9c9"
                 }
             ]
         },
         {
             "github": "https://github.com/fedetrillo/MIDI-Capture",
-            "tag": "V1.0.0",
+            "tag": "V1.1.0",
             "files": [
                 {
                     "name": "midicapture.lunaaddon",
-                    "sha256": "d85036fa0c7ffdf1759a69e00836ae1db42c7e91d5acc956e54bd1ea2a07606e"
+                    "sha256": "b1c7d9a3ef9b63602905b80ed200be7feed4f1682b141434c93449cc1570e9b2"
                 }
             ]
         },
         {
             "github": "https://github.com/fedetrillo/MIDI-Creator",
-            "tag": "V1.0.2",
+            "tag": "V1.1.0",
             "files": [
                 {
                     "name": "midicreator.lunaaddon",
-                    "sha256": "03908ea4b504e82eea2cdfcdd2ce72d53283875b9abe09a6574e784ff1cfc48a"
+                    "sha256": "4583fe5df1074d1cd410831ff9a343fa0739b44f5acaa70e279f7e5c08ecb135"
+                }
+            ]
+        },
+        {
+            "github": "https://github.com/fedetrillo/MIDI-Gear",
+            "tag": "V0.9.1",
+            "files": [
+                {
+                    "name": "midigear.lunaaddon",
+                    "sha256": "003dbc5b3318e680fa003ef4cde39a9839392da3cf61744ccb4ce06f038a792b"
                 }
             ]
         },
         {
             "github": "https://github.com/fedetrillo/MIDI-Transform",
-            "tag": "V1.1.2",
+            "tag": "V1.2.0",
             "files": [
                 {
                     "name": "miditransform.lunaaddon",
-                    "sha256": "2e02011bb26a5c0cadd3b86ed0a141c61844ddb5ea0be1c5bd650fc6951d6f0f"
+                    "sha256": "642c6a60fd5a370c30ca7b79e58eba9330eb80d28afb3f649bdcb989498409b9"
                 }
             ]
         },
         {
             "github": "https://github.com/fedetrillo/Modulators",
-            "tag": "V1.0.4",
+            "tag": "V1.1.0",
             "files": [
                 {
                     "name": "modulators.lunaaddon",
-                    "sha256": "65e4c4242630d3b683388dfe7eff226115bd7a2ced54d6e26da427e3f4703ac3"
+                    "sha256": "36efb56a098c86345b4a30bb25f85f4c467402b3f046b983295b89e23949aede"
                 }
             ]
         },
         {
             "github": "https://github.com/fedetrillo/Stems-Versions",
-            "tag": "V1.0.2",
+            "tag": "V1.2.1",
             "files": [
                 {
                     "name": "stemsversions.lunaaddon",
-                    "sha256": "21d195d8a113bc960c069637617786f93c27e0861754bbe6837383d76ec61d24"
+                    "sha256": "1a3380de7579b15275506ff9be40dd13beb5181acec48935a6c83dce1f71949d"
                 }
             ]
         },
         {
             "github": "https://github.com/fedetrillo/Step-Dice",
-            "tag": "V1.0.2",
+            "tag": "V1.1.0",
             "files": [
                 {
-                    "name": "stepdice.lunaaddon",
-                    "sha256": "9949b529757fbfdd2d53f379d43ff3fcca6f98876c2236699464022bae9ea546"
+                    "name": "stepseq.lunaaddon",
+                    "sha256": "10b06661d1cf5051f4acb2954d5b90ac45bc66f276df53754eeb6d273bb01d57"
                 }
             ]
         },
         {
             "github": "https://github.com/fedetrillo/Strummer",
-            "tag": "V1.0.2",
+            "tag": "V1.1.0",
             "files": [
                 {
                     "name": "strummer.lunaaddon",
-                    "sha256": "52ddefbaea291a0c2b0307035ca38e8e30b968c3746d1e0eddfee474a450db12"
+                    "sha256": "b05fc80925878d628596ee78330532f61d2a66b809f46889ad102c45630d405b"
                 }
             ]
         },
         {
             "github": "https://github.com/fedetrillo/ToolBox",
-            "tag": "V1.0.0",
+            "tag": "V1.1.0",
             "files": [
                 {
                     "name": "toolbox.lunaaddon",
-                    "sha256": "40b4f8a81cfd39d22a61d4101d3149f38c8ebfa8664bad317564f3996e2d5e28"
+                    "sha256": "d2cdd955226e73c664678e741c8eb0ce79acb57789fecce30e4a521df7afcdb2"
                 }
             ]
         },
         {
             "github": "https://github.com/fedetrillo/V-Aling",
-            "tag": "V0.9.2",
+            "tag": "V0.11.0",
             "files": [
                 {
                     "name": "v-align.lunaaddon",
-                    "sha256": "8ce25edb764f917a0f756d7fa74549fc47e67f0e6f7862b6ee67c91903b2a1a1"
+                    "sha256": "73c7d12a33cff93488f0527631d4eab55e0d5de9e5c98016ce7bce79b90a6a20"
                 }
             ]
         },
         {
             "github": "https://github.com/fedetrillo/VariSpeed",
-            "tag": "V1.0.2",
+            "tag": "V1.1.0",
             "files": [
                 {
                     "name": "varispeed.lunaaddon",
-                    "sha256": "bdcae55cdd22f0c0ddc5d2fab603b6f7042ed65f928dc9c4cc0415fde7b97195"
+                    "sha256": "6b964ca793378c7a82227ce07aaa12af12b668bbebe5137b1e6c1d3572c3912c"
                 }
             ]
         },
         {
             "github": "https://github.com/fedetrillo/Vocal-Trim",
-            "tag": "V1.0.0",
+            "tag": "V1.1.0",
             "files": [
                 {
                     "name": "vocaltrim.lunaaddon",
-                    "sha256": "5e890847f7b8150a55457a84f48d2f00495f7608387cbc08edf969a00f9e1844"
+                    "sha256": "26633959c972aadbe430a0ebc11378bd396dc0fab72c5f6116973a607517610c"
                 }
             ]
         },
@@ -367,6 +397,16 @@
                 {
                     "name": "Signal-Map-0.1.7.lunaaddon",
                     "sha256": "0146fdf8c9a515fa868757eac0d8d348c967336f57636f01f8119bc5126be2fa"
+                }
+            ]
+        },
+        {
+            "github": "https://github.com/fourdogslong/advanced-solo",
+            "tag": "v0.6.22",
+            "files": [
+                {
+                    "name": "Advanced-Solo-0.6.22.lunaaddon",
+                    "sha256": "b869e9445a9bae29bdd3afb7ddfd24475d060c3c8bb63c3662d39070506fbe3d"
                 }
             ]
         },
@@ -407,6 +447,26 @@
                 {
                     "name": "File-Browser-1.0.64.lunaaddon",
                     "sha256": "22bb9e92dae8725e4c025c884455cacf03f0b8a534f3e8e4f6eb7f6abf90e720"
+                }
+            ]
+        },
+        {
+            "github": "https://github.com/FrankiePCastle/music-video-maker-luna",
+            "tag": "v0.2.28",
+            "files": [
+                {
+                    "name": "Music-Video-Maker-0.2.28.lunaaddon",
+                    "sha256": "f7468bb9ab3f96b66d30235b8fbb5873323d33bd98cfeba89a64a838967b071d"
+                }
+            ]
+        },
+        {
+            "github": "https://github.com/frednebel/Multitrack-Creator",
+            "tag": "v1.0.0",
+            "files": [
+                {
+                    "name": "Multitrack-Creator.5.lunaaddon",
+                    "sha256": "e223fe782c6e691ec5feea4214f58c21225668a327af8326d6e7f820a947dcbd"
                 }
             ]
         },
@@ -641,6 +701,16 @@
             ]
         },
         {
+            "github": "https://github.com/midfield23/Underline",
+            "tag": "v0.1.0",
+            "files": [
+                {
+                    "name": "Underline-v0.1.0.lunaaddon",
+                    "sha256": "1158c86e6afb76966fa50277e8508b85c7f8ee9e37e531064a9a819098b4ae49"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/MitchStein/global-stereo-to-mono",
             "tag": "v0.3.0",
             "files": [
@@ -661,6 +731,16 @@
             ]
         },
         {
+            "github": "https://github.com/neiliussattinius/pedal-presets",
+            "tag": "v0.1.19",
+            "files": [
+                {
+                    "name": "Pedal-Presets-0.1.19.lunaaddon",
+                    "sha256": "a8ba970cba7ca256f74e1ec8ee1430a3f5ca8dba70304818cc299de890124bb1"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/neiliussattinius/swipe-comping",
             "tag": "v0.2.5",
             "files": [
@@ -672,11 +752,11 @@
         },
         {
             "github": "https://github.com/nohumans-com/midi-learn",
-            "tag": "0.4.1",
+            "tag": "0.5.0",
             "files": [
                 {
                     "name": "midi-learn.lunaaddon",
-                    "sha256": "82b027d272458c60cd5e2822a67f23e08472ff3e5874c701a0bdea706bd6cc28"
+                    "sha256": "50fbc0719a75a0c2b5f4ba03ceef694c90454ffe8fad9a459525f4656fd6f3af"
                 }
             ]
         },
@@ -692,41 +772,41 @@
         },
         {
             "github": "https://github.com/pablortiz/MidiDigger",
-            "tag": "1.2.7",
+            "tag": "1.2.8",
             "files": [
                 {
                     "name": "MIDI-Digger.lunaaddon",
-                    "sha256": "7e72d030af468a8953a68677740a90f0a5e353f7e2de95d634c3e59f8a0ebc69"
+                    "sha256": "ca94e143d4899c4ff67dc9c08216ccb58e7b45adb795479fcf0cc41e4955be9b"
                 }
             ]
         },
         {
             "github": "https://github.com/rmcgaughey-prog/bar-beat",
-            "tag": "v0.2.4",
+            "tag": "v0.3.0",
             "files": [
                 {
-                    "name": "Bar-Beat-public-0.2.4.lunaaddon",
-                    "sha256": "fe99d23cdc5cda199ee53e89305b7f7feacaabc5fb10399a6836d83924030e20"
+                    "name": "Bar-Beat-0.3.0.lunaaddon",
+                    "sha256": "15e991588e334a19abae3cdec7fc66cecc6f463c4b7a50ba02fedd17a8a9440a"
                 }
             ]
         },
         {
             "github": "https://github.com/rmcgaughey-prog/cliptrace",
-            "tag": "v0.1.3",
+            "tag": "v0.1.6",
             "files": [
                 {
-                    "name": "ClipTrace-0.1.3.lunaaddon",
-                    "sha256": "e923bcf663dc1798c6be6f57e30497deed441f15c922dd153811369d214fa14f"
+                    "name": "ClipTrace-0.1.6.lunaaddon",
+                    "sha256": "08df0c966f4638880dde97f8cb00bb8100a736594038e756fa5cef468f924af1"
                 }
             ]
         },
         {
             "github": "https://github.com/rmcgaughey-prog/DrumConform-LUNA",
-            "tag": "v0.5.1",
+            "tag": "v0.6.0",
             "files": [
                 {
-                    "name": "DrumConform-0.5.1.lunaaddon",
-                    "sha256": "1242b42deff59faa57bfc9f8f7dce4b3af29428d2d89e0fa9d33c46e74c1325b"
+                    "name": "DrumConform-0.6.0.lunaaddon",
+                    "sha256": "0d659feafed4ded9c08884d30411a0d95e9b31a0e9170f384752374f595c08cf"
                 }
             ]
         },
@@ -742,11 +822,11 @@
         },
         {
             "github": "https://github.com/rmcgaughey-prog/Quantize-LUNA-Add-On",
-            "tag": "v0.4.2",
+            "tag": "v0.5.1",
             "files": [
                 {
-                    "name": "Quantize-LUNA-0.4.2.lunaaddon",
-                    "sha256": "099b7e6416edcc49db1ec9c6da41f9e6cc3b39e8979471f7fb8af981e1b412b7"
+                    "name": "Quantize-LUNA-0.5.1.lunaaddon",
+                    "sha256": "b0209ecf4ed2911561eb709d86003d3df5765d26abfa513477b6b8b81aa86713"
                 }
             ]
         },
@@ -917,6 +997,16 @@
                 {
                     "name": "A.Box.of.Useful.Implements.lunaaddon",
                     "sha256": "79eec82332a72cf660e95c8baa7fee8a4ad8a5d254d1e4d08ac24a594f70d353"
+                }
+            ]
+        },
+        {
+            "github": "https://github.com/voltperoctave/automatey-luna",
+            "tag": "v0.1.1",
+            "files": [
+                {
+                    "name": "Automatey.lunaaddon",
+                    "sha256": "f4d587f38aadafcf433b5656a4404a58d4a31df1e060beadc744b73210f6cfef"
                 }
             ]
         },

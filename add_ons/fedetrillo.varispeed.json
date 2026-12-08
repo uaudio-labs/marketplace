@@ -1,11 +1,11 @@
 {
     "github": "https://github.com/fedetrillo/VariSpeed",
-    "tag": "V1.0.2",
+    "tag": "V1.1.0",
     "contact": "359465631+fedetrillo@users.noreply.github.com",
     "files": [
         {
             "name": "varispeed.lunaaddon",
-            "sha256": "bdcae55cdd22f0c0ddc5d2fab603b6f7042ed65f928dc9c4cc0415fde7b97195"
+            "sha256": "6b964ca793378c7a82227ce07aaa12af12b668bbebe5137b1e6c1d3572c3912c"
         }
     ]
 }

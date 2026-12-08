@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/fedetrillo/Vocal-Trim",
-    "tag": "V1.0.0",
+    "tag": "V1.1.0",
     "files": [
         {
             "name": "vocaltrim.lunaaddon",
-            "sha256": "5e890847f7b8150a55457a84f48d2f00495f7608387cbc08edf969a00f9e1844"
+            "sha256": "26633959c972aadbe430a0ebc11378bd396dc0fab72c5f6116973a607517610c"
         }
     ]
 }

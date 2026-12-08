@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/fedetrillo/MIDI-Gear",
+    "tag": "V0.9.1",
+    "files": [
+        {
+            "name": "midigear.lunaaddon",
+            "sha256": "003dbc5b3318e680fa003ef4cde39a9839392da3cf61744ccb4ce06f038a792b"
+        }
+    ]
+}

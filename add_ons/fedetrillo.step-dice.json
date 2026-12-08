@@ -1,11 +1,11 @@
 {
     "github": "https://github.com/fedetrillo/Step-Dice",
-    "tag": "V1.0.2",
+    "tag": "V1.1.0",
     "contact": "359465631+fedetrillo@users.noreply.github.com",
     "files": [
         {
-            "name": "stepdice.lunaaddon",
-            "sha256": "9949b529757fbfdd2d53f379d43ff3fcca6f98876c2236699464022bae9ea546"
+            "name": "stepseq.lunaaddon",
+            "sha256": "10b06661d1cf5051f4acb2954d5b90ac45bc66f276df53754eeb6d273bb01d57"
         }
     ]
 }

@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/fedetrillo/MIDI-Capture",
-    "tag": "V1.0.0",
+    "tag": "V1.1.0",
     "files": [
         {
             "name": "midicapture.lunaaddon",
-            "sha256": "d85036fa0c7ffdf1759a69e00836ae1db42c7e91d5acc956e54bd1ea2a07606e"
+            "sha256": "b1c7d9a3ef9b63602905b80ed200be7feed4f1682b141434c93449cc1570e9b2"
         }
     ]
 }
