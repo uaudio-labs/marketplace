@@ -61,6 +61,16 @@
             ]
         },
         {
+            "github": "https://github.com/billycrabbe/auricle-audio-aligner",
+            "tag": "v1.0.1",
+            "files": [
+                {
+                    "name": "auricle-audio-aligner.lunaaddon",
+                    "sha256": "8f1038f9aa1724183c77238c75b8f0603354dd63259428e045b4554a471da13f"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/blacksonix/Ghost-MIDI-Editor-v1.0-Release",
             "tag": "v1.0.0",
             "files": [
