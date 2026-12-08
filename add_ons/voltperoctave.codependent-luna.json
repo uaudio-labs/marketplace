@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/voltperoctave/codependent-luna",
-    "tag": "v0.1.0",
+    "tag": "v0.2.0",
     "files": [
         {
             "name": "Codependent.lunaaddon",
-            "sha256": "2620bd80518dddb85b9dc4d4ddb0c8fe21fef75e5d5a347b26b127e8fe76acef"
+            "sha256": "3d78a9016af2816bde2109d91d61ce6790f63c77007071c4928aeffc0f808d3d"
         }
     ]
 }
