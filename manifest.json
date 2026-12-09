@@ -191,6 +191,16 @@
             ]
         },
         {
+            "github": "https://github.com/denisb3142/undo-history-browser",
+            "tag": "v1.0.0",
+            "files": [
+                {
+                    "name": "Undo-History-Browser-1.0.0.lunaaddon",
+                    "sha256": "67befd22b37f7ae6cb7831cb7a6035481e7bc5b6d8e0d1aeedd394bc16164a93"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/Djruzicka/Noir-Synth",
             "tag": "v1.0.0",
             "files": [
