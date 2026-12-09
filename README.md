@@ -1,5 +1,7 @@
 # LUNA Add On Marketplace
 
+> This is the **production** marketplace. The stage one is [uaudio-labs/marketplace-stage](https://github.com/uaudio-labs/marketplace-stage).
+
 The list of GitHub repositories whose Add Ons LUNA shows in Settings > ADD ONS > MARKETPLACE.
 LUNA reads [`manifest.json`](manifest.json) and lists every `.lunaaddon` attached to each
 repository's latest release.
@@ -93,67 +95,26 @@ reach the servers in its manifest, so that can be seen there; a helper app outsi
 limited that way, so a maintainer checks what it sends where. Check the service's terms for an
 Add On that takes the user's own key before listing it.
 
-Run the same check locally:
+Run the same check locally with [marketplace-tools](https://github.com/uaudio-labs/marketplace-tools):
 
 ```bash
-python3 scripts/check_add_on.py https://github.com/<owner>/<repo>
+git clone https://github.com/uaudio-labs/marketplace-tools
+python3 marketplace-tools/scripts/check_add_on.py https://github.com/<owner>/<repo>
 ```
 
 ## For maintainers
 
-- Each listed repository is one file, `add_ons/<owner>.<repo>.json` (lower case), holding
-  `{ "github": "https://github.com/<owner>/<repo>", "tag": "<release tag>", "files": [{ "name": "<file>.lunaaddon", "sha256": "<hex>" }] }`, plus
-  `"private": true` for a repository only developers signed in to the GitHub CLI can read. A submitted entry also holds
-  `"contact": "<e-mail>"`, the address from the submission issue, so maintainers know whom to
-  ask about the Add On; it is left out of `manifest.json`. `"tag"` is required: it is the tag
-  of the release `scripts/check_add_on.py` checked, and it is copied into `manifest.json`.
-  `"files"` is required too: every `.lunaaddon` of that release with the lower-case hex SHA-256
-  of what the check downloaded (which must match GitHub's own digest of the asset, where GitHub
-  gives one), also copied into `manifest.json`. One
-  file per entry means submission pull requests never conflict.
-- `manifest.json` is generated: the **Build manifest** workflow rebuilds it from `add_ons/` on
-  every push to `main` (`python3 scripts/build_manifest.py`). Don't edit it by hand.
-- The **Submit Add On** workflow handles issues labelled `add-on-submission` (the issue form adds
-  it): it runs `scripts/check_add_on.py`, then `scripts/push_submission.sh` creates
-  `submit/<owner>-<repo>` from `main` with the entry (for a repository already listed, the
-  entry with the new tag, keeping `"private"` and, unless the issue gives a new one, `"contact"`), in a commit whose message closes the issue
-  once it reaches `main`, and comments a link that opens the pull request, already filled in.
-  The workflow cannot create the pull request itself: the `uaudio-labs` organization does not
-  let GitHub Actions create pull requests. Editing the issue checks it again and updates the
-  same branch (and its pull request, once open).
-- To accept a submission, follow the link in the issue's comment to create the pull request,
-  review the Add On, and merge. To decline, close the issue with a comment and delete its
-  `submit/` branch.
-- A submission the content checks flagged gets its pull request but is not merged: it opens
-  as a draft labelled `needs-review`, and the issue's comment lists what was found (profanity is
-  masked). To approve it, review the Add On, mark the pull request ready for review and merge
-  it. To decline, close the pull request and the issue. While an open or declined pull request
-  from the branch has the label, editing the issue updates the pull request but never merges
-  it, so a declined repository is always reviewed by hand; one you merged is not held again.
-- The content checks' word lists are `scripts/rules/blocked_words.txt` (profanity and slurs)
-  and `scripts/rules/trademarks.txt` (other companies' names), and
-  `scripts/rules/third_party_terms.txt` holds the third-party terms rules (a reason, a regex, the
-  terms' link and the date they were last checked, per line; give each new rule an example in
-  `tests/test_content_checks.py`), `scripts/rules/hardware.txt` the makers of hardware, by USB
-  vendor and SysEx manufacturer id, and `scripts/rules/network_hosts.txt` the reviewed `network`
-  servers (`ok` passes, `hold` and unlisted are reviewed). Companies change their terms: re-read
-  each linked page at least every six months, update the reason if it changed, and bump its
-  date (the issue's comment shows each date). Change them in a pull request;
-  the **Build manifest** check runs `tests/` on every pull request.
-- The **Audit latest releases** workflow runs every Monday (or by hand from the Actions tab):
-  `scripts/audit_latest.py` checks every listed repository again. First its listed release: it
-  must still exist with every listed file matching its recorded SHA-256, and pass the
-  third-party terms, hardware and network checks added since it was listed (findings a
-  maintainer approved when listing it aren't repeated). Then its latest release, since LUNA lists
-  the latest release whether or not anyone reviewed it: one that wouldn't pass, and one that
-  passes but was never reviewed, are both reported. It changes nothing; it keeps one issue
-  labelled `latest-release-audit` up to date, broken listings first, and closes it when there's
-  nothing left. Follow up on each one: ask the builder to resubmit, or take it down.
-- To remove an Add On, delete its file from `add_ons/`, or use a takedown request.
-- The **Submit Take Down** workflow handles issues labelled `add-on-takedown` (opened with
-  [the takedown form](../../issues/new?template=submit-take-down.yml)): it runs
-  `scripts/check_takedown.py`, which checks the repository is listed, then
-  `scripts/push_takedown.sh` creates `takedown/<owner>-<repo>` from `main` deleting the entry,
-  in a commit that closes the issue once it reaches `main`, and comments a link that opens the
-  pull request. The comment notes when the repository's owner opened the request. To decline,
-  close the issue with a comment and delete its `takedown/` branch.
+This repository holds only the marketplace's data and settings:
+
+- `add_ons/` — one file per listed repository, `add_ons/<owner>.<repo>.json`. Remove an Add On
+  by deleting its file, or with a takedown request.
+- `manifest.json` — generated from `add_ons/` on every push to `main`. Don't edit it by hand.
+- `marketplace.config.json` — this environment's UA Universe Marketplace App.
+- `.github/ISSUE_TEMPLATE/` — the submission and takedown forms.
+- `.github/workflows/` — short workflows that call the reusable ones in
+  [uaudio-labs/marketplace-tools](https://github.com/uaudio-labs/marketplace-tools) at a pinned
+  tag. They are the same in every environment.
+
+The checks, the workflows' steps, how to release a new version and how to test a branch of
+`marketplace-tools` on stage are all described in
+[its README](https://github.com/uaudio-labs/marketplace-tools#readme).
