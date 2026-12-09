@@ -521,6 +521,16 @@
             ]
         },
         {
+            "github": "https://github.com/frednebel/preset-changer-for-kemper",
+            "tag": "v1.4.0",
+            "files": [
+                {
+                    "name": "Preset-Changer-for-KEMPER-1.4.0.lunaaddon",
+                    "sha256": "75955a36d1cf2dc94ca18ac9405a860bb350f30710b538e504c6bb00da30b740"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/fwilson-glitch/my-add-on",
             "tag": "v0.1.0",
             "files": [
