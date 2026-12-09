@@ -941,6 +941,16 @@
             ]
         },
         {
+            "github": "https://github.com/shawnist/session-control",
+            "tag": "v0.1.259",
+            "files": [
+                {
+                    "name": "luna-mcp-0.1.259.lunaaddon",
+                    "sha256": "88a573d7f22a38fe8df8fd93fe123691cce19fda64a3f591d375cad5f09ab8a2"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/tait-adam/a-better-solo",
             "tag": "v0.1.3",
             "files": [
