@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/9b4k6y4ht8-sketch/gainkiller-releases",
-    "tag": "v1.0.0",
+    "tag": "v1.0.1",
     "files": [
         {
-            "name": "Gainkiller-1.0.0.lunaaddon",
-            "sha256": "fcbb7ab268eb4548c7a735048a8e7ff00ac499dcd1d8273f9bfb46ef1bebc96d"
+            "name": "Gainkiller-1.0.1.lunaaddon",
+            "sha256": "d50487c2339a8943f25a77f55548c0b9fcdc308c09130891543a776e53820189"
         }
     ]
 }
