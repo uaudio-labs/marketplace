@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/billycrabbe/auricle-output-analyser",
+    "tag": "v1.0.0",
+    "files": [
+        {
+            "name": "auricle-output-analyser.lunaaddon",
+            "sha256": "b2cbb5a9eb1a5685dd1e445e78c5cf71437cb98a40fff1fe410d529f3fe68ab6"
+        }
+    ]
+}
