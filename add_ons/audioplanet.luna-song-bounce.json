@@ -1,11 +1,11 @@
 {
     "github": "https://github.com/audioplanet/luna-song-bounce",
-    "tag": "v0.4.3",
+    "tag": "v0.5.0",
     "contact": "18046361+audioplanet@users.noreply.github.com",
     "files": [
         {
             "name": "song-bounce.lunaaddon",
-            "sha256": "288a9dbecccd35e7e76bfd03d7d2f4c9c7710f481567278c50f81e869f4d845e"
+            "sha256": "87ea50438afdc3a1361ea615042677e9824a4560a4d8badd27bc23bb97bfa4e7"
         }
     ]
 }
