@@ -1,11 +1,11 @@
 {
     "github": "https://github.com/Djruzicka/Noir-Synth",
-    "tag": "v1.0.0",
+    "tag": "v1.0.3",
     "contact": "339362557+djruzicka@users.noreply.github.com",
     "files": [
         {
             "name": "noir-synth-studio.lunaaddon",
-            "sha256": "fbe63c6432c56e6fb4bd95b80fc20e735ab48ea452c551fe52d20718d2342526"
+            "sha256": "37529006f40dbb0ae7f9b57d5148c25b70eb3a3ac5587d8e414fd31f21725d82"
         }
     ]
 }
