@@ -932,7 +932,7 @@
         },
         {
             "github": "https://github.com/shawngrona/luna-newb",
-            "tag": "v1.0.0",
+            "tag": "v1.1.0",
             "files": [
                 {
                     "name": "Newb.lunaaddon",
