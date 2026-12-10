@@ -752,11 +752,11 @@
         },
         {
             "github": "https://github.com/midfield23/preset-finder",
-            "tag": "v0.2.2",
+            "tag": "v0.2.5",
             "files": [
                 {
-                    "name": "preset-finder-0.2.2.lunaaddon",
-                    "sha256": "9c1f3e2737a1854503134c55d5860e2956d3ea98bf078e8e4b94b6744a1d7ae8"
+                    "name": "preset-finder-0.2.5.lunaaddon",
+                    "sha256": "19df2eb8651eb51ec9c03554ef1462871c281d8da0409893941fe02609310f98"
                 }
             ]
         },
