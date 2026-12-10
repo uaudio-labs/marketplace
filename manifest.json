@@ -762,11 +762,11 @@
         },
         {
             "github": "https://github.com/midfield23/Underline",
-            "tag": "v0.1.0",
+            "tag": "v0.1.1",
             "files": [
                 {
-                    "name": "Underline-v0.1.0.lunaaddon",
-                    "sha256": "1158c86e6afb76966fa50277e8508b85c7f8ee9e37e531064a9a819098b4ae49"
+                    "name": "Underline-v0.1.1.lunaaddon",
+                    "sha256": "aed7b175faeacdf6d8b6ecba26c7367be175f0627462da8b62fb8e430f00e2a2"
                 }
             ]
         },
