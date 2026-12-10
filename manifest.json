@@ -632,11 +632,11 @@
         },
         {
             "github": "https://github.com/johanze-ops/mix-snapshots",
-            "tag": "v0.1.2",
+            "tag": "v0.1.3",
             "files": [
                 {
                     "name": "mix-snapshots.lunaaddon",
-                    "sha256": "689a31bd5e11f635fa49a8a19480d64dbf7451a8ebea9f951a1615e81f12e423"
+                    "sha256": "c7b4230197fb60497f15801f38a96b3420c7a75ddd901c3dddb3bf12a3b53c16"
                 }
             ]
         },
