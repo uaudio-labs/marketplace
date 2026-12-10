@@ -902,11 +902,11 @@
         },
         {
             "github": "https://github.com/rmcgaughey-prog/user-prefs",
-            "tag": "v0.1.7",
+            "tag": "v0.1.10",
             "files": [
                 {
-                    "name": "User-Prefs-0.1.7.lunaaddon",
-                    "sha256": "a324553d326f49621aecdeafcf3eb4c30cdc9202221305fd80e3e47c86cdca34"
+                    "name": "User-Prefs-0.1.10.lunaaddon",
+                    "sha256": "9e2a9030ae78fec35613b3f4f24a92e786b4f9be30f15cab0712a86b5728404c"
                 }
             ]
         },
