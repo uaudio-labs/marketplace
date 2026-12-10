@@ -72,11 +72,11 @@
         },
         {
             "github": "https://github.com/audioplanet/luna-song-bounce",
-            "tag": "v0.4.3",
+            "tag": "v0.5.0",
             "files": [
                 {
                     "name": "song-bounce.lunaaddon",
-                    "sha256": "288a9dbecccd35e7e76bfd03d7d2f4c9c7710f481567278c50f81e869f4d845e"
+                    "sha256": "87ea50438afdc3a1361ea615042677e9824a4560a4d8badd27bc23bb97bfa4e7"
                 }
             ]
         },
@@ -202,11 +202,11 @@
         },
         {
             "github": "https://github.com/Djruzicka/Noir-Synth",
-            "tag": "v1.0.0",
+            "tag": "v1.0.3",
             "files": [
                 {
                     "name": "noir-synth-studio.lunaaddon",
-                    "sha256": "fbe63c6432c56e6fb4bd95b80fc20e735ab48ea452c551fe52d20718d2342526"
+                    "sha256": "37529006f40dbb0ae7f9b57d5148c25b70eb3a3ac5587d8e414fd31f21725d82"
                 }
             ]
         },
@@ -222,11 +222,11 @@
         },
         {
             "github": "https://github.com/elderberry/luna-track-notes",
-            "tag": "v0.1.0",
+            "tag": "v0.2.0",
             "files": [
                 {
                     "name": "track-notes.lunaaddon",
-                    "sha256": "741d38a5a86f24585605d68848f4f606452b00f749e08eb2b866ce926dc7a30c"
+                    "sha256": "291837da5a29e07deec304641a79165bdfc0ec9c359f2cf41ca70a2035111124"
                 }
             ]
         },
