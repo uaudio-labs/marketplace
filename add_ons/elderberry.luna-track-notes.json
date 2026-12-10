@@ -1,11 +1,11 @@
 {
     "github": "https://github.com/elderberry/luna-track-notes",
-    "tag": "v0.1.0",
+    "tag": "v0.2.0",
     "contact": "1931575+elderberry@users.noreply.github.com",
     "files": [
         {
             "name": "track-notes.lunaaddon",
-            "sha256": "741d38a5a86f24585605d68848f4f606452b00f749e08eb2b866ce926dc7a30c"
+            "sha256": "291837da5a29e07deec304641a79165bdfc0ec9c359f2cf41ca70a2035111124"
         }
     ]
 }
