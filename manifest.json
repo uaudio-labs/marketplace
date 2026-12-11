@@ -221,6 +221,16 @@
             ]
         },
         {
+            "github": "https://github.com/dynamicsoundworks/fader-plus",
+            "tag": "v0.3.7",
+            "files": [
+                {
+                    "name": "FADER-plus-0.3.7.lunaaddon",
+                    "sha256": "7a2c20f514d09b25b10912582997a13eb1bb8fdb28c2169aa2eacefdffdcceff"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/elderberry/luna-track-notes",
             "tag": "v0.2.0",
             "files": [
