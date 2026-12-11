@@ -1,11 +1,11 @@
 {
     "github": "https://github.com/pablortiz/MidiDigger",
-    "tag": "1.2.8",
+    "tag": "1.2.9",
     "contact": "3844662+pablortiz@users.noreply.github.com",
     "files": [
         {
             "name": "MIDI-Digger.lunaaddon",
-            "sha256": "ca94e143d4899c4ff67dc9c08216ccb58e7b45adb795479fcf0cc41e4955be9b"
+            "sha256": "d230fee6465bf793b51283a51f014bd2c7e55decd44bc031a2b10eb673d62eaa"
         }
     ]
 }
