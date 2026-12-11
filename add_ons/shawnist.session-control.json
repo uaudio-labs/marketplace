@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/shawnist/session-control",
-    "tag": "v0.1.259",
+    "tag": "v0.1.260",
     "files": [
         {
-            "name": "luna-mcp-0.1.259.lunaaddon",
-            "sha256": "88a573d7f22a38fe8df8fd93fe123691cce19fda64a3f591d375cad5f09ab8a2"
+            "name": "luna-mcp-0.1.260.lunaaddon",
+            "sha256": "44438ec7223ce337d8a9dbdbabf7c0d72d18e6ad441312f9a6658da159fa5ece"
         }
     ]
 }
