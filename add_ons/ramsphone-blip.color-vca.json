@@ -1,0 +1,11 @@
+{
+    "github": "https://github.com/ramsphone-blip/color-vca",
+    "tag": "v0.2.3",
+    "contact": "ramsphone@gmail.com",
+    "files": [
+        {
+            "name": "Color-VCA-v0.2.3.lunaaddon",
+            "sha256": "5efacfb1376ba5a452a3287dfefb11599254f1c22d7f0b1526c7fac6b2601eb6"
+        }
+    ]
+}
