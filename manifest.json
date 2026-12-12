@@ -572,11 +572,11 @@
         },
         {
             "github": "https://github.com/humphrey6120-bit/gainstaging",
-            "tag": "v1.1.1",
+            "tag": "v1.2.0",
             "files": [
                 {
                     "name": "gainstaging.lunaaddon",
-                    "sha256": "9dcb12b4f0dfcdceac8aa4843bb11a9a8b8c161b8690389da76f42b6446e5145"
+                    "sha256": "7e1eaa9aa6b37049055c52ba1c03f9261b348f792a47753e0d974ac375f539c5"
                 }
             ]
         },
