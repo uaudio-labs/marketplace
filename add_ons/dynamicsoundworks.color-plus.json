@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/dynamicsoundworks/color-plus",
-    "tag": "v1.2.0",
+    "tag": "v1.2.7",
     "files": [
         {
-            "name": "COLOR-plus-1.2.0.lunaaddon",
-            "sha256": "a8d44b36beec4ef55c299f94831b73c01b31cac956ea11e5d1970e773abaab69"
+            "name": "COLOR-plus-1.2.7.lunaaddon",
+            "sha256": "0781d8633b9e5df911f975029cbf8351b681e70fec4604f13e91a908c1908526"
         }
     ]
 }
