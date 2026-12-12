@@ -131,6 +131,16 @@
             ]
         },
         {
+            "github": "https://github.com/cp666-dev/golden-ears",
+            "tag": "v0.1.4",
+            "files": [
+                {
+                    "name": "GoldenEars.lunaaddon",
+                    "sha256": "ac58736ffeac3556e303d743e1df96a6d7642cad777f99046b7607f296739ac0"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/cp666-dev/interdaw",
             "tag": "1.0.1",
             "files": [
