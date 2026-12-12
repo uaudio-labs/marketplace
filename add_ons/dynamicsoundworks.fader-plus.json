@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/dynamicsoundworks/fader-plus",
-    "tag": "v0.3.7",
+    "tag": "v1.0.1",
     "files": [
         {
-            "name": "FADER-plus-0.3.7.lunaaddon",
-            "sha256": "7a2c20f514d09b25b10912582997a13eb1bb8fdb28c2169aa2eacefdffdcceff"
+            "name": "FADER-plus-1.0.1.lunaaddon",
+            "sha256": "e34e3e74679123a2998a0a40b8a90434c3e4f78bda573251127c810d2b7d2f07"
         }
     ]
 }
