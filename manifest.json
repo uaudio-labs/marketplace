@@ -1191,6 +1191,16 @@
             ]
         },
         {
+            "github": "https://github.com/voltperoctave/notes-pad-luna",
+            "tag": "v0.2.0",
+            "files": [
+                {
+                    "name": "Notes.Pad.lunaaddon",
+                    "sha256": "a3592fd492c6f982f2cb97cb1a53de1fa0bf7137c9f6a70475dc4fde57034d32"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/voltperoctave/percussive-maintenance-luna",
             "tag": "v1.0.0",
             "files": [
