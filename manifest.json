@@ -252,11 +252,11 @@
         },
         {
             "github": "https://github.com/dzuiderweg/rhythm-lab",
-            "tag": "v0.70.73",
+            "tag": "v0.70.75",
             "files": [
                 {
                     "name": "Rhythm-Lab.lunaaddon",
-                    "sha256": "43852bd6f24f1da921a8fea714e937cbd97952d16950ac848af23a29ec4dfe95"
+                    "sha256": "04deefd368ecc40c15dcb2926b62d2baffe432fecde5a6d5a00888f642e94c08"
                 }
             ]
         },
