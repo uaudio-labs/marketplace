@@ -132,11 +132,11 @@
         },
         {
             "github": "https://github.com/cp666-dev/golden-ears",
-            "tag": "v0.1.5",
+            "tag": "v0.2.0",
             "files": [
                 {
                     "name": "GoldenEars.lunaaddon",
-                    "sha256": "bc4fff516b07c4b62b182e338fcf93970851736b495c7f598b7f95f0dcc01fc5"
+                    "sha256": "03e68d3197be06c0175a104bfbdac94104efca60b97156ce978ac5f3f1bb3f88"
                 }
             ]
         },
