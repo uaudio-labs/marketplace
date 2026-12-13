@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/dzuiderweg/rhythm-lab",
-    "tag": "v0.70.75",
+    "tag": "v0.70.76",
     "files": [
         {
             "name": "Rhythm-Lab.lunaaddon",
-            "sha256": "04deefd368ecc40c15dcb2926b62d2baffe432fecde5a6d5a00888f642e94c08"
+            "sha256": "7008966345b6acf3891d9aeff9f89fb24fd11f300374e58660e13ab5c4cca55f"
         }
     ]
 }
