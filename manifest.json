@@ -1021,6 +1021,16 @@
             ]
         },
         {
+            "github": "https://github.com/soulsweet46/mute-button",
+            "tag": "Tag",
+            "files": [
+                {
+                    "name": "mute-button.lunaaddon",
+                    "sha256": "89ade64c57249e89d172daa39d0b3e302fff37558bc199c6ae6309f0a7dfe89b"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/tait-adam/a-better-solo",
             "tag": "v0.1.4",
             "files": [
