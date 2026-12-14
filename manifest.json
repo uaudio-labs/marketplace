@@ -12,11 +12,11 @@
         },
         {
             "github": "https://github.com/ahlstromaudio/session-prep",
-            "tag": "v0.7.0",
+            "tag": "v0.7.1",
             "files": [
                 {
                     "name": "session-prep.lunaaddon",
-                    "sha256": "844e18e2fe9141a72fee33b39cb64efbab4eddd9f3a9f5b1ab29f2deae41095a"
+                    "sha256": "2fb0d45cc99d7f7408c1bf21719688a56ab7997e0104128f2b567d495388e569"
                 }
             ]
         },
