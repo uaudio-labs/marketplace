@@ -11,6 +11,16 @@
             ]
         },
         {
+            "github": "https://github.com/ahlstromaudio/luna-group-manager",
+            "tag": "v0.4.2",
+            "files": [
+                {
+                    "name": "luna-group-manager.lunaaddon",
+                    "sha256": "01f4a38767a3a0443b494fcc500ae673b94cd54d162a32bb1676a297a133e3c7"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/ahlstromaudio/session-prep",
             "tag": "v0.7.1",
             "files": [
