@@ -42,11 +42,11 @@
         },
         {
             "github": "https://github.com/alexd0001/song-batch-downloads",
-            "tag": "v0.12.0-listing.1",
+            "tag": "v0.12.2",
             "files": [
                 {
-                    "name": "Song-Batch-0.12.0.lunaaddon",
-                    "sha256": "113d2e91ec6ccdc06fc266ae147c1c66116b3f56fe68e0a6918e3bd802a15c40"
+                    "name": "Song-Batch-0.12.2.lunaaddon",
+                    "sha256": "a8fdbe99e698fe579e8cac7798ca148bbe02b00683ca4ae94610d20173606d76"
                 }
             ]
         },
