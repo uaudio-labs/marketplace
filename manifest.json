@@ -1112,11 +1112,11 @@
         },
         {
             "github": "https://github.com/uaudio-labs/markers",
-            "tag": "0.1.1",
+            "tag": "0.2.0",
             "files": [
                 {
                     "name": "markers.lunaaddon",
-                    "sha256": "4e68f2bab529b58ca91a0ee20e0e860b79571ceb4c1f27999713e0cca6fc3f5a"
+                    "sha256": "4469f8ad4839eed6e929ff57ac9607725fb8bb641de028a0ee381714d307fa3f"
                 }
             ]
         },
