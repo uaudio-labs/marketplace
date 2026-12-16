@@ -512,11 +512,11 @@
         },
         {
             "github": "https://github.com/fourdogslong/Luna-Advanced-Automation-Add-On",
-            "tag": "v0.1.0",
+            "tag": "v0.1.1",
             "files": [
                 {
-                    "name": "Advanced-Automation-0.1.0.lunaaddon",
-                    "sha256": "5e5720374cb82bcd93fb746f95fac920a99a9fca9a02f25e8d87e80ea1c62ec3"
+                    "name": "Advanced-Automation-0.1.1.lunaaddon",
+                    "sha256": "d1b4a383bb412efde6f65d7d0f63eee2f3a4706a91374b0db106745c30f406ef"
                 }
             ]
         },
