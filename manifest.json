@@ -612,11 +612,11 @@
         },
         {
             "github": "https://github.com/humphrey6120-bit/recording-level",
-            "tag": "v1.2.0",
+            "tag": "v1.2.1",
             "files": [
                 {
                     "name": "recording-level.lunaaddon",
-                    "sha256": "787a5cff67447900b85cf80d62e5d11bc4b6c216ee3a4a17046edd190d1bb8bc"
+                    "sha256": "ddf3f03dee16bdefe1e063e133c0f518aaa937ce4c2423725f1c5475585451ec"
                 }
             ]
         },
