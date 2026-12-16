@@ -1,11 +1,11 @@
 {
     "github": "https://github.com/fourdogslong/Luna-File-Browser-Add-On",
-    "tag": "v1.0.69",
+    "tag": "v1.0.71",
     "contact": "177276278+fourdogslong@users.noreply.github.com",
     "files": [
         {
-            "name": "File-Browser-1.0.69.lunaaddon",
-            "sha256": "35be2db4c40bb093ff6730d25b138b2c188d11a2c2331c76d47c6f87fb03792b"
+            "name": "File.Browser.1.0.71.lunaaddon",
+            "sha256": "cbfe631ff6c985efa2646e41edeeb64b613a759614bef00fd14ea990395f9f0d"
         }
     ]
 }
