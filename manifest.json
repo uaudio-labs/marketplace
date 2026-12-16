@@ -631,6 +631,16 @@
             ]
         },
         {
+            "github": "https://github.com/iliasbosman9/mixer-remote",
+            "tag": "v0.1.1",
+            "files": [
+                {
+                    "name": "Mixer.Remote.lunaaddon",
+                    "sha256": "85e1aee20af49c35b8cbbc5b15f9f09152310524fada8b67a345a6f42481f5b9"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/IndaloRider/Lyrics",
             "tag": "v0.4.4",
             "files": [
