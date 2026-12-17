@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/rmcgaughey-prog/user-prefs",
-    "tag": "v0.1.10",
+    "tag": "v0.1.11",
     "files": [
         {
-            "name": "User-Prefs-0.1.10.lunaaddon",
-            "sha256": "9e2a9030ae78fec35613b3f4f24a92e786b4f9be30f15cab0712a86b5728404c"
+            "name": "User-Prefs-0.1.11.lunaaddon",
+            "sha256": "2d0a209a9472791253cf01739c56d6863c54b153ec85ba501aef10bb1e39000b"
         }
     ]
 }
