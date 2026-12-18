@@ -1,0 +1,11 @@
+{
+    "github": "https://github.com/denisb3142/dual-window-sync",
+    "tag": "v1.0.0",
+    "contact": "denisb3142-luna@proton.me",
+    "files": [
+        {
+            "name": "Dual-Window-Sync-1.0.0.lunaaddon",
+            "sha256": "b5fdbf038298fa61fd0b2f5054b2f4210ec4b1456b17c0c498f61e7b0a4a069b"
+        }
+    ]
+}
