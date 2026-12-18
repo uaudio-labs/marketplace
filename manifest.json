@@ -942,11 +942,11 @@
         },
         {
             "github": "https://github.com/rmcgaughey-prog/bar-beat",
-            "tag": "v0.4.0",
+            "tag": "v0.4.1",
             "files": [
                 {
-                    "name": "Bar-Beat-0.4.0.lunaaddon",
-                    "sha256": "d4990327fb3a91912dd1da1332c50a1f01a7c3dc1c595879b9563559bf1fba96"
+                    "name": "Bar-Beat-0.4.1.lunaaddon",
+                    "sha256": "63ed70ae9ce96cafbf7a99c990dbd1435400fff7ba5d9f890923d139341d4c85"
                 }
             ]
         },
