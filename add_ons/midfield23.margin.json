@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/midfield23/Margin",
-    "tag": "v0.1.1",
+    "tag": "v0.2.0",
     "files": [
         {
-            "name": "Margin-v0.1.1.lunaaddon",
-            "sha256": "b71f5f77f7750f3a134b2da863a54fe52272d3a91a8a0ab43f993d808b3be237"
+            "name": "Margin-v0.2.0.lunaaddon",
+            "sha256": "a50ff8fcd1eb408c5d9677af9a799ffba2eac28b851173c3533efc228bdaf938"
         }
     ]
 }
