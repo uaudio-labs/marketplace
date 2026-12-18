@@ -31,6 +31,16 @@
             ]
         },
         {
+            "github": "https://github.com/ahlstromaudio/reverse-swell",
+            "tag": "v0.5.0",
+            "files": [
+                {
+                    "name": "reverse-swell.lunaaddon",
+                    "sha256": "18cd5ff2c376be78a1c8fd99490be58536e2de7385b9a6ae728e2bb44e1b5368"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/ahlstromaudio/session-prep",
             "tag": "v0.8.0",
             "files": [
