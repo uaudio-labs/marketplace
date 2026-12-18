@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/ntworm/phaseslip-luna",
-    "tag": "v1.0.0",
+    "tag": "v1.0.1",
     "files": [
         {
-            "name": "PhaseSlip-LUNA-1.0.0.lunaaddon",
-            "sha256": "a0bc466258900ea727bd1aeebe89baf2679545a9bb8c2d924ffac5695f6974c7"
+            "name": "PhaseSlip-LUNA-1.0.1.lunaaddon",
+            "sha256": "dcb2e594e0e5a35d3a8a3714dd58234b4ec73ca283714e5a1b7d147f402ad4f4"
         }
     ]
 }
