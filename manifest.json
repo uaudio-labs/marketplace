@@ -21,6 +21,16 @@
             ]
         },
         {
+            "github": "https://github.com/ahlstromaudio/lyric-stutter",
+            "tag": "v0.9.0",
+            "files": [
+                {
+                    "name": "lyric-stutter.lunaaddon",
+                    "sha256": "b65bbd33ced9157a5b5cc9fa2178edf4d95d57f15eaa4c2173c765defa637b2f"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/ahlstromaudio/session-prep",
             "tag": "v0.8.0",
             "files": [
