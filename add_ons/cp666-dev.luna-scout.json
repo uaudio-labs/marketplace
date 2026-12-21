@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/cp666-dev/luna-scout",
+    "tag": "v1.1.0",
+    "files": [
+        {
+            "name": "Scout.lunaaddon",
+            "sha256": "44f422893ad6d7870f2000e85785ffd298c831f0603b6f64885f37f0de2987bf"
+        }
+    ]
+}
