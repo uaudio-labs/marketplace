@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/rmcgaughey-prog/Subdivision-Click",
-    "tag": "v0.6.3",
+    "tag": "v0.6.4",
     "files": [
         {
-            "name": "Subdivision-Click-0.6.3.lunaaddon",
-            "sha256": "c1c2313539047cb26b3e7906efe80a24966467a8c7cd74d5963c40f9cc186ae8"
+            "name": "Subdivision-Click-0.6.4.lunaaddon",
+            "sha256": "4a95a11f35a042217e1f95103b1a00bc7734fafed4c62932c38fcfd2b74a5307"
         }
     ]
 }
