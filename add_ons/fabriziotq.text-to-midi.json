@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/fabriziotq/text-to-midi",
+    "tag": "v0.2.1",
+    "files": [
+        {
+            "name": "text-to-midi.lunaaddon",
+            "sha256": "05df44d1d4e93b7db0ee4705743acb718177ffb52678fa5b5df139fef794fa34"
+        }
+    ]
+}
