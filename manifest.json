@@ -1012,11 +1012,11 @@
         },
         {
             "github": "https://github.com/rmcgaughey-prog/luna-remote-control",
-            "tag": "v1.0.0",
+            "tag": "v1.0.1",
             "files": [
                 {
-                    "name": "LUNA-Remote-Control-1.0.0.lunaaddon",
-                    "sha256": "d3c8b6df4c923d38ba8bd600bb4defd2b090dc84198b1d989d35dbd389351264"
+                    "name": "LUNA-Remote-Control-1.0.1.lunaaddon",
+                    "sha256": "26347b4ca0228758e1551980b64eb52df01aa5476b12939ebe0241ae69e9a6ab"
                 }
             ]
         },
