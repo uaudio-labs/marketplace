@@ -1011,6 +1011,16 @@
             ]
         },
         {
+            "github": "https://github.com/rmcgaughey-prog/luna-remote-control",
+            "tag": "v1.0.0",
+            "files": [
+                {
+                    "name": "LUNA-Remote-Control-1.0.0.lunaaddon",
+                    "sha256": "d3c8b6df4c923d38ba8bd600bb4defd2b090dc84198b1d989d35dbd389351264"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/rmcgaughey-prog/luna-track-show-hide",
             "tag": "v0.6.2",
             "files": [
