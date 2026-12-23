@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/grobbie/yazata-meter",
-    "tag": "v1.0.1",
+    "tag": "v1.0.2",
     "files": [
         {
             "name": "yazata-meter.lunaaddon",
-            "sha256": "d1de0dab356dccbb59d529e617482f4e4e1a7815cbca69455cac14a4b5662dd4"
+            "sha256": "a68ab4d98b2edfe5aa2865256adf64e6270c2dcd29b567a1951ce81632a88550"
         }
     ]
 }
