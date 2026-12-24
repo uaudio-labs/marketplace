@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/rmcgaughey-prog/cliptrace",
-    "tag": "v0.1.7",
+    "tag": "v0.1.8",
     "files": [
         {
-            "name": "ClipTrace-0.1.7.lunaaddon",
-            "sha256": "d72f59661c594a1bc90ccde7bc36cf0eab54445cf95579ec3cdcc0a87e602d19"
+            "name": "ClipTrace-0.1.8.lunaaddon",
+            "sha256": "84124a1400377d517628197a1f6c39e7509ac3d5928dbdde24a0718db1fa5f59"
         }
     ]
 }
