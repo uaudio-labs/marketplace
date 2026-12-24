@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/Robbjolley/British-Console-Mixer",
+    "tag": "v0.12.1",
+    "files": [
+        {
+            "name": "British-Console-Mixer.lunaaddon",
+            "sha256": "f4d7da8f3d58636dd5ceb953db159a7ad1c58348f9b7cb27850784c509926e51"
+        }
+    ]
+}
