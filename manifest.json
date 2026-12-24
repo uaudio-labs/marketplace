@@ -131,6 +131,16 @@
             ]
         },
         {
+            "github": "https://github.com/billycrabbe/auricle-session-manager",
+            "tag": "v0.2.0",
+            "files": [
+                {
+                    "name": "auricle-session-manager.lunaaddon",
+                    "sha256": "d2a343406ed6787e3ca66bb0509ac047498e71c9fa44c1c0e5e7f8360150f76d"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/blacksonix/Ghost-MIDI-Editor-v1.0-Release",
             "tag": "v1.1.0",
             "files": [
