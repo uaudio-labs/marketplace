@@ -1152,11 +1152,11 @@
         },
         {
             "github": "https://github.com/shawnist/listening-booth",
-            "tag": "v0.1.5",
+            "tag": "v0.2.0",
             "files": [
                 {
-                    "name": "listening-booth-0.1.5.lunaaddon",
-                    "sha256": "d4cc9ee500581e05a35c30099ba44d0884bf30842fdd71ce9a407e8a667a01f3"
+                    "name": "listening-booth-0.2.0.lunaaddon",
+                    "sha256": "4d1add8e7b181027e6b9475a8efef2aae050b2980e18091bf03a812ae24d4dd2"
                 }
             ]
         },
