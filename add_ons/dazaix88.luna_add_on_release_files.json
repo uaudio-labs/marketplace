@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/DazaiX88/Luna_Add_on_Release_Files",
+    "tag": "v1.0.1",
+    "files": [
+        {
+            "name": "Step.Sequencer.v1.0.1.lunaaddon",
+            "sha256": "8f77232a25cc6e9cd63ea512e85e2dade71115429387c40dc212865978e9bbff"
+        }
+    ]
+}
