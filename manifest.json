@@ -151,6 +151,16 @@
             ]
         },
         {
+            "github": "https://github.com/cenrec1977-jpg/CENRECPROD",
+            "tag": "v0.2.0",
+            "files": [
+                {
+                    "name": "LUNA-MIDI-Filter-0.2.0.lunaaddon",
+                    "sha256": "e7f7ea7385032396a78f677c8c3306d1d733c39dcf611ecf2e33057350dd35e2"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/cottorecord-eng/session-cleaner-pro",
             "tag": "v1.0.0",
             "files": [
