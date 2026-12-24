@@ -821,6 +821,16 @@
             ]
         },
         {
+            "github": "https://github.com/juantunixtnx-stack/pro-tools-importer-luna",
+            "tag": "v1.0.0",
+            "files": [
+                {
+                    "name": "Pro-Tools-Importer.lunaaddon",
+                    "sha256": "679ca5af2ed5752589d683742f34b72e6f23517a5110cd59ceb076379cb7f0ba"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/julianprindle/vinyl-stop",
             "tag": "v1.0.0",
             "files": [
