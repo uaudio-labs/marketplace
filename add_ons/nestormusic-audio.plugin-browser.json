@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/nestormusic-audio/plugin-browser",
+    "tag": "v1.0.0",
+    "files": [
+        {
+            "name": "plugin-browser.lunaaddon",
+            "sha256": "0312aafd16d7ab753a70e27e080839a4df79af6f75bd697facc052badd9bdd92"
+        }
+    ]
+}
