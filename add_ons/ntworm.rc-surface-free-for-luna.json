@@ -1,0 +1,11 @@
+{
+    "github": "https://github.com/ntworm/rc-surface-free-for-luna",
+    "tag": "v1.0.0",
+    "contact": "103321841+ntworm@users.noreply.github.com",
+    "files": [
+        {
+            "name": "RC-Surface-LUNA-Free-1.0.0.lunaaddon",
+            "sha256": "e8ba2e8e4582cb60765d8a091b00a4fdaf665087cb5dcc96c943581b49e894aa"
+        }
+    ]
+}
