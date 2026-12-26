@@ -956,11 +956,11 @@
         },
         {
             "github": "https://github.com/mjmakki13-cloud/uf8-trim-and-phase",
-            "tag": "v0.5.3",
+            "tag": "v0.5.6",
             "files": [
                 {
                     "name": "UF8-Trim-and-Phase.lunaaddon",
-                    "sha256": "88b8eff2bde4b98b907412a8fcaff212371c14806d598a5c16ab80efb2bb62c2"
+                    "sha256": "5c7e2c4f6954c24212836522cf7dec70dee52cf91a04444403321131b84f262c"
                 }
             ]
         },
