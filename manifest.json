@@ -989,6 +989,16 @@
             ]
         },
         {
+            "github": "https://github.com/nestormusic-audio/plugin-browser",
+            "tag": "v1.0.0",
+            "files": [
+                {
+                    "name": "plugin-browser.lunaaddon",
+                    "sha256": "0312aafd16d7ab753a70e27e080839a4df79af6f75bd697facc052badd9bdd92"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/nohumans-com/midi-learn",
             "tag": "0.5.0",
             "files": [
@@ -1010,11 +1020,21 @@
         },
         {
             "github": "https://github.com/ntworm/rc-surface-for-luna",
-            "tag": "v1.0.3",
+            "tag": "v1.0.3-listing",
             "files": [
                 {
                     "name": "RC-Surface-LUNA-1.0.3.lunaaddon",
                     "sha256": "d83fe56e9b4b1d58b2676f0552e09549355ee534722a615d5b4768c70da03ae1"
+                }
+            ]
+        },
+        {
+            "github": "https://github.com/ntworm/rc-surface-free-for-luna",
+            "tag": "v1.0.0",
+            "files": [
+                {
+                    "name": "RC-Surface-LUNA-Free-1.0.0.lunaaddon",
+                    "sha256": "e8ba2e8e4582cb60765d8a091b00a4fdaf665087cb5dcc96c943581b49e894aa"
                 }
             ]
         },
