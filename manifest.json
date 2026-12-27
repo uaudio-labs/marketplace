@@ -685,6 +685,16 @@
             ]
         },
         {
+            "github": "https://github.com/gacevedo/PluginFinder-LUNA",
+            "tag": "v0.1.0",
+            "files": [
+                {
+                    "name": "PluginFinder.lunaaddon",
+                    "sha256": "efb1aa26496ebd9fab6061cc20a63710320744e529ece301aa32ed567bc1ea60"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/grobbie/yazata-meter",
             "tag": "v1.0.4",
             "files": [
@@ -1401,6 +1411,16 @@
                 {
                     "name": "Percussive.Maintenance.lunaaddon",
                     "sha256": "96e6a101aa8fdbdc47ddb40f4eb748954f7d3c5918506f84a57a46e0599af29e"
+                }
+            ]
+        },
+        {
+            "github": "https://github.com/voltperoctave/rhythm-atlas-luna",
+            "tag": "v0.6.2",
+            "files": [
+                {
+                    "name": "RhythmAtlas.lunaaddon",
+                    "sha256": "a99ae05d1359127168ce61666ff468f6a1867d95de6381224f717d120520263d"
                 }
             ]
         },
