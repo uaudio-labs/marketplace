@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/LowLandsWave/Send-Mixer",
+    "tag": "v1.4.1",
+    "files": [
+        {
+            "name": "Send-Mixer-1.4.1.lunaaddon",
+            "sha256": "a0c46d707e42e0259cca9da9648b082894da163e22e7ee28afc7010f7206367e"
+        }
+    ]
+}
