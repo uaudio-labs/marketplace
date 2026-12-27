@@ -876,11 +876,11 @@
         },
         {
             "github": "https://github.com/LowLandsWave/Mix-Project-Organizer",
-            "tag": "v4.0.0",
+            "tag": "v4.1.0",
             "files": [
                 {
-                    "name": "Mix-Project-Organizer-4.0.0.lunaaddon",
-                    "sha256": "fbfb5e60f6ed9d6cbb0c766e03dc5436198045ec55c5cace5bc668694289ee1b"
+                    "name": "Mix-Project-Organizer-4.1.0.lunaaddon",
+                    "sha256": "8532c7f6d363bbba40f5b11f40da6cae99c30fe717216e7a29362067f08aeede"
                 }
             ]
         },
