@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/LowLandsWave/Mix-Gain-Assistant",
+    "tag": "v2.5.0",
+    "files": [
+        {
+            "name": "Mix-Gain-Assistant-2.5.0.lunaaddon",
+            "sha256": "30b39885f7efeb91d56a12a8bbcd0fb026a182196e9389924783839c732bda89"
+        }
+    ]
+}
