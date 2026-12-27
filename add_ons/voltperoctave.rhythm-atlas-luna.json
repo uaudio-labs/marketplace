@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/voltperoctave/rhythm-atlas-luna",
+    "tag": "v0.6.2",
+    "files": [
+        {
+            "name": "RhythmAtlas.lunaaddon",
+            "sha256": "a99ae05d1359127168ce61666ff468f6a1867d95de6381224f717d120520263d"
+        }
+    ]
+}
