@@ -686,11 +686,11 @@
         },
         {
             "github": "https://github.com/gacevedo/PluginFinder-LUNA",
-            "tag": "v0.1.0",
+            "tag": "v0.2.0",
             "files": [
                 {
                     "name": "PluginFinder.lunaaddon",
-                    "sha256": "efb1aa26496ebd9fab6061cc20a63710320744e529ece301aa32ed567bc1ea60"
+                    "sha256": "8362ed6100c6373f7cb7fd017e36d5ae8ef3d02187b959f9db847fe046df23ce"
                 }
             ]
         },
