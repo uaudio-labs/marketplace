@@ -805,6 +805,16 @@
             ]
         },
         {
+            "github": "https://github.com/jaroplichta/fader-bridge",
+            "tag": "v1.1.3",
+            "files": [
+                {
+                    "name": "Fader-Bridge.lunaaddon",
+                    "sha256": "7b2e497da7a275717bf816fcd48f5007dd016d0fb18a56f9967d8410a646669f"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/jhaydon111/luna-add-ons",
             "tag": "0.1.1",
             "files": [
