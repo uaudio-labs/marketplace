@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/gacevedo/ActionPalette-LUNA",
+    "tag": "v0.1.0",
+    "files": [
+        {
+            "name": "ActionPalette.lunaaddon",
+            "sha256": "a20b51970a2fee12e1c39b5de47ef7fd6580153fd32d6882836ee54ae1bd7e22"
+        }
+    ]
+}
