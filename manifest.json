@@ -636,11 +636,11 @@
         },
         {
             "github": "https://github.com/fourdogslong/Luna-MCU-Control-Add-On",
-            "tag": "v0.2.361",
+            "tag": "v0.2.362",
             "files": [
                 {
-                    "name": "MCU-Control-0.2.361.lunaaddon",
-                    "sha256": "afd546fc0adf3d3536bb500a277a505d6d246264620ac9d3446b7daa446c1dfa"
+                    "name": "MCU-Control-0.2.362.lunaaddon",
+                    "sha256": "04b8263de13c3a4ce39c59bc5f333392e79fe5aeef5f06fed17227bb493e82ec"
                 }
             ]
         },
