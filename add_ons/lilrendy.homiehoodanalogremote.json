@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/lilrendy/homiehoodanalogremote",
-    "tag": "v0.1.1",
+    "tag": "v0.1.7",
     "files": [
         {
             "name": "analog-remote.lunaaddon",
-            "sha256": "3def5515f2090730a2297e528f536ce599bb8df1b803ea6ec74a14c299b319e0"
+            "sha256": "231cf6834de17b317d42ff18cd0f57c76938e8dffc1fce9f93e15994b90dd2e8"
         }
     ]
 }
