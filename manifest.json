@@ -785,6 +785,16 @@
             ]
         },
         {
+            "github": "https://github.com/ingos1/batch-rename-clips",
+            "tag": "v0.1.0",
+            "files": [
+                {
+                    "name": "Batch-Rename-Clips-0.1.0.lunaaddon",
+                    "sha256": "ef0e199dcfd2ee69b7120a17888dde1aed0eabb4e6e6cea7663bfedc13bd31d3"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/jacobbrakow/console-mixer-releases",
             "tag": "v1.1.2",
             "files": [
