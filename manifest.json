@@ -736,11 +736,11 @@
         },
         {
             "github": "https://github.com/humphrey6120-bit/phase-align",
-            "tag": "v1.3.0",
+            "tag": "v1.3.2",
             "files": [
                 {
                     "name": "phase-align.lunaaddon",
-                    "sha256": "6c6455c8e07c58f78930c44fa79068ff441a408ddef95a08c5842cb9506f35ad"
+                    "sha256": "7ebb31c52b98cf726da81156a2956f703b0d01d3016e91d0b85a73e602984cea"
                 }
             ]
         },
