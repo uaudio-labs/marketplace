@@ -635,6 +635,16 @@
             ]
         },
         {
+            "github": "https://github.com/fourdogslong/Luna-MCU-Control-Add-On",
+            "tag": "v0.2.361",
+            "files": [
+                {
+                    "name": "MCU-Control-0.2.361.lunaaddon",
+                    "sha256": "afd546fc0adf3d3536bb500a277a505d6d246264620ac9d3446b7daa446c1dfa"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/FrankiePCastle/music-video-maker-luna",
             "tag": "v0.2.29",
             "files": [
