@@ -885,6 +885,16 @@
             ]
         },
         {
+            "github": "https://github.com/lilrendy/homiehoodanalogremote",
+            "tag": "v0.1.1",
+            "files": [
+                {
+                    "name": "analog-remote.lunaaddon",
+                    "sha256": "3def5515f2090730a2297e528f536ce599bb8df1b803ea6ec74a14c299b319e0"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/LowLandsWave/Mix-Gain-Assistant",
             "tag": "v2.8.0",
             "files": [
