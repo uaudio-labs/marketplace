@@ -1485,6 +1485,16 @@
             ]
         },
         {
+            "github": "https://github.com/voltperoctave/modal-flight-luna",
+            "tag": "v0.2.1",
+            "files": [
+                {
+                    "name": "modal-flight-luna.lunaaddon",
+                    "sha256": "06f62df10d92719a8b3e24bbda1a6cb43c48830d50fc02494adc9e4462325373"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/voltperoctave/notes-pad-luna",
             "tag": "v0.2.0",
             "files": [
