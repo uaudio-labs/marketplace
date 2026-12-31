@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/gacevedo/ProToolsImporter-LUNA",
+    "tag": "v0.1.0",
+    "files": [
+        {
+            "name": "ProToolsImporter.lunaaddon",
+            "sha256": "e71ba98040508ad4b0a0aa4c2370f0a1fba1949831c0f4fb83aea25aec7ca0e7"
+        }
+    ]
+}
