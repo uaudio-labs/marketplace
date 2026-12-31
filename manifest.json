@@ -315,6 +315,16 @@
             ]
         },
         {
+            "github": "https://github.com/donovick/luna-jazz-chord-lab",
+            "tag": "v1.0.1",
+            "files": [
+                {
+                    "name": "jazz-chord-lab.lunaaddon",
+                    "sha256": "c7bb32f3be3faac220ce0cb54a9d3496afd80a3a6a4e0b2128558d87a3fa9180"
+                }
+            ]
+        },
+        {
             "github": "https://github.com/DrGoo1/StudioMind-MIDI-Drum-Editor",
             "tag": "v0.2.19",
             "files": [
