@@ -316,7 +316,7 @@
         },
         {
             "github": "https://github.com/donovick/luna-jazz-chord-lab",
-            "tag": "v1.2.0",
+            "tag": "v1.2.1",
             "files": [
                 {
                     "name": "jazz-chord-lab.lunaaddon",
