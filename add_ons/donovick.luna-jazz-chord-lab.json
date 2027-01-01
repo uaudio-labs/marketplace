@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/donovick/luna-jazz-chord-lab",
-    "tag": "v1.1.1",
+    "tag": "v1.2.0",
     "files": [
         {
             "name": "jazz-chord-lab.lunaaddon",
-            "sha256": "387ba719c7781103508371787391d7834ef25ad818c61ecf626730c76afa61f4"
+            "sha256": "ba09ffb37be4567f9cbd43bf0eb3ebb29ed5dafd4da9d8151e68f38d7547771f"
         }
     ]
 }
