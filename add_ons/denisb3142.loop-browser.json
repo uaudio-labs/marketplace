@@ -1,0 +1,11 @@
+{
+    "github": "https://github.com/denisb3142/loop-browser",
+    "tag": "v1.0.0",
+    "contact": "denisb3142-luna@proton.me",
+    "files": [
+        {
+            "name": "Loop.Browser.lunaaddon",
+            "sha256": "1074034721044bac4a297f957f0ebee352d10af46456da96dcd3412e2f9604fd"
+        }
+    ]
+}
