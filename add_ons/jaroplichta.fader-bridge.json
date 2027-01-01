@@ -1,10 +1,10 @@
 {
     "github": "https://github.com/jaroplichta/fader-bridge",
-    "tag": "v1.2.0",
+    "tag": "v1.3.0",
     "files": [
         {
             "name": "Fader-Bridge.lunaaddon",
-            "sha256": "03023cb36ac822d81f2f3ae949d63546f445928fa26a63d882372888a06882c9"
+            "sha256": "20f3d78de45b398f2b06d4c91df98b681ee4cdb987f6167d69bdcbe339959989"
         }
     ]
 }
