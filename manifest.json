@@ -286,11 +286,11 @@
         },
         {
             "github": "https://github.com/denisb3142/midi-list-editor",
-            "tag": "v1.0.6",
+            "tag": "v1.0.7",
             "files": [
                 {
-                    "name": "MIDI-List-Editor-1.0.6.lunaaddon",
-                    "sha256": "d60d0203329e195b196071f6e73fca133e1f76f62f65ad97fc790b98170b4d5a"
+                    "name": "MIDI-List-Editor-1.0.7.lunaaddon",
+                    "sha256": "f5a28e5eb499c2bca272e3856a595f1702e918c24c3f8d40a0343cf1d5f40f37"
                 }
             ]
         },
