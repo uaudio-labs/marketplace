@@ -1,0 +1,10 @@
+{
+    "github": "https://github.com/dtpancio/exorig-luna",
+    "tag": "v0.3.0",
+    "files": [
+        {
+            "name": "ExoRig.lunaaddon",
+            "sha256": "4753db6bb3c7ab77e987d37a69e60589432744f82463fae06c7246f270679a45"
+        }
+    ]
+}
