@@ -1,11 +1,11 @@
 {
     "github": "https://github.com/denisb3142/undo-history-browser",
-    "tag": "v1.1.0",
+    "tag": "v1.1.1",
     "contact": "denisb3142-luna@proton.me",
     "files": [
         {
-            "name": "Undo-History-Browser-1.1.0.lunaaddon",
-            "sha256": "5bace4310fdd1db54d94b7e0a22ac4c2b8be0f82bd3d57ec74ccf71d60214f78"
+            "name": "Undo-History-Browser-1.1.1.lunaaddon",
+            "sha256": "8ceb85ae5683016a1e2006ba4aa32dbabd35e59be64f0b0cec1a1974b96f358c"
         }
     ]
 }
